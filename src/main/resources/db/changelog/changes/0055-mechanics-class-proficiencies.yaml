@@ -1,0 +1,25 @@
+# Механика листа персонажа, партия 1: владения классов (доспехи, оружие, инструменты первого класса).
+# Данные — db/changelog/data/mechanics/0055-class-proficiencies.json (лежит вне changes/: includeAll
+# читает здесь каждый файл как changelog), собраны db/content/mechanics/gen_class_proficiencies.py.
+# Заливка — MechanicsDataChange: запись сверяется по id и названию, mechanics сливается с текущей,
+# и уже заполненное в мастерской не затирается. Откат убирает только добавленные ключи.
+databaseChangeLog:
+  - changeSet:
+      id: 0055-mechanics-class-proficiencies
+      author: mechanics-data
+      changes:
+        - customChange:
+            class: club.dnd5.portal.config.liquibase.MechanicsDataChange
+            file: db/changelog/data/mechanics/0055-class-proficiencies.json
+      rollback:
+        - sql:
+            sql: >-
+              update classes
+              set mechanics = nullif(
+                jsonb_set(mechanics #- '{proficiencies,armorCategories}' #- '{proficiencies,weaponCategories}'
+                  #- '{proficiencies,weapons}' #- '{proficiencies,tools}',
+                  '{choices}',
+                  coalesce((select jsonb_agg(c) from jsonb_array_elements(mechanics -> 'choices') c
+                            where c ->> 'key' not like 'class-tools%'), '[]'::jsonb)),
+                '{}'::jsonb)
+              where mechanics is not null
