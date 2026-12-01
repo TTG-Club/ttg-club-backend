@@ -1,0 +1,29 @@
+# Механика листа персонажа, партия 2: ресурсы классов PHB — счётчики на умениях (ярость, ци,
+# единицы чародейства, божественный канал, дикий облик и т. д.).
+# Данные — db/changelog/data/mechanics/0056-class-counters.json, собраны
+# db/content/mechanics/gen_class_counters.py. Заливка — MechanicsDataChange: счётчик с тем же
+# key, уже заведённый в мастерской, не затирается. Откат убирает только счётчики этой партии.
+databaseChangeLog:
+  - changeSet:
+      id: 0056-mechanics-class-counters
+      author: mechanics-data
+      changes:
+        - customChange:
+            class: club.dnd5.portal.config.liquibase.MechanicsDataChange
+            file: db/changelog/data/mechanics/0056-class-counters.json
+      rollback:
+        - sql:
+            sql: >-
+              update hero_class_traits
+              set mechanics = jsonb_set(mechanics, '{counters}',
+                coalesce((select jsonb_agg(c) from jsonb_array_elements(mechanics -> 'counters') c
+                          where c ->> 'key' not in ('rage', 'bardic-inspiration', 'channel-divinity', 'wild-shape', 'second-wind',
+                'action-surge', 'indomitable', 'ki', 'divine-sense', 'lay-on-hands',
+                'stroke-of-luck', 'sorcery-points', 'arcane-recovery')), '[]'::jsonb))
+              where id in (1, 12, 19, 27, 38, 39, 66, 71, 85, 86, 90, 93, 122) and mechanics -> 'counters' is not null
+        - sql:
+            sql: >-
+              update hero_class_traits
+              set mechanics = nullif(mechanics - 'counters', '{}'::jsonb)
+              where id in (1, 12, 19, 27, 38, 39, 66, 71, 85, 86, 90, 93, 122)
+                and mechanics -> 'counters' = '[]'::jsonb
