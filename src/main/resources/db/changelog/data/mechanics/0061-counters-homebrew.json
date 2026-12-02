@@ -1,0 +1,5632 @@
+{
+  "description": "Ресурсы классов и архетипов хомбрю: счётчики на умениях. Источник — gen_counters_sources.py",
+  "records": [
+    {
+      "table": "hero_class_feats",
+      "id": 387,
+      "name": "Мастер тональности",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Мастер тональности",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 390,
+      "name": "Баталия",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Баталия",
+            "recovery": "SHORT_REST",
+            "max": "@mod.cha",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 394,
+      "name": "Свистопляска",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Свистопляска",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1078,
+      "name": "Печальная судьба",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Печальная судьба",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1080,
+      "name": "Надвигающееся несчастье",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Надвигающееся несчастье",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1081,
+      "name": "Нимб Пафоса",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Нимб Пафоса",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1210,
+      "name": "Всплеск фортуны",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Всплеск фортуны",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1445,
+      "name": "Танец мертвых",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Танец мертвых",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 426,
+      "name": "Блокиратор плетения",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Блокиратор плетения",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 2,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 428,
+      "name": "Магическое святилище",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Магическое святилище",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 979,
+      "name": "Метафизические принципы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Метафизические принципы",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 980,
+      "name": "Магический парадокс",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Магический парадокс",
+            "recovery": "LONG_REST",
+            "max": "@mod.int",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 995,
+      "name": "Формование металла",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Формование металла",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1000,
+      "name": "Потустороннее Возмездие",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Потустороннее Возмездие",
+            "recovery": "LONG_REST",
+            "max": "@mod.int",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1002,
+      "name": "Манифестация",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Манифестация",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1116,
+      "name": "Узы взаимных страданий",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Узы взаимных страданий",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              },
+              {
+                "level": 14,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1117,
+      "name": "Глиф гемокрафта",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Глиф гемокрафта",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1331,
+      "name": "Высшая печать",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Высшая печать",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1332,
+      "name": "Гнев ангелов",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Гнев ангелов",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1335,
+      "name": "Формование металла",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Формование металла",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1339,
+      "name": "Откровение рун",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Откровение рун",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 2,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1340,
+      "name": "Глаз ворона",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Глаз ворона",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1341,
+      "name": "Глаз вотона",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Глаз вотона",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1350,
+      "name": "Поглощение стихий",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Поглощение стихий",
+            "recovery": "LONG_REST",
+            "max": "@mod.int",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1351,
+      "name": "Неотвратимый удар",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Неотвратимый удар",
+            "recovery": "LONG_REST",
+            "max": "@mod.int",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1353,
+      "name": "Ритуальная фокусировка",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Ритуальная фокусировка",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 2,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1358,
+      "name": "Неравные шансы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Неравные шансы",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 2,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1359,
+      "name": "Изощрённая магия",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Изощрённая магия",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1360,
+      "name": "Переменная сопротивляемость",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Переменная сопротивляемость",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1363,
+      "name": "Связь с лей-линией",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Связь с лей-линией",
+            "recovery": "LONG_REST",
+            "max": "@mod.int",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1550,
+      "name": "Полнокровный",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "blood-dice",
+            "name": "Кости крови",
+            "shortName": "Кровь",
+            "recovery": "LONG_REST",
+            "max": "1+@classLevel"
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1553,
+      "name": "Алое перерождение",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Алое перерождение",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 344,
+      "name": "Хранитель леса",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Хранитель леса",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 837,
+      "name": "Духовная связь",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Духовная связь",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 2,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 942,
+      "name": "Ритуал жертвоприношения",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Ритуал жертвоприношения",
+            "recovery": "SHORT_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 943,
+      "name": "Ритуал омелы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "mistletoe",
+            "name": "Веточки омелы",
+            "shortName": "Омела",
+            "recovery": "LONG_REST",
+            "max": "@classLevel"
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1094,
+      "name": "Осквернение земли",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Осквернение земли",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 2,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1096,
+      "name": "Вызов тенесемени",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Вызов тенесемени",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1303,
+      "name": "Духовный танец",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Духовный танец",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1304,
+      "name": "Духи спасители",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Духи спасители",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1305,
+      "name": "Духовная прогулка",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Духовная прогулка",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1458,
+      "name": "Кровавый дар",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Кровавый дар",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1461,
+      "name": "Создание кровавого элементаля",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Создание кровавого элементаля",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1466,
+      "name": "Аура альфа хищника",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Аура альфа хищника",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 936,
+      "name": "Предвидение опасности",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Предвидение опасности",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 937,
+      "name": "Исцеляющие испарения",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Исцеляющие испарения",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 8,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 989,
+      "name": "Заводной апофеоз",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Заводной апофеоз",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1029,
+      "name": "Вспышка озарения",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Вспышка озарения",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1034,
+      "name": "Изменение реальности",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Изменение реальности",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1086,
+      "name": "Кровавый отзыв",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Кровавый отзыв",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1088,
+      "name": "Аура порчи вен",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Аура порчи вен",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1089,
+      "name": "Ясность каты",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Ясность каты",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1093,
+      "name": "Затмение дурного предзнаменования",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Затмение дурного предзнаменования",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1242,
+      "name": "Ужасающая внешность",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Ужасающая внешность",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1261,
+      "name": "Одурманивающее прикосновение",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Одурманивающее прикосновение",
+            "recovery": "LONG_REST",
+            "max": "3+@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1268,
+      "name": "Лунная дорожка",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Лунная дорожка",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1274,
+      "name": "Лавина",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Лавина",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1287,
+      "name": "Скорость богов",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Скорость богов",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1301,
+      "name": "Чёрная звезда",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Чёрная звезда",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1406,
+      "name": "Действие сплочённости",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Действие сплочённости",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1417,
+      "name": "Защищающая вспышка",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Защищающая вспышка",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1423,
+      "name": "Священник рвения",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Священник рвения",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1427,
+      "name": "Пламя славы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Пламя славы",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1453,
+      "name": "Удар охотника на ведьм",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Удар охотника на ведьм",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1455,
+      "name": "Порицание врагов",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Порицание врагов",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 847,
+      "name": "Шаг сквозь Хаос",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Шаг сквозь Хаос",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 849,
+      "name": "Планарное головокружение",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Планарное головокружение",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 975,
+      "name": "Требование судьбы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Требование судьбы",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 976,
+      "name": "Неизбежная судьба",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Неизбежная судьба",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 990,
+      "name": "Перемотка часов",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Перемотка часов",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 991,
+      "name": "Машинная точность",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Машинная точность",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 993,
+      "name": "Сокрушающие шестерни",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Сокрушающие шестерни",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1318,
+      "name": "Малое желание",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Малое желание",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1319,
+      "name": "Аспект вестника",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Аспект вестника",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1320,
+      "name": "Перемотка часов",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Перемотка часов",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1321,
+      "name": "Машинная точность",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Машинная точность",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1323,
+      "name": "Сокрушающие шестерни",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Сокрушающие шестерни",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1324,
+      "name": "Тьма зовёт",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Тьма зовёт",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1325,
+      "name": "Живая тень",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Живая тень",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1327,
+      "name": "Теневой призыв",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Теневой призыв",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1536,
+      "name": "Создания ночи",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Создания ночи",
+            "recovery": "LONG_REST",
+            "max": "@mod.cha",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1537,
+      "name": "Древний голод",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Древний голод",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1538,
+      "name": "Вечная ночь",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Вечная ночь",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1542,
+      "name": "Создание пешки",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Создание пешки",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1543,
+      "name": "Возрождающая личинка",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Возрождающая личинка",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 851,
+      "name": "Удача смелых",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Удача смелых",
+            "recovery": "LONG_REST",
+            "max": "@mod.cha",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 853,
+      "name": "Длань судьбы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Длань судьбы",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 20,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 858,
+      "name": "Манипулирующая рука",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Манипулирующая рука",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 20,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 956,
+      "name": "Нерушимая связь",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Нерушимая связь",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 20,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1107,
+      "name": "Мистический ловкач",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Мистический ловкач",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 20,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1173,
+      "name": "Аура решимости",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Аура решимости",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 7,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1180,
+      "name": "Дитя бури",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Дитя бури",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 20,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1500,
+      "name": "Апокалиптическое откровение",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Апокалиптическое откровение",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 20,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 438,
+      "name": "Совместная работа",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Совместная работа",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 11,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 439,
+      "name": "Безопасность в количестве",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Безопасность в количестве",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 958,
+      "name": "Боевой клич амазонок",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Боевой клич амазонок",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 959,
+      "name": "Отражение наручами",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Отражение наручами",
+            "recovery": "SHORT_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 962,
+      "name": "Точки воздействия",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Точки воздействия",
+            "recovery": "SHORT_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1501,
+      "name": "Отравленный удар",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Отравленный удар",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1503,
+      "name": "Контроль яда",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Контроль яда",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1509,
+      "name": "Зараза распространяется",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Зараза распространяется",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 432,
+      "name": "Природная броня",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Природная броня",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 971,
+      "name": "Божественное сопротивление",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Божественное сопротивление",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1110,
+      "name": "Усиления Сигилик",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Усиления Сигилик",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1112,
+      "name": "Рунический поток",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Рунический поток",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1113,
+      "name": "Магический образ",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Магический образ",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 18,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1312,
+      "name": "Сглаз",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Сглаз",
+            "recovery": "LONG_REST",
+            "max": "@mod.cha",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1526,
+      "name": "Одержимость фантомом",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Одержимость фантомом",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1527,
+      "name": "Вуаль смерти",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Вуаль смерти",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 18,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1528,
+      "name": "Талисман неудачи",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Талисман неудачи",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1529,
+      "name": "Кровные узы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Кровные узы",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1532,
+      "name": "Ужасающий лик",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Ужасающий лик",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 400,
+      "name": "Чутьё крови",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Чутьё крови",
+            "recovery": "LONG_REST",
+            "max": "1+@mod.con",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 402,
+      "name": "Кровь стаи",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Кровь стаи",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 485,
+      "name": "Духовный лидер",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Духовный лидер",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 541,
+      "name": "Неестественный рост",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Неестественный рост",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 926,
+      "name": "Могучий стрелок",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Могучий стрелок",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 928,
+      "name": "Колебатель земли",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Колебатель земли",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1435,
+      "name": "Свой среди зверей",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Свой среди зверей",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1436,
+      "name": "Транс зверовода",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Транс зверовода",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1437,
+      "name": "Первобытная форма",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Первобытная форма",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 422,
+      "name": "Глаза заклинателя",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Глаза заклинателя",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 423,
+      "name": "Расплата стража",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Расплата стража",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              },
+              {
+                "level": 15,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 556,
+      "name": "Боевая удаль",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Боевая удаль",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 570,
+      "name": "Жестокие удары",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Жестокие удары",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 15,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 572,
+      "name": "Псионические силы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "psi-points",
+            "name": "Пси-очки",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 4
+              },
+              {
+                "level": 7,
+                "max": 7
+              },
+              {
+                "level": 10,
+                "max": 9
+              },
+              {
+                "level": 18,
+                "max": 14
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 580,
+      "name": "Боевая метамагия",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "sorcery-points",
+            "name": "Единицы чародейства",
+            "shortName": "Чародейство",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 7,
+                "max": 4
+              },
+              {
+                "level": 9,
+                "max": 5
+              },
+              {
+                "level": 11,
+                "max": 6
+              },
+              {
+                "level": 13,
+                "max": 7
+              },
+              {
+                "level": 15,
+                "max": 8
+              },
+              {
+                "level": 17,
+                "max": 9
+              },
+              {
+                "level": 19,
+                "max": 10
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 585,
+      "name": "Боевая песнь",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Боевая песнь",
+            "recovery": "LONG_REST",
+            "max": "@mod.cha",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 591,
+      "name": "Аптечка",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "bandages",
+            "name": "Повязки",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 3
+              },
+              {
+                "level": 7,
+                "max": 4
+              },
+              {
+                "level": 10,
+                "max": 5
+              },
+              {
+                "level": 17,
+                "max": 6
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 593,
+      "name": "Целительный отдых",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Целительный отдых",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 896,
+      "name": "Адепт стрелкового оружия",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "grit",
+            "name": "Очки стойкости",
+            "shortName": "Стойкость",
+            "recovery": "SHORT_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1139,
+      "name": "Ваятель металла",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Ваятель металла",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              },
+              {
+                "level": 7,
+                "max": 2
+              },
+              {
+                "level": 15,
+                "max": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1141,
+      "name": "Неподатливая плоть",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Неподатливая плоть",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1145,
+      "name": "Неостановимое оружие",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Неостановимое оружие",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 7,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1146,
+      "name": "Драконье восстановление",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Драконье восстановление",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1150,
+      "name": "Бледный всадник",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Бледный всадник",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1156,
+      "name": "Высоко в седле",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Высоко в седле",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1157,
+      "name": "Мастерство воздушного боя",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Мастерство воздушного боя",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 7,
+                "max": 5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1165,
+      "name": "Непреступный бастион",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Непреступный бастион",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 18,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1171,
+      "name": "Зубы хамсина",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Зубы хамсина",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 18,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1468,
+      "name": "Пережить бурю",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Пережить бурю",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1469,
+      "name": "Живой щит",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Живой щит",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 7,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1475,
+      "name": "Быстрое создание",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Быстрое создание",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 7,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1650,
+      "name": "Намерение убийцы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Намерение убийцы",
+            "recovery": "SHORT_REST",
+            "max": "@mod.con",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1655,
+      "name": "Последний вздох",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Последний вздох",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 18,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2025,
+      "name": "Заговорённая жизнь",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Заговорённая жизнь",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2030,
+      "name": "Сжигание урона",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Сжигание урона",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 7,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2033,
+      "name": "Неукротимая душа",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Неукротимая душа",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 15,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2046,
+      "name": "Оружие света",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Оружие света",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 15,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2047,
+      "name": "Святой крест",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Святой крест",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 18,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 859,
+      "name": "Искупление",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "atonement-dice",
+            "name": "Кости искупления",
+            "shortName": "Искупление",
+            "recovery": "SHORT_REST",
+            "max": "@classLevel"
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 863,
+      "name": "Божий труд",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Божий труд",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 11,
+                "max": 1
+              },
+              {
+                "level": 17,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 864,
+      "name": "Просвещённый голос",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Просвещённый голос",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 870,
+      "name": "Улучшенная эмпатическая связь",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Улучшенная эмпатическая связь",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1690,
+      "name": "Внутренний демон",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Внутренний демон",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 518,
+      "name": "Дурная слава",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Дурная слава",
+            "recovery": "LONG_REST",
+            "max": "@mod.cha",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 520,
+      "name": "Ци",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "ki",
+            "name": "Очки ци",
+            "shortName": "Ци",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 2
+              },
+              {
+                "level": 6,
+                "max": 4
+              },
+              {
+                "level": 9,
+                "max": 6
+              },
+              {
+                "level": 12,
+                "max": 8
+              },
+              {
+                "level": 15,
+                "max": 10
+              },
+              {
+                "level": 18,
+                "max": 12
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 531,
+      "name": "Хождение сквозь мрак",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Хождение сквозь мрак",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 9,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 533,
+      "name": "Чёрная агония",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Чёрная агония",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 538,
+      "name": "Последний трюк",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Последний трюк",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 872,
+      "name": "Предвестник веры",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Предвестник веры",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 874,
+      "name": "Вид верующего",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Вид верующего",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 9,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 875,
+      "name": "Посох кары",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Посох кары",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 13,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 966,
+      "name": "Упорно выживающий",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Упорно выживающий",
+            "recovery": "SHORT_REST",
+            "max": "@mod.cha",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1191,
+      "name": "Доблесть",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "valor-points",
+            "name": "Очки доблести",
+            "shortName": "Доблесть",
+            "recovery": "SHORT_REST",
+            "max": "2*@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1202,
+      "name": "Удача плута",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Удача плута",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1204,
+      "name": "Исчезновение",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Исчезновение",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1205,
+      "name": "Теневой путь",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Теневой путь",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 9,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1206,
+      "name": "Стать тенью",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Стать тенью",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 13,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1512,
+      "name": "Верный скакун",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Верный скакун",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1518,
+      "name": "Вестник неудач",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "hex-points",
+            "name": "Единицы сглаза",
+            "shortName": "Сглаз",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 3
+              },
+              {
+                "level": 13,
+                "max": 5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1039,
+      "name": "Путь войны",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Путь войны",
+            "recovery": "LONG_REST",
+            "max": "@mod.int",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1043,
+      "name": "Учёный по заговорам",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Учёный по заговорам",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 5,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1044,
+      "name": "Совершенное открытие",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Совершенное открытие",
+            "recovery": "LONG_REST",
+            "max": "@mod.int",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1045,
+      "name": "Незавершённая работа",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Незавершённая работа",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 9,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 309,
+      "name": "Проклятая кровь",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Проклятая кровь",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              },
+              {
+                "level": 6,
+                "max": 2
+              },
+              {
+                "level": 11,
+                "max": 3
+              },
+              {
+                "level": 17,
+                "max": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 335,
+      "name": "Клеймо наказания",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Клеймо наказания",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 911,
+      "name": "Эфирный шаг",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Эфирный шаг",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 7,
+                "max": 1
+              },
+              {
+                "level": 15,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 892,
+      "name": "Странный метаболизм",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Странный метаболизм",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 7,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 895,
+      "name": "Высшая мутация",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Высшая мутация",
+            "recovery": "LONG_REST",
+            "max": "@mod.int",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 922,
+      "name": "Мастерство преследователя",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Мастерство преследователя",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 11,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 408,
+      "name": "Бомбы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "bombs",
+            "name": "Бомбы",
+            "recovery": "SHORT_REST",
+            "max": "10+2*@classLevel"
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 415,
+      "name": "Реагенты",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "reagent-dice",
+            "name": "Кости реагентов",
+            "shortName": "Реагенты",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 3
+              },
+              {
+                "level": 4,
+                "max": 4
+              },
+              {
+                "level": 5,
+                "max": 5
+              },
+              {
+                "level": 6,
+                "max": 6
+              },
+              {
+                "level": 7,
+                "max": 7
+              },
+              {
+                "level": 8,
+                "max": 8
+              },
+              {
+                "level": 9,
+                "max": 9
+              },
+              {
+                "level": 10,
+                "max": 10
+              },
+              {
+                "level": 11,
+                "max": 11
+              },
+              {
+                "level": 12,
+                "max": 12
+              },
+              {
+                "level": 13,
+                "max": 13
+              },
+              {
+                "level": 14,
+                "max": 14
+              },
+              {
+                "level": 15,
+                "max": 15
+              },
+              {
+                "level": 16,
+                "max": 16
+              },
+              {
+                "level": 17,
+                "max": 17
+              },
+              {
+                "level": 18,
+                "max": 18
+              },
+              {
+                "level": 19,
+                "max": 19
+              },
+              {
+                "level": 20,
+                "max": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1579,
+      "name": "Спектральный анализатор",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Спектральный анализатор",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 2,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1582,
+      "name": "Контрразряд",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Контрразряд",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1587,
+      "name": "Безжизненные органы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Безжизненные органы",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 459,
+      "name": "Проблеск гениальности",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Проблеск гениальности",
+            "recovery": "LONG_REST",
+            "max": "@mod.int",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 463,
+      "name": "Глубокая проницательность",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Глубокая проницательность",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 18,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1664,
+      "name": "Зов дикой природы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Зов дикой природы",
+            "recovery": "LONG_REST",
+            "max": "@mod.int",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1671,
+      "name": "Магистр следования",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Магистр следования",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1680,
+      "name": "Эксперт медицины",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Эксперт медицины",
+            "recovery": "LONG_REST",
+            "max": "@mod.int",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1733,
+      "name": "Риторика",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Риторика",
+            "recovery": "SHORT_REST",
+            "max": "@mod.int",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1738,
+      "name": "Слова Силы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Слова Силы",
+            "recovery": "SHORT_REST",
+            "max": "@mod.int",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1739,
+      "name": "Непоколебимая воля",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Непоколебимая воля",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 483,
+      "name": "Великий дух тотема",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Великий дух тотема",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 11,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1696,
+      "name": "Злой глаз",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Злой глаз",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1700,
+      "name": "Неистовое колдовство",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Неистовое колдовство",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1705,
+      "name": "Духовный чемпион",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Духовный чемпион",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1706,
+      "name": "Жизнедатель",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Жизнедатель",
+            "recovery": "LONG_REST",
+            "max": "@classLevel"
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1714,
+      "name": "Духовное пробуждение",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Духовное пробуждение",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1782,
+      "name": "Великое мастерство",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Великое мастерство",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1783,
+      "name": "Первичный проводник",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Первичный проводник",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1802,
+      "name": "Драконья форма",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Драконья форма",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 492,
+      "name": "Магический взгляд",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Магический взгляд",
+            "recovery": "LONG_REST",
+            "max": "@mod.int",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 504,
+      "name": "Иссушение магии",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Иссушение магии",
+            "recovery": "LONG_REST",
+            "max": "@mod.int",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1754,
+      "name": "Прицельное перемещение",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Прицельное перемещение",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 15,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1755,
+      "name": "Элитный лучник",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Элитный лучник",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 20,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1756,
+      "name": "Танец клинков",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Танец клинков",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1761,
+      "name": "Покров тьмы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Покров тьмы",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1764,
+      "name": "Затуманивание разума",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Затуманивание разума",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 15,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1768,
+      "name": "Прилив силы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Прилив силы",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 7,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1772,
+      "name": "Связь стража",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Связь стража",
+            "recovery": "LONG_REST",
+            "max": "@mod.int",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 527,
+      "name": "Призрачный облик",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Призрачный облик",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 530,
+      "name": "Разрушение души",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Разрушение души",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 20,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1810,
+      "name": "Поток ярости",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Поток ярости",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 15,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1816,
+      "name": "Сочувствующий жест",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Сочувствующий жест",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 2
+              },
+              {
+                "level": 6,
+                "max": 3
+              },
+              {
+                "level": 11,
+                "max": 4
+              },
+              {
+                "level": 15,
+                "max": 5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1818,
+      "name": "Священная эманация",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Священная эманация",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 11,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1820,
+      "name": "Спектральная трансформация",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Спектральная трансформация",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 15,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 535,
+      "name": "Второе дыхание",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Второе дыхание",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              },
+              {
+                "level": 14,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 536,
+      "name": "Боевые приёмы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "maneuver-dice",
+            "name": "Кости приёмов",
+            "shortName": "Приёмы",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 2,
+                "max": 2
+              },
+              {
+                "level": 4,
+                "max": 3
+              },
+              {
+                "level": 8,
+                "max": 4
+              },
+              {
+                "level": 12,
+                "max": 5
+              },
+              {
+                "level": 16,
+                "max": 6
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 552,
+      "name": "Всплеск действий",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Всплеск действий",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              },
+              {
+                "level": 20,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 554,
+      "name": "Неукротимый",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Неукротимый",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 9,
+                "max": 1
+              },
+              {
+                "level": 13,
+                "max": 2
+              },
+              {
+                "level": 17,
+                "max": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1831,
+      "name": "Разрушительный критический удар",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Разрушительный критический удар",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1832,
+      "name": "Легендарный чемпион",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Легендарный чемпион",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 18,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1860,
+      "name": "Непреклонный дух",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Непреклонный дух",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1864,
+      "name": "Легендарный ронин",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Легендарный ронин",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 18,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1867,
+      "name": "Мощь рун",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Мощь рун",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1868,
+      "name": "Страж рун",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Страж рун",
+            "recovery": "LONG_REST",
+            "max": "@mod.con",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1875,
+      "name": "Перенос сознания",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Перенос сознания",
+            "recovery": "SHORT_REST",
+            "max": "@mod.cha",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1880,
+      "name": "Зачарованный выстрел",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Зачарованный выстрел",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1885,
+      "name": "Легендарный сильванский лучник",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Легендарный сильванский лучник",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 18,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2001,
+      "name": "Гнев крестоносца",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Гнев крестоносца",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2004,
+      "name": "Ревностная ярость",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Ревностная ярость",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2342,
+      "name": "Легендарный мистик",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Легендарный мистик",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 18,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 563,
+      "name": "Мистические техники",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "ki",
+            "name": "Очки ци",
+            "shortName": "Ци",
+            "recovery": "SHORT_REST",
+            "max": "@classLevel+@mod.wis"
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1892,
+      "name": "Практикуемые удары",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Практикуемые удары",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1907,
+      "name": "Мастер пяти элементов",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Мастер пяти элементов",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1922,
+      "name": "Светящая вспышка",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Светящая вспышка",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1925,
+      "name": "Устрашающее прикосновение",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Устрашающее прикосновение",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1940,
+      "name": "Мастер стали",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Мастер стали",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1955,
+      "name": "Уличные приёмы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "maneuver-dice",
+            "name": "Кости приёмов",
+            "shortName": "Приёмы",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 2
+              },
+              {
+                "level": 7,
+                "max": 3
+              },
+              {
+                "level": 15,
+                "max": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1976,
+      "name": "Мастер урагана",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Мастер урагана",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1985,
+      "name": "Небесная защита",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Небесная защита",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1986,
+      "name": "Свет небес",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Свет небес",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1987,
+      "name": "Мастер священных чернил",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Мастер священных чернил",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1989,
+      "name": "Героическая личность",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Героическая личность",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1999,
+      "name": "Мастер энтропии",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Мастер энтропии",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 612,
+      "name": "Воодушевляющее слово",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Воодушевляющее слово",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 3
+              },
+              {
+                "level": 4,
+                "max": 4
+              },
+              {
+                "level": 8,
+                "max": 5
+              },
+              {
+                "level": 13,
+                "max": 6
+              },
+              {
+                "level": 17,
+                "max": 7
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 614,
+      "name": "Тактические приёмы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "maneuver-dice",
+            "name": "Кости приёмов",
+            "shortName": "Приёмы",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 2,
+                "max": 2
+              },
+              {
+                "level": 5,
+                "max": 3
+              },
+              {
+                "level": 11,
+                "max": 4
+              },
+              {
+                "level": 17,
+                "max": 5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 623,
+      "name": "Боевой клич",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Боевой клич",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 9,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2094,
+      "name": "Пламя надежды",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Пламя надежды",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2098,
+      "name": "Вожак стаи",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Вожак стаи",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2108,
+      "name": "Помечен к смерти",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Помечен к смерти",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 18,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 633,
+      "name": "Ярость",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "rage",
+            "name": "Ярость",
+            "recovery": "SHORT_REST_ONE",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 2
+              },
+              {
+                "level": 4,
+                "max": 3
+              },
+              {
+                "level": 8,
+                "max": 4
+              },
+              {
+                "level": 12,
+                "max": 5
+              },
+              {
+                "level": 17,
+                "max": 6
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 636,
+      "name": "Дикие приёмы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "maneuver-dice",
+            "name": "Кости приёмов",
+            "shortName": "Приёмы",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 2,
+                "max": 2
+              },
+              {
+                "level": 5,
+                "max": 3
+              },
+              {
+                "level": 11,
+                "max": 4
+              },
+              {
+                "level": 17,
+                "max": 5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2123,
+      "name": "Знание предков",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Знание предков",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2139,
+      "name": "Устрашающее присутствие",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Устрашающее присутствие",
+            "recovery": "LONG_REST",
+            "max": "@mod.con",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2151,
+      "name": "Жестокие удары",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Жестокие удары",
+            "recovery": "LONG_REST",
+            "max": "@mod.con",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2157,
+      "name": "Могучий удар",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Могучий удар",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2172,
+      "name": "Заразная ярость",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Заразная ярость",
+            "recovery": "LONG_REST",
+            "max": "@mod.con",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2174,
+      "name": "Чувство магии",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Чувство магии",
+            "recovery": "LONG_REST",
+            "max": "@mod.con",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 661,
+      "name": "Коварные приёмы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "maneuver-dice",
+            "name": "Кости приёмов",
+            "shortName": "Приёмы",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 2,
+                "max": 2
+              },
+              {
+                "level": 5,
+                "max": 3
+              },
+              {
+                "level": 11,
+                "max": 4
+              },
+              {
+                "level": 17,
+                "max": 5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 676,
+      "name": "Всплеск удачи",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Всплеск удачи",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 20,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2200,
+      "name": "Похититель заклинаний",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Похититель заклинаний",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2207,
+      "name": "Смертельный удар",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Смертельный удар",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2229,
+      "name": "Псионическое пробуждение",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "psi-points",
+            "name": "Пси-очки",
+            "recovery": "LONG_REST",
+            "max": "@classLevel"
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2246,
+      "name": "Мастер дуэлей",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Мастер дуэлей",
+            "recovery": "SHORT_REST",
+            "max": "@mod.cha",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2265,
+      "name": "Сумрачная завеса",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Сумрачная завеса",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 13,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2280,
+      "name": "Беспощадный удар",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Беспощадный удар",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2289,
+      "name": "Древние реликвии",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Древние реликвии",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 7,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2293,
+      "name": "Ограниченная Дикая форма",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Ограниченная Дикая форма",
+            "recovery": "SHORT_REST_ONE",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 683,
+      "name": "Стойкость",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "fortitude-dice",
+            "name": "Кости стойкости",
+            "shortName": "Стойкость",
+            "recovery": "SHORT_REST",
+            "max": "1+@classLevel"
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 692,
+      "name": "Житейская мудрость",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Житейская мудрость",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2316,
+      "name": "Мастер своего дела",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Мастер своего дела",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 701,
+      "name": "Добыча следопыта",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Добыча следопыта",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2395,
+      "name": "Стихийное дыхание",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Стихийное дыхание",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2401,
+      "name": "Страж фей",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Страж фей",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 11,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2402,
+      "name": "Весёлый шаг",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Весёлый шаг",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2403,
+      "name": "Экстропланарный чувства",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Экстропланарный чувства",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2413,
+      "name": "Единство с роем",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Единство с роем",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2414,
+      "name": "Повелитель роя",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Повелитель роя",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 15,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
