@@ -1,0 +1,5484 @@
+{
+  "description": "Магические предметы вне DMG: заряды и постоянные бонусы. Источник — gen_magic_items_sources.py",
+  "records": [
+    {
+      "table": "artifactes",
+      "id": 769,
+      "name": "Абракадабрус",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 20,
+          "recharge": "1к20",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1248,
+      "name": "Учет и оценка всего сущего",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-accounting_and_valuation_of_all_things",
+            "name": "Учет и оценка всего сущего",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 782,
+      "name": "Акмон, молот Пирфора",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-akmon,_hammer_of_purphoros",
+            "name": "Акмон, молот Пирфора",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.fire"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 540,
+      "name": "Алхимический компендиум",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 541,
+      "name": "Универсальный инструмент +1",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-all-purpose_tool_+1",
+            "name": "Универсальный инструмент +1",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 542,
+      "name": "Универсальный инструмент +2",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-all-purpose_tool_+2",
+            "name": "Универсальный инструмент +2",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 543,
+      "name": "Универсальный инструмент +3",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-all-purpose_tool_+3",
+            "name": "Универсальный инструмент +3",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 869,
+      "name": "Аметистовый магнетит",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 6,
+          "recharge": "1к6",
+          "rechargeEvent": "DAWN"
+        },
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-amethyst_lodestone",
+            "name": "Аметистовый магнетит",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "save.advantage.strength"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 814,
+      "name": "Амулет защиты от превращения",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 544,
+      "name": "Амулет благочестия +1",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-amulet_of_the_devout_+1",
+            "name": "Амулет благочестия +1",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 545,
+      "name": "Амулет благочестия +2",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-amulet_of_the_devout_+2",
+            "name": "Амулет благочестия +2",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 546,
+      "name": "Амулет благочестия +3",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-amulet_of_the_devout_+3",
+            "name": "Амулет благочестия +3",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1249,
+      "name": "Амулет Преисподней",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-amulet_of_the_inferno",
+            "name": "Амулет Преисподней",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              },
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              }
+            ],
+            "flags": [
+              "resistance.cold"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 547,
+      "name": "Магический гримуар +1",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-arcane_grimoire_+1",
+            "name": "Магический гримуар +1",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 548,
+      "name": "Магический гримуар +2",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-arcane_grimoire_+2",
+            "name": "Магический гримуар +2",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 549,
+      "name": "Магический гримуар +3",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-arcane_grimoire_+3",
+            "name": "Магический гримуар +3",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 507,
+      "name": "Магическая силовая броня",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-arcane_propulsion_armor",
+            "name": "Магическая силовая броня",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "movement.walk",
+                "mode": "add",
+                "value": "5",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 508,
+      "name": "Доспех магической силы",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 6,
+          "recharge": "1к6",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1127,
+      "name": "Доспехи невесомости",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 5,
+          "recharge": "1к4+1",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 551,
+      "name": "Астрологический архив",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 553,
+      "name": "Атлас бесконечных горизонтов",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 742,
+      "name": "Печатка гильдии Азориус",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 503,
+      "name": "Лазурное лезвие",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 554,
+      "name": "Ступа и Пестик Бабы Яги",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 12,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 499,
+      "name": "Жетон дозора",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-badge_of_the_watch",
+            "name": "Жетон дозора",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "2",
+                "priority": 20,
+                "condition": "self.armor === \"noShield\""
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 729,
+      "name": "Таранный щит",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 468,
+      "name": "Корона бехолдеров Белаширры",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+3",
+          "rechargeEvent": "DAWN"
+        },
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-belashyrra's_beholder_crown",
+            "name": "Корона бехолдеров Белаширры",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "sense.darkvision",
+                "mode": "upgrade",
+                "value": "120",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 558,
+      "name": "Ветвь с колокольчиками",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 434,
+      "name": "Маска чёрного дракона",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-black_dragon_mask",
+            "name": "Маска чёрного дракона",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.acid"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 397,
+      "name": "Амулет чёрного черепа",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 6,
+          "recharge": "1к6",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 852,
+      "name": "Скипетр взрыва",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-blast_scepter",
+            "name": "Скипетр взрыва",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.fire",
+              "resistance.lightning"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1121,
+      "name": "Взрывные очки",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 559,
+      "name": "Татуировка кровавой ярости",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 560,
+      "name": "Фиал с кровью +1",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-bloodwell_vial_+1",
+            "name": "Фиал с кровью +1",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 561,
+      "name": "Фиал с кровью +2",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-bloodwell_vial_+2",
+            "name": "Фиал с кровью +2",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 562,
+      "name": "Фиал с кровью +3",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-bloodwell_vial_+3",
+            "name": "Фиал с кровью +3",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 956,
+      "name": "Маска Синего Дракона",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-blue_dragon_mask",
+            "name": "Маска Синего Дракона",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.lightning"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 743,
+      "name": "Печатка гильдии Бороса",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1231,
+      "name": "Наручи Асмодея",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-bracers_of_asmodeus",
+            "name": "Наручи Асмодея",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "2",
+                "priority": 20,
+                "condition": "self.armor === \"none\" && self.armor === \"noShield\""
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1183,
+      "name": "Наручи стремительности",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-bracers_of_celerity",
+            "name": "Наручи стремительности",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "movement.walk",
+                "mode": "add",
+                "value": "10",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1135,
+      "name": "Кираса Баланса",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 4,
+          "recharge": "1к4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 922,
+      "name": "Погибель заговорщика",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 4,
+          "recharge": "1к4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1184,
+      "name": "Плащ увеличения",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 514,
+      "name": "Амулет командования растениями",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 842,
+      "name": "Обгоревшая волшебная палочка снарядов",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 7
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 631,
+      "name": "Хронолометр",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-chronolometer",
+            "name": "Хронолометр",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "save.intelligence",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 923,
+      "name": "Венец колючего зрения",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-circlet_of_barbed_vision",
+            "name": "Венец колючего зрения",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "ability.charisma",
+                "mode": "add",
+                "value": "-2",
+                "priority": 20
+              }
+            ],
+            "flags": [
+              "initiative.advantage"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 527,
+      "name": "Когти бурого увальня",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-claws_of_the_umber_hulk",
+            "name": "Когти бурого увальня",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "movement.burrow",
+                "mode": "upgrade",
+                "value": "20",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1132,
+      "name": "Заводные доспехи",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 4,
+          "recharge": "1к4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1258,
+      "name": "Дубина забвения",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 5,
+          "recharge": "1к3+1",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 900,
+      "name": "Пальто с воротником",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        },
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-coat_of_the_crest",
+            "name": "Пальто с воротником",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 565,
+      "name": "Трость Рао",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 6,
+          "recharge": "1к6",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1195,
+      "name": "Корона Вестемара",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1167,
+      "name": "Тиара кружащихся комет",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 6,
+          "recharge": "1к6",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 882,
+      "name": "Хрустальный клинок",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 566,
+      "name": "Кристаллическая хроника",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 943,
+      "name": "Оберег Смертоходца",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-deathwalker’s_ward",
+            "name": "Оберег Смертоходца",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "save.advantage.death"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1139,
+      "name": "Колода измерений",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 6,
+          "recharge": "1к6",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1196,
+      "name": "Фокусировка из кристалла Делериума",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-delerium_crystal_focus",
+            "name": "Фокусировка из кристалла Делериума",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1094,
+      "name": "Когти Искателя",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-delver's_claws",
+            "name": "Когти Искателя",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "sense.blindsight",
+                "mode": "upgrade",
+                "value": "15",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1220,
+      "name": "Демоническая кожа",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-demon_skin",
+            "name": "Демоническая кожа",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.poison"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 567,
+      "name": "Демономикон Иггвильв",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 8,
+          "recharge": "1к8",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 627,
+      "name": "Пространственная петля",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-dimensional_loop",
+            "name": "Пространственная петля",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "save.strength",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "sense.darkvision",
+                "mode": "upgrade",
+                "value": "60",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 746,
+      "name": "Печатка гильдии Димир",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1043,
+      "name": "Дракоблеск",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 497,
+      "name": "Драконий посох Ахайрона",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к10",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 537,
+      "name": "Топитель",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-drown",
+            "name": "Топитель",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.cold"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 572,
+      "name": "Двойственная рукопись",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 831,
+      "name": "Орлиный свисток",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1065,
+      "name": "Серьга сообщения",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 5,
+          "recharge": "1к4+1",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 490,
+      "name": "Ушной червь",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 4,
+          "recharge": "1к4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1025,
+      "name": "Мистический посох",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 611,
+      "name": "Бесконечный колчан",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 510,
+      "name": "Улучшенная магическая фокусировка",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-enhanced_arcane_focus",
+            "name": "Улучшенная магическая фокусировка",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 511,
+      "name": "Улучшенная защита",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-enhanced_defense",
+            "name": "Улучшенная защита",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1173,
+      "name": "Эгида Эвриаллы",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-euryale's_aegis",
+            "name": "Эгида Эвриаллы",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.poison"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 623,
+      "name": "Палочка неудачного эксперимента",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 2,
+          "recharge": "1к6+1",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 617,
+      "name": "Запредельный механизм",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-far_gear",
+            "name": "Запредельный механизм",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "save.charisma",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": [
+              "skill.intimidation.advantage"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1129,
+      "name": "Доспехи фей",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1198,
+      "name": "Огненное копье",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 5,
+          "recharge": "все"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 577,
+      "name": "Гремящий трактат",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1001,
+      "name": "Пузырьковая трубка игрока",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 578,
+      "name": "Татуировка призрачных шагов",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1126,
+      "name": "Доспехи мрака",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 677,
+      "name": "Перчатки ловли душ",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-gloves_of_soul_catching",
+            "name": "Перчатки ловли душ",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "ability.constitution",
+                "mode": "upgrade",
+                "value": "20",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 744,
+      "name": "Печатка гильдии Голгари",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 957,
+      "name": "Маска Зеленого Дракона",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-green_dragon_mask",
+            "name": "Маска Зеленого Дракона",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "sense.darkvision",
+                "mode": "upgrade",
+                "value": "60",
+                "priority": 20
+              }
+            ],
+            "flags": [
+              "resistance.poison"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 745,
+      "name": "Печатка гильдии Груул",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 580,
+      "name": "Эмблема стража",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 417,
+      "name": "Посох Галфиас",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1153,
+      "name": "Молот рунного фокуса",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 840,
+      "name": "Укус Харкона",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-harkon's_bite",
+            "name": "Укус Харкона",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "abilityCheck",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "save.strength",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "save.dexterity",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "save.constitution",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "save.intelligence",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "save.wisdom",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "save.charisma",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 374,
+      "name": "Шляпа вредителей",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 435,
+      "name": "Хазирун",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 4,
+          "recharge": "1к4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 581,
+      "name": "Букварь Ткача Сердец",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 665,
+      "name": "Шлем командования дьяволами",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1201,
+      "name": "Шлем Покровителя святых",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-helm_of_patron_saints",
+            "name": "Шлем Покровителя святых",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1088,
+      "name": "Шлем совершенного потенциала",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 6,
+          "recharge": "1к6",
+          "rechargeEvent": "DAWN"
+        },
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-helm_of_perfect_potential",
+            "name": "Шлем совершенного потенциала",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "skill.deception.advantage",
+              "skill.insight.advantage"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 793,
+      "name": "Шлем богов",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 519,
+      "name": "Шлем подводных действий",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-helm_of_underwater_action",
+            "name": "Шлем подводных действий",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "sense.darkvision",
+                "mode": "upgrade",
+                "value": "60",
+                "priority": 20
+              },
+              {
+                "key": "movement.swim",
+                "mode": "upgrade",
+                "value": "30",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1226,
+      "name": "Еретик",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 6,
+          "recharge": "1к4+1",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 370,
+      "name": "Удобный мешочек специй Хеварда",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1003,
+      "name": "Доспех наемников Хеварда",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-heward's_hireling_armor",
+            "name": "Доспех наемников Хеварда",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1078,
+      "name": "Посох тут-там",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 4,
+          "recharge": "1к4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 415,
+      "name": "Святой символ Равенкинд",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 356,
+      "name": "Рог беззвучного сигнала",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 4
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 716,
+      "name": "Охотничье пальто",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1236,
+      "name": "Инфернальный амулет",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-infernal_amulet",
+            "name": "Инфернальный амулет",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 811,
+      "name": "Слиток с руной Скёльд",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-ingot_of_the_skold_rune",
+            "name": "Слиток с руной Скёльд",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1203,
+      "name": "Непостижимый посох",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 20,
+          "recharge": "2к10",
+          "rechargeEvent": "DAWN"
+        },
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-inscrutable_staff",
+            "name": "Непостижимый посох",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 338,
+      "name": "Инструмент надписей",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 535,
+      "name": "Железный Клык",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        },
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-ironfang",
+            "name": "Железный Клык",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "sense.tremorsense",
+                "mode": "upgrade",
+                "value": "60",
+                "priority": 20
+              }
+            ],
+            "flags": [
+              "resistance.acid"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 747,
+      "name": "Печатка гильдии Иззет",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1189,
+      "name": "Ледяной посох Джакариона",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+4",
+          "rechargeEvent": "DAWN"
+        },
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-jakarion's_staff_of_frost",
+            "name": "Ледяной посох Джакариона",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.cold"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1151,
+      "name": "Маска шута",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-jester's_mask",
+            "name": "Маска шута",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 792,
+      "name": "Хрусор, копьё Гелиода",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 946,
+      "name": "Поцелуй Вестницы Перемен",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-kiss_of_the_changebringer",
+            "name": "Поцелуй Вестницы Перемен",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "save.strength",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "save.dexterity",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "save.constitution",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "save.intelligence",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "save.wisdom",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "save.charisma",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 810,
+      "name": "Скипетр Королнора",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 467,
+      "name": "Кирзинова жижа",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-kyrzin's_ooze",
+            "name": "Кирзинова жижа",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.poison",
+              "resistance.acid"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 698,
+      "name": "Доспех последней битвы",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-last_stand_armor",
+            "name": "Доспех последней битвы",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1004,
+      "name": "Кожаный доспех голема",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-leather_golem_armor",
+            "name": "Кожаный доспех голема",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": [
+              "resistance.lightning"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 583,
+      "name": "Фолиант души и плоти",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 584,
+      "name": "Татуировка хорошей жизни",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-lifewell_tattoo",
+            "name": "Татуировка хорошей жизни",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.necrotic"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 456,
+      "name": "Живой доспех",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-living_armor",
+            "name": "Живой доспех",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.necrotic",
+              "resistance.poison",
+              "resistance.psychic"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1263,
+      "name": "Заряженные кости",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 7,
+          "recharge": "1к6+1"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1100,
+      "name": "Длинный лук целительного очага",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 8,
+          "recharge": "1к4+1",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 863,
+      "name": "Букварь Лорехольда",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 533,
+      "name": "Утерянная корона Безилмеров",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        },
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-lost_crown_of_besilmer",
+            "name": "Утерянная корона Безилмеров",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.psychic"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 400,
+      "name": "Маска зверя",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 658,
+      "name": "Маталоток",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-matalotok",
+            "name": "Маталоток",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "immunity.cold"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 668,
+      "name": "Панцирный доспех разума",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-mind_carapace_armor",
+            "name": "Панцирный доспех разума",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "save.advantage.intelligence",
+              "save.advantage.wisdom",
+              "save.advantage.charisma"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1180,
+      "name": "Корона стража разума",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-mindguard_crown",
+            "name": "Корона стража разума",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "save.advantage.intelligence",
+              "save.advantage.wisdom",
+              "save.advantage.charisma",
+              "resistance.psychic"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1101,
+      "name": "Мантия Мистраль",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-mistral_mantle",
+            "name": "Мантия Мистраль",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.cold"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 621,
+      "name": "Мифрильный доспех +1",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-mithral_+1_armor",
+            "name": "Мифрильный доспех +1",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 738,
+      "name": "Миззиевая мортира",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 4,
+          "recharge": "1к4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 790,
+      "name": "Расплавленная бронзовая кожа",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-molten_bronze_skin",
+            "name": "Расплавленная бронзовая кожа",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.fire"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 589,
+      "name": "Лунный серп +1",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-moon_sickle_+1",
+            "name": "Лунный серп +1",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 590,
+      "name": "Лунный серп +2",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-moon_sickle_+2",
+            "name": "Лунный серп +2",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 591,
+      "name": "Лунный серп +3",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-moon_sickle_+3",
+            "name": "Лунный серп +3",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 839,
+      "name": "Непенф",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-nepenthe",
+            "name": "Непенф",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "save.advantage.vsSpell"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1175,
+      "name": "Нетерильское кольцо защиты",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-netherese_ring_of_protection",
+            "name": "Нетерильское кольцо защиты",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "save.strength",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "save.dexterity",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "save.constitution",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "save.intelligence",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "save.wisdom",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "save.charisma",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1070,
+      "name": "Несущая ночь",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 6,
+          "recharge": "1к6",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 661,
+      "name": "Обсидианово-кремневые латы дракона",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-obsidian_flint_dragon_plate",
+            "name": "Обсидианово-кремневые латы дракона",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              }
+            ],
+            "flags": [
+              "resistance.poison"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 805,
+      "name": "Опал с руной Ильд",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-opal_of_the_ild_rune",
+            "name": "Опал с руной Ильд",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.cold"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1103,
+      "name": "Сфера Скорауса",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        },
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-orb_of_skoraeus",
+            "name": "Сфера Скорауса",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "sense.darkvision",
+                "mode": "upgrade",
+                "value": "120",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 728,
+      "name": "Сфера вуали",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-orb_of_the_veil",
+            "name": "Сфера вуали",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "ability.wisdom",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 841,
+      "name": "Щит ордена Серебряного дракона",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-order_of_the_silver_dragon_+2_shield",
+            "name": "Щит ордена Серебряного дракона",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 624,
+      "name": "Планетарий странника",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 7,
+          "recharge": "1к4+4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 748,
+      "name": "Печатка гильдии Орзова",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 736,
+      "name": "Маска сокола",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-peregrine_mask",
+            "name": "Маска сокола",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "movement.fly",
+                "mode": "upgrade",
+                "value": "60",
+                "priority": 20
+              }
+            ],
+            "flags": [
+              "initiative.advantage"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 411,
+      "name": "Пивафви сопротивления огню",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-piwafwi_of_fire_resistance",
+            "name": "Пивафви сопротивления огню",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.fire"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 594,
+      "name": "Кодекс Планолога",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1006,
+      "name": "Силовая броня",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-powered_armor",
+            "name": "Силовая броня",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "ability.strength",
+                "mode": "upgrade",
+                "value": "18",
+                "priority": 20
+              }
+            ],
+            "flags": [
+              "save.advantage.death"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 864,
+      "name": "Букварь Призмари",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 595,
+      "name": "Сборник защитных стихов",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 865,
+      "name": "Букварь Квандрикс",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 679,
+      "name": "Сияние",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-radiance",
+            "name": "Сияние",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 749,
+      "name": "Печатка гильдии Ракдоса",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 958,
+      "name": "Маска Красного Дракона",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-red_dragon_mask",
+            "name": "Маска Красного Дракона",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "sense.darkvision",
+                "mode": "upgrade",
+                "value": "60",
+                "priority": 20
+              }
+            ],
+            "flags": [
+              "resistance.fire"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 596,
+      "name": "Концертина гуляки",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-reveler's_concertina",
+            "name": "Концертина гуляки",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 597,
+      "name": "Барабан задающего ритм +1",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-rhythm-maker's_drum_+1",
+            "name": "Барабан задающего ритм +1",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 598,
+      "name": "Барабан задающего ритм +2",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-rhythm-maker's_drum_+2",
+            "name": "Барабан задающего ритм +2",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 599,
+      "name": "Барабан задающего ритм +3",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-rhythm-maker's_drum_+3",
+            "name": "Барабан задающего ритм +3",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "3",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 710,
+      "name": "Кольцо затуманивания",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1144,
+      "name": "Кольцо остроумия Головоломщика",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к4-1",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1179,
+      "name": "Кольцо оратора",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 6,
+          "recharge": "1к6",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1240,
+      "name": "Кольцо предательства",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "LONG_REST"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 401,
+      "name": "Кольцо зимы",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 12,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        },
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-ring_winter",
+            "name": "Кольцо зимы",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "immunity.cold"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 828,
+      "name": "Мантия лета",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-robe_of_summer",
+            "name": "Мантия лета",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.cold"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1131,
+      "name": "Жезл адского пламени",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-rod_of_hellish_flames",
+            "name": "Жезл адского пламени",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.fire"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 700,
+      "name": "Жезл возмездия",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1222,
+      "name": "Жезл семи частей",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 7,
+          "recharge": "1к4+3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 797,
+      "name": "Жезл Вониндода",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1150,
+      "name": "Мантия плута",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-rogue's_mantle",
+            "name": "Мантия плута",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "sense.darkvision",
+                "mode": "upgrade",
+                "value": "60",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 628,
+      "name": "Ротор возврата",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-rotor_of_return",
+            "name": "Ротор возврата",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "save.constitution",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1251,
+      "name": "Рубиновый жезл Асмодея",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 66,
+          "recharge": "6к6"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 878,
+      "name": "Рубин плетения",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1063,
+      "name": "Руидиевый доспех",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-ruidium_armor",
+            "name": "Руидиевый доспех",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.psychic"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1064,
+      "name": "Руидиевый щит",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-ruidium_shield",
+            "name": "Руидиевый щит",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.psychic"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1241,
+      "name": "Зеркало мудреца",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1106,
+      "name": "Священный амулет",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-sanctum_amulet",
+            "name": "Священный амулет",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.necrotic"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 879,
+      "name": "Сапфировый баклер",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-sapphire_buckler",
+            "name": "Сапфировый баклер",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.psychic",
+              "resistance.thunder"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1208,
+      "name": "Скипетр святого Витрувио",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1252,
+      "name": "Бич тени",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-scourge_of_shadow",
+            "name": "Бич тени",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "initiative.advantage",
+              "resistance.radiant",
+              "resistance.necrotic"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 750,
+      "name": "Печатка гильдии Селезнии",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 601,
+      "name": "Татуировка с клеймом Царства Теней",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-shadowfell_brand_tattoo",
+            "name": "Татуировка с клеймом Царства Теней",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "sense.darkvision",
+                "mode": "upgrade",
+                "value": "60",
+                "priority": 20
+              }
+            ],
+            "flags": [
+              "skill.stealth.advantage"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 806,
+      "name": "Осколок с руной Иса",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-shard_of_the_ise_rune",
+            "name": "Осколок с руной Иса",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.fire"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 666,
+      "name": "Щит скрытого лорда",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        },
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-shield_of_the_hidden_lord",
+            "name": "Щит скрытого лорда",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              }
+            ],
+            "flags": [
+              "resistance.fire"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1171,
+      "name": "Щит черепахи",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-shield_of_the_tortoise",
+            "name": "Щит черепахи",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 521,
+      "name": "Щит руны Увен",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-shield_of_the_uven_rune",
+            "name": "Щит руны Увен",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "immunity.cold"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1122,
+      "name": "Вопящие поножи",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 732,
+      "name": "Шелковая ненависть",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-silken_spite",
+            "name": "Шелковая ненависть",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "sense.darkvision",
+                "mode": "upgrade",
+                "value": "60",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 866,
+      "name": "Букварь Сильверквилл",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 751,
+      "name": "Печатка гильдии Симиков",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1170,
+      "name": "Шлем-череп",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-skull_helm",
+            "name": "Шлем-череп",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.cold",
+              "resistance.poison",
+              "resistance.necrotic"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 754,
+      "name": "Посох, ослепляющий небеса",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-skyblinder_staff",
+            "name": "Посох, ослепляющий небеса",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 660,
+      "name": "Монета души",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1243,
+      "name": "Монеты души",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 428,
+      "name": "Посох паука",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1120,
+      "name": "Веретено судьбы",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 6,
+          "recharge": "1к6",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 950,
+      "name": "Шпиль Слияния",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 8,
+          "recharge": "1к4+2",
+          "rechargeEvent": "DAWN"
+        },
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-spire_of_conflux",
+            "name": "Шпиль Слияния",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              },
+              {
+                "key": "spellSaveDC",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 352,
+      "name": "Посох птичьего щебета",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1213,
+      "name": "Посох силы Контаминации",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 20,
+          "recharge": "1"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 429,
+      "name": "Посох защиты",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+4",
+          "rechargeEvent": "DAWN"
+        },
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-staff_of_defense",
+            "name": "Посох защиты",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 723,
+      "name": "Посох дюнамантии",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 678,
+      "name": "Посох судьбы",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 6
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 354,
+      "name": "Посох цветов",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 402,
+      "name": "Посох Забытого",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 7,
+          "recharge": "1к4+3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 724,
+      "name": "Посох костяного когтя",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-staff_of_the_ivory_claw",
+            "name": "Посох костяного когтя",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1214,
+      "name": "Лук скрещенных звезд",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1117,
+      "name": "Арбалет звёздострел",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 500,
+      "name": "Камень Голорра",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1109,
+      "name": "Кираса камнелома",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-stonebreaker's_breastplate",
+            "name": "Кираса камнелома",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.bludgeoning",
+              "resistance.piercing",
+              "resistance.slashing"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 404,
+      "name": "Говорящий с камнями кристалл",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+4",
+          "rechargeEvent": "DAWN"
+        },
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-stonespeaking_crystal",
+            "name": "Говорящий с камнями кристалл",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "skill.investigation.advantage"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 734,
+      "name": "Штормовой пояс",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-stormgirdle",
+            "name": "Штормовой пояс",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "ability.strength",
+                "mode": "upgrade",
+                "value": "21",
+                "priority": 20
+              }
+            ],
+            "flags": [
+              "resistance.lightning",
+              "resistance.thunder"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 912,
+      "name": "Летний танец",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 659,
+      "name": "Меч Зариэль",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-sword_of_zariel",
+            "name": "Меч Зариэль",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "ability.charisma",
+                "mode": "upgrade",
+                "value": "20",
+                "priority": 20
+              },
+              {
+                "key": "movement.fly",
+                "mode": "upgrade",
+                "value": "90",
+                "priority": 20
+              },
+              {
+                "key": "sense.truesight",
+                "mode": "upgrade",
+                "value": "60",
+                "priority": 20
+              }
+            ],
+            "flags": [
+              "resistance.radiant",
+              "resistance.necrotic"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 855,
+      "name": "Тиарулай",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 6,
+          "recharge": "1к4+2",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 711,
+      "name": "Кровавая смерть",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-the_bloody_end",
+            "name": "Кровавая смерть",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "skill.intimidation.advantage"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 771,
+      "name": "Белоснежный кодицилл",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-the_codicil_of_white",
+            "name": "Белоснежный кодицилл",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.cold"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1216,
+      "name": "Щит Священного пламени",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1168,
+      "name": "Трезубец зова приливов",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 632,
+      "name": "Часы путешествия",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-timepiece_of_travel",
+            "name": "Часы путешествия",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "save.dexterity",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 534,
+      "name": "Высекающий Искры",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-tinderstrike",
+            "name": "Высекающий Искры",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.fire"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 952,
+      "name": "Костяшки камня титана",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-titanstone_knuckles",
+            "name": "Костяшки камня титана",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "ability.strength",
+                "mode": "upgrade",
+                "value": "22",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 433,
+      "name": "Двуручный серебряный меч",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-two-handed_silver_sword",
+            "name": "Двуручный серебряный меч",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "save.advantage.intelligence",
+              "save.advantage.wisdom",
+              "save.advantage.charisma",
+              "resistance.psychic"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 847,
+      "name": "Мифрильная кольчужная рубаха Ванрака",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-vanrak's_mithral_shirt",
+            "name": "Мифрильная кольчужная рубаха Ванрака",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "sense.darkvision",
+                "mode": "upgrade",
+                "value": "60",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 719,
+      "name": "Покров вредителей",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-verminshroud",
+            "name": "Покров вредителей",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "sense.darkvision",
+                "mode": "upgrade",
+                "value": "60",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 753,
+      "name": "Посох путешественника",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+4",
+          "rechargeEvent": "DAWN"
+        },
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-voyager_staff",
+            "name": "Посох путешественника",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "attack.spell",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 332,
+      "name": "Дирижёрская палочка",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 817,
+      "name": "Волшебная палочка опутывания",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 7,
+          "recharge": "1к6+1",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 346,
+      "name": "Палочка пиротехники",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 7,
+          "recharge": "1к6+1",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 348,
+      "name": "Палочка хмурых взглядов",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 347,
+      "name": "Палочка улыбок",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 405,
+      "name": "Жезл вязких шаров",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 7,
+          "recharge": "1к6",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 682,
+      "name": "Шлем бдительности",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-watchful_helm",
+            "name": "Шлем бдительности",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1111,
+      "name": "Сапоги путника",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-wayfarer's_boots",
+            "name": "Сапоги путника",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "movement.walk",
+                "mode": "add",
+                "value": "10",
+                "priority": 20
+              }
+            ],
+            "flags": [
+              "skill.survival.advantage"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 818,
+      "name": "Вэйз",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 7,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1155,
+      "name": "Оружие повеления Трона",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 5,
+          "recharge": "1к4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 619,
+      "name": "Звездная шестерня",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-wheel_of_stars",
+            "name": "Звездная шестерня",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "save.wisdom",
+                "mode": "add",
+                "value": "1",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 829,
+      "name": "Накидка белого дракона",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-white_dragon_cape",
+            "name": "Накидка белого дракона",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.cold"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 959,
+      "name": "Маска Белого Дракона",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-white_dragon_mask",
+            "name": "Маска Белого Дракона",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "sense.darkvision",
+                "mode": "upgrade",
+                "value": "60",
+                "priority": 20
+              }
+            ],
+            "flags": [
+              "resistance.cold"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 536,
+      "name": "Перст ветра",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-windvane",
+            "name": "Перст ветра",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [],
+            "flags": [
+              "resistance.lightning"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 528,
+      "name": "Полётное одеяние",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "все"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 437,
+      "name": "Волшебная палочка зимы",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 7,
+          "recharge": "1к6+1",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 868,
+      "name": "Букварь Уизерблум",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 3,
+          "recharge": "1к3",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 695,
+      "name": "Венец с призмами",
+      "mechanics": {
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-wreath_of_the_prism",
+            "name": "Венец с призмами",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "sense.darkvision",
+                "mode": "upgrade",
+                "value": "60",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 1254,
+      "name": "Башня из кованого железа",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        },
+        "activation": "EQUIPPED",
+        "activeEffects": [
+          {
+            "id": "item-wrought-iron_tower",
+            "name": "Башня из кованого железа",
+            "description": "",
+            "disabled": false,
+            "origin": "item",
+            "transfer": true,
+            "duration": {
+              "type": "permanent"
+            },
+            "changes": [
+              {
+                "key": "armorClass",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              },
+              {
+                "key": "save.strength",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              },
+              {
+                "key": "save.dexterity",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              },
+              {
+                "key": "save.constitution",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              },
+              {
+                "key": "save.intelligence",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              },
+              {
+                "key": "save.wisdom",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              },
+              {
+                "key": "save.charisma",
+                "mode": "add",
+                "value": "2",
+                "priority": 20
+              }
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 849,
+      "name": "Посох цветов Ивы",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 10,
+          "recharge": "1к6+4",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    },
+    {
+      "table": "artifactes",
+      "id": 812,
+      "name": "Трон драконьих черепов",
+      "mechanics": {
+        "resource": {
+          "maxCharges": 9,
+          "recharge": "все",
+          "rechargeEvent": "DAWN"
+        }
+      }
+    }
+  ]
+}
