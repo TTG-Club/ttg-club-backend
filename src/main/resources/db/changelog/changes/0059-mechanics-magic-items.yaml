@@ -1,0 +1,113 @@
+# Механика листа персонажа, партия 5: магические предметы книги мастера — заряды
+# (максимум, формула и событие восстановления) и постоянные бонусы активными эффектами.
+# Данные — db/changelog/data/mechanics/0059-magic-items.json, собраны
+# db/content/mechanics/gen_magic_items.py. Заливка — MechanicsDataChange: механика сливается
+# с текущей, заполненное в мастерской не затирается.
+# Откат снимает блоки resource, activation и activeEffects только там, где они совпадают
+# с партией.
+databaseChangeLog:
+  - changeSet:
+      id: 0059-mechanics-magic-items
+      author: mechanics-data
+      changes:
+        - customChange:
+            class: club.dnd5.portal.config.liquibase.MechanicsDataChange
+            file: db/changelog/data/mechanics/0059-magic-items.json
+      rollback:
+        - sql:
+            sql: >-
+              update artifactes a
+              set mechanics = nullif(a.mechanics
+                - coalesce(case when a.mechanics -> 'resource' = batch.mechanics::jsonb -> 'resource' then 'resource' end, '')
+                - coalesce(case when a.mechanics -> 'activation' = batch.mechanics::jsonb -> 'activation' then 'activation' end, '')
+                - coalesce(case when a.mechanics -> 'activeEffects' = batch.mechanics::jsonb -> 'activeEffects' then 'activeEffects' end, ''), '{}'::jsonb)
+              from (values
+                (6, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-amulet_of_health","name":"Амулет здоровья","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"ability.constitution","mode":"upgrade","value":"19","priority":20}],"flags":[]}]}'),
+                (233, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-belt_of_dwarvenkind","name":"Пояс дварфов","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"ability.constitution","mode":"add","value":"2","priority":20},{"key":"sense.darkvision","mode":"upgrade","value":"60","priority":20}],"flags":["resistance.poison"]}]}'),
+                (237, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-belt_of_giant_strength_(cloud)","name":"Пояс силы облачного великана","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"ability.strength","mode":"upgrade","value":"27","priority":20}],"flags":[]}]}'),
+                (236, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-belt_of_giant_strength_(fire)","name":"Пояс силы огненного великана","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"ability.strength","mode":"upgrade","value":"25","priority":20}],"flags":[]}]}'),
+                (387, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-belt_of_giant_strength_(frost)","name":"Пояс силы ледяного великана","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"ability.strength","mode":"upgrade","value":"23","priority":20}],"flags":[]}]}'),
+                (235, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-belt_of_giant_strength_(stone)","name":"Пояс силы каменного великана","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"ability.strength","mode":"upgrade","value":"23","priority":20}],"flags":[]}]}'),
+                (238, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-belt_of_giant_strength_(storm)","name":"Пояс силы штормового великана","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"ability.strength","mode":"upgrade","value":"29","priority":20}],"flags":[]}]}'),
+                (234, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-belt_of_hill_giant_strength_(hill)","name":"Пояс силы холмового великана","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"ability.strength","mode":"upgrade","value":"21","priority":20}],"flags":[]}]}'),
+                (248, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-boots_of_striding_and_springing","name":"Сапоги ходьбы и прыжков","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"movement.walk","mode":"upgrade","value":"30","priority":20}],"flags":[]}]}'),
+                (63, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-boots_of_the_winterlands","name":"Заполярные сапоги","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["resistance.cold"]}]}'),
+                (184, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-bracers_of_defense","name":"Наручи защиты","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"armorClass","mode":"add","value":"2","priority":20,"condition":"self.armor === \"none\" && self.armor === \"noShield\""}],"flags":[]}]}'),
+                (206, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-cloak_of_protection","name":"Плащ защиты","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"armorClass","mode":"add","value":"1","priority":20},{"key":"save.strength","mode":"add","value":"1","priority":20},{"key":"save.dexterity","mode":"add","value":"1","priority":20},{"key":"save.constitution","mode":"add","value":"1","priority":20},{"key":"save.intelligence","mode":"add","value":"1","priority":20},{"key":"save.wisdom","mode":"add","value":"1","priority":20},{"key":"save.charisma","mode":"add","value":"1","priority":20}],"flags":[]}]}'),
+                (207, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-cloak_of_the_bat","name":"Плащ летучей мыши","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["skill.stealth.advantage"]}]}'),
+                (210, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-cloak_of_the_manta_ray","name":"Плащ ската","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"movement.swim","mode":"upgrade","value":"60","priority":20}],"flags":[]}]}'),
+                (153, '{"resource":{"maxCharges":36,"recharge":"1к20","rechargeEvent":"DAWN"}}'),
+                (152, '{"resource":{"maxCharges":3,"recharge":"1к3","rechargeEvent":"DAWN"}}'),
+                (199, '{"resource":{"maxCharges":3,"recharge":"все","rechargeEvent":"DAWN"}}'),
+                (265, '{"resource":{"maxCharges":24}}'),
+                (245, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-gauntlets_of_ogre_power","name":"Рукавицы силы огра","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"ability.strength","mode":"upgrade","value":"19","priority":20}],"flags":[]}]}'),
+                (117, '{"resource":{"maxCharges":50}}'),
+                (101, '{"resource":{"maxCharges":3,"recharge":"1к3","rechargeEvent":"DAWN"}}'),
+                (203, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-gloves_of_thievery","name":"Перчатки воровства","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"skill.sleightOfHand","mode":"add","value":"5","priority":20}],"flags":[]}]}'),
+                (187, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-goggles_of_night","name":"Ночные очки","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"sense.darkvision","mode":"upgrade","value":"60","priority":20}],"flags":[]}]}'),
+                (182, '{"resource":{"maxCharges":5,"recharge":"1к4+1","rechargeEvent":"DAWN"}}'),
+                (213, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-headband_of_intellect","name":"Повязка интеллекта","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"ability.intelligence","mode":"upgrade","value":"19","priority":20}],"flags":[]}]}'),
+                (306, '{"resource":{"maxCharges":3,"recharge":"1к3","rechargeEvent":"DAWN"}}'),
+                (109, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-ioun_stone,_agility","name":"Камень Йоун, проворство","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"ability.dexterity","mode":"add","value":"2","priority":20}],"flags":[]}]}'),
+                (115, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-ioun_stone,_fortitude","name":"Камень Йоун, стойкость","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"ability.constitution","mode":"add","value":"2","priority":20}],"flags":[]}]}'),
+                (110, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-ioun_stone,_insight","name":"Камень Йоун, проницательность","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"ability.wisdom","mode":"add","value":"2","priority":20}],"flags":[]}]}'),
+                (111, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-ioun_stone,_intellect","name":"Камень Йоун, рассудок","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"ability.intelligence","mode":"add","value":"2","priority":20}],"flags":[]}]}'),
+                (105, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-ioun_stone,_leadership","name":"Камень Йоун, лидерство","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"ability.charisma","mode":"add","value":"2","priority":20}],"flags":[]}]}'),
+                (106, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-ioun_stone,_mastery","name":"Камень Йоун, мастерство","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"proficiencyBonus","mode":"add","value":"1","priority":20}],"flags":[]}]}'),
+                (104, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-ioun_stone,_protection","name":"Камень Йоун, защита","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"armorClass","mode":"add","value":"1","priority":20}],"flags":[]}]}'),
+                (114, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-ioun_stone,_strength","name":"Камень Йоун, сила","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"ability.strength","mode":"add","value":"2","priority":20}],"flags":[]}]}'),
+                (15, '{"resource":{"maxCharges":3,"recharge":"1к3","rechargeEvent":"DAWN"}}'),
+                (173, '{"resource":{"maxCharges":3,"recharge":"1к3","rechargeEvent":"DAWN"}}'),
+                (394, '{"resource":{"maxCharges":7,"recharge":"1к4+3","rechargeEvent":"DAWN"}}'),
+                (171, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-periapt_of_proof_against_poison","name":"Медальон защиты от яда","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["immunity.poison"]}]}'),
+                (251, '{"resource":{"maxCharges":3,"recharge":"1к3","rechargeEvent":"DAWN"}}'),
+                (250, '{"resource":{"maxCharges":3,"recharge":"1к3","rechargeEvent":"DAWN"}}'),
+                (128, '{"resource":{"maxCharges":3,"recharge":"1к3","rechargeEvent":"DAWN"}}'),
+                (131, '{"resource":{"maxCharges":5,"recharge":"1к4+1","rechargeEvent":"DAWN"}}'),
+                (147, '{"resource":{"maxCharges":3,"recharge":"1к3","rechargeEvent":"DAWN"}}'),
+                (129, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-ring_of_protection","name":"Кольцо защиты","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"armorClass","mode":"add","value":"1","priority":20},{"key":"save.strength","mode":"add","value":"1","priority":20},{"key":"save.dexterity","mode":"add","value":"1","priority":20},{"key":"save.constitution","mode":"add","value":"1","priority":20},{"key":"save.intelligence","mode":"add","value":"1","priority":20},{"key":"save.wisdom","mode":"add","value":"1","priority":20},{"key":"save.charisma","mode":"add","value":"1","priority":20}],"flags":[]}]}'),
+                (134, '{"resource":{"maxCharges":6,"recharge":"1к6","rechargeEvent":"DAWN"}}'),
+                (136, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-ring_of_swimming","name":"Кольцо плавания","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"movement.swim","mode":"upgrade","value":"40","priority":20}],"flags":[]}]}'),
+                (143, '{"resource":{"maxCharges":3,"recharge":"1к3","rechargeEvent":"DAWN"}}'),
+                (146, '{"resource":{"maxCharges":3}}'),
+                (145, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-ring_of_warmth","name":"Кольцо тепла","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["resistance.cold"]}]}'),
+                (161, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-robe_of_eyes","name":"Мантия глаз","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"sense.darkvision","mode":"upgrade","value":"120","priority":20}],"flags":[]}]}'),
+                (164, '{"resource":{"maxCharges":3,"recharge":"1к3","rechargeEvent":"DAWN"}}'),
+                (160, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-robe_of_the_archmagi","name":"Мантия архимага","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"attack.spell","mode":"add","value":"2","priority":20},{"key":"spellSaveDC","mode":"add","value":"2","priority":20}],"flags":[]}]}'),
+                (51, '{"resource":{"maxCharges":5,"recharge":"1","rechargeEvent":"DAWN"}}'),
+                (54, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-rod_of_the_pact_keeper_+1","name":"Жезл хранителя договора +1","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"attack.spell","mode":"add","value":"1","priority":20},{"key":"spellSaveDC","mode":"add","value":"1","priority":20}],"flags":[]}]}'),
+                (55, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-rod_of_the_pact_keeper_+2","name":"Жезл хранителя договора +2","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"attack.spell","mode":"add","value":"2","priority":20},{"key":"spellSaveDC","mode":"add","value":"2","priority":20}],"flags":[]}]}'),
+                (56, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-rod_of_the_pact_keeper_+3","name":"Жезл хранителя договора +3","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"attack.spell","mode":"add","value":"3","priority":20},{"key":"spellSaveDC","mode":"add","value":"3","priority":20}],"flags":[]}]}'),
+                (255, '{"resource":{"maxCharges":12}}'),
+                (312, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-sentinel_shield","name":"Щит часового","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["initiative.advantage","skill.perception.advantage"]}]}'),
+                (228, '{"resource":{"maxCharges":10,"recharge":"1к8+2","rechargeEvent":"DAWN"}}'),
+                (227, '{"resource":{"maxCharges":10,"recharge":"1к6+4","rechargeEvent":"DAWN"}}'),
+                (226, '{"resource":{"maxCharges":10,"recharge":"1к6+4","rechargeEvent":"DAWN"}}'),
+                (224, '{"resource":{"maxCharges":10,"recharge":"1к6+4","rechargeEvent":"DAWN"}}'),
+                (231, '{"resource":{"maxCharges":20,"recharge":"2к8+4","rechargeEvent":"DAWN"},"activation":"EQUIPPED","activeEffects":[{"id":"item-staff_of_power","name":"Посох силы","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"armorClass","mode":"add","value":"2","priority":20},{"key":"save.strength","mode":"add","value":"2","priority":20},{"key":"save.dexterity","mode":"add","value":"2","priority":20},{"key":"save.constitution","mode":"add","value":"2","priority":20},{"key":"save.intelligence","mode":"add","value":"2","priority":20},{"key":"save.wisdom","mode":"add","value":"2","priority":20},{"key":"save.charisma","mode":"add","value":"2","priority":20},{"key":"attack.spell","mode":"add","value":"2","priority":20}],"flags":[]}]}'),
+                (232, '{"resource":{"maxCharges":10,"recharge":"1к6+4","rechargeEvent":"DAWN"}}'),
+                (230, '{"resource":{"maxCharges":10,"recharge":"1к6+4","rechargeEvent":"DAWN"}}'),
+                (225, '{"resource":{"maxCharges":50,"recharge":"4к6+2","rechargeEvent":"DAWN"},"activation":"EQUIPPED","activeEffects":[{"id":"item-staff_of_the_magi","name":"Посох магов","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"attack.spell","mode":"add","value":"2","priority":20}],"flags":[]}]}'),
+                (223, '{"resource":{"maxCharges":10,"recharge":"1к6+4","rechargeEvent":"DAWN"},"activation":"EQUIPPED","activeEffects":[{"id":"item-staff_of_the_woodlands","name":"Посох леса","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"attack.spell","mode":"add","value":"2","priority":20}],"flags":[]}]}'),
+                (222, '{"resource":{"maxCharges":3,"recharge":"1к3","rechargeEvent":"DAWN"}}'),
+                (282, '{"resource":{"maxCharges":7}}'),
+                (280, '{"resource":{"maxCharges":6}}'),
+                (289, '{"resource":{"maxCharges":3,"recharge":"1к3","rechargeEvent":"DAWN"}}'),
+                (33, '{"resource":{"maxCharges":7,"recharge":"1к6+1","rechargeEvent":"DAWN"}}'),
+                (26, '{"resource":{"maxCharges":7,"recharge":"1к6+1","rechargeEvent":"DAWN"}}'),
+                (35, '{"resource":{"maxCharges":7,"recharge":"1к6+1","rechargeEvent":"DAWN"}}'),
+                (28, '{"resource":{"maxCharges":7,"recharge":"1к6+1","rechargeEvent":"DAWN"}}'),
+                (25, '{"resource":{"maxCharges":7,"recharge":"1к6+1","rechargeEvent":"DAWN"}}'),
+                (27, '{"resource":{"maxCharges":3,"recharge":"1к3","rechargeEvent":"DAWN"}}'),
+                (34, '{"resource":{"maxCharges":7,"recharge":"1к6+1","rechargeEvent":"DAWN"}}'),
+                (396, '{"resource":{"maxCharges":7,"recharge":"1к4+3","rechargeEvent":"DAWN"}}'),
+                (29, '{"resource":{"maxCharges":7,"recharge":"1к6+1","rechargeEvent":"DAWN"}}'),
+                (31, '{"resource":{"maxCharges":7,"recharge":"1к6+1","rechargeEvent":"DAWN"}}'),
+                (32, '{"resource":{"maxCharges":3,"recharge":"1к3","rechargeEvent":"DAWN"}}'),
+                (22, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-wand_of_the_war_mage_+1","name":"Волшебная палочка боевого мага +1","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"attack.spell","mode":"add","value":"1","priority":20}],"flags":[]}]}'),
+                (23, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-wand_of_the_war_mage_+2","name":"Волшебная палочка боевого мага +2","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"attack.spell","mode":"add","value":"2","priority":20}],"flags":[]}]}'),
+                (24, '{"activation":"EQUIPPED","activeEffects":[{"id":"item-wand_of_the_war_mage_+3","name":"Волшебная палочка боевого мага +3","description":"","disabled":false,"origin":"item","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"attack.spell","mode":"add","value":"3","priority":20}],"flags":[]}]}'),
+                (30, '{"resource":{"maxCharges":7,"recharge":"1к6+1","rechargeEvent":"DAWN"}}'),
+                (36, '{"resource":{"maxCharges":7,"recharge":"1к6+1","rechargeEvent":"DAWN"}}')
+              ) as batch(id, mechanics)
+              where a.id = batch.id and a.mechanics is not null
