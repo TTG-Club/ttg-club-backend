@@ -1,0 +1,1927 @@
+{
+  "description": "Урон заклинаний книги игрока. Источник — gen_spell_damage.py",
+  "records": [
+    {
+      "table": "spells",
+      "id": 24,
+      "name": "Брызги кислоты",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d6",
+            "types": [
+              "ACID"
+            ]
+          }
+        ],
+        "cantripScaling": true
+      }
+    },
+    {
+      "table": "spells",
+      "id": 292,
+      "name": "Руки Хадара",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d6",
+            "types": [
+              "NECROTIC"
+            ]
+          }
+        ],
+        "upcastDice": "1d6"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 14,
+      "name": "Аура живучести",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d6",
+            "types": [],
+            "healing": true
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 102,
+      "name": "Изгоняющая кара",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "5d10",
+            "types": [
+              "FORCE"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 271,
+      "name": "Проклятие",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d8",
+            "types": [
+              "NECROTIC"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 69,
+      "name": "Длань Бигби",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "4d8",
+            "types": [
+              "FORCE"
+            ],
+            "condition": "Сжатый кулак"
+          },
+          {
+            "dice": "2d6",
+            "types": [
+              "BLUDGEONING"
+            ],
+            "abilityModifier": true,
+            "condition": "Сжимающая длань"
+          }
+        ],
+        "upcastDice": "2d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 326,
+      "name": "Стена клинков",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "6d10",
+            "types": [
+              "SLASHING"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 355,
+      "name": "Усыхание",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "8d8",
+            "types": [
+              "NECROTIC"
+            ]
+          }
+        ],
+        "upcastDice": "1d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 199,
+      "name": "Ослепляющая кара",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "3d8",
+            "types": [
+              "RADIANT"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 116,
+      "name": "Клеймящая кара",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d6",
+            "types": [
+              "RADIANT"
+            ]
+          }
+        ],
+        "upcastDice": "1d6"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 188,
+      "name": "Огненные ладони",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "3d6",
+            "types": [
+              "FAIR"
+            ]
+          }
+        ],
+        "upcastDice": "1d6"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 258,
+      "name": "Призыв молнии",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "3d10",
+            "types": [
+              "LIGHTNING"
+            ]
+          }
+        ],
+        "upcastDice": "1d10"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 219,
+      "name": "Пляшущая молния",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "10d8",
+            "types": [
+              "LIGHTNING"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 125,
+      "name": "Леденящее прикосновение",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d8",
+            "types": [
+              "NECROTIC"
+            ]
+          }
+        ],
+        "cantripScaling": true
+      }
+    },
+    {
+      "table": "spells",
+      "id": 362,
+      "name": "Цветной шарик",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "3d8",
+            "types": [
+              "THUNDER",
+              "ACID",
+              "FAIR",
+              "COLD",
+              "LIGHTNING",
+              "POISON"
+            ]
+          }
+        ],
+        "upcastDice": "1d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 121,
+      "name": "Круг смерти",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "8d6",
+            "types": [
+              "NECROTIC"
+            ]
+          }
+        ],
+        "upcastDice": "2d6"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 175,
+      "name": "Облако кинжалов",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "4d4",
+            "types": [
+              "SLASHING"
+            ]
+          }
+        ],
+        "upcastDice": "2d4"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 176,
+      "name": "Облако смерти",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "5d8",
+            "types": [
+              "POISON"
+            ]
+          }
+        ],
+        "upcastDice": "1d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 118,
+      "name": "Конус холода",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "8d8",
+            "types": [
+              "COLD"
+            ]
+          }
+        ],
+        "upcastDice": "1d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 254,
+      "name": "Вызов заграждения",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "3d8",
+            "types": [
+              "BLUDGEONING",
+              "PIERCING",
+              "SLASHING"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 255,
+      "name": "Вызов залпа",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "8d8",
+            "types": [
+              "BLUDGEONING",
+              "PIERCING",
+              "SLASHING"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 32,
+      "name": "Власть над водами",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d8",
+            "types": [
+              "BLUDGEONING"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 83,
+      "name": "Завеса стрел",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d6",
+            "types": [
+              "PIERCING"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 141,
+      "name": "Мантия крестоносца",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d4",
+            "types": [
+              "RADIANT"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 130,
+      "name": "Лечение ран",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d8",
+            "types": [],
+            "abilityModifier": true,
+            "healing": true
+          }
+        ],
+        "upcastDice": "1d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 86,
+      "name": "Замедленный огненный шар",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "12d6",
+            "types": [
+              "FAIR"
+            ]
+          }
+        ],
+        "upcastDice": "1d6"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 282,
+      "name": "Разрушительная волна",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "5d6",
+            "types": [
+              "THUNDER"
+            ]
+          },
+          {
+            "dice": "5d6",
+            "types": [
+              "RADIANT",
+              "NECROTIC"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 285,
+      "name": "Распад",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "10d6",
+            "types": [
+              "FORCE"
+            ],
+            "bonus": 40
+          }
+        ],
+        "upcastDice": "3d6"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 68,
+      "name": "Диссонирующий шёпот",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "3d6",
+            "types": [
+              "PSYCHIC"
+            ]
+          }
+        ],
+        "upcastDice": "1d6"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 21,
+      "name": "Божественное благоволение",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d4",
+            "types": [
+              "RADIANT"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 30,
+      "name": "Вещий сон",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "3d6",
+            "types": [
+              "PSYCHIC"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 96,
+      "name": "Землетрясение",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "5d6",
+            "types": [
+              "BLUDGEONING"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 153,
+      "name": "Мистический заряд",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d10",
+            "types": [
+              "FORCE"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 327,
+      "name": "Стихийное оружие",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d4",
+            "types": [
+              "THUNDER",
+              "ACID",
+              "FAIR",
+              "COLD",
+              "LIGHTNING"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 198,
+      "name": "Опутывающий удар",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d6",
+            "types": [
+              "PIERCING"
+            ]
+          }
+        ],
+        "upcastDice": "1d6"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 370,
+      "name": "Эвардовы чёрные щупальца",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "3d6",
+            "types": [
+              "BLUDGEONING"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 304,
+      "name": "Слабоумие",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "4d6",
+            "types": [
+              "PSYCHIC"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 215,
+      "name": "Перст смерти",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "7d8",
+            "types": [
+              "NECROTIC"
+            ],
+            "bonus": 30
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 189,
+      "name": "Огненный снаряд",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d10",
+            "types": [
+              "FAIR"
+            ]
+          }
+        ],
+        "cantripScaling": true
+      }
+    },
+    {
+      "table": "spells",
+      "id": 191,
+      "name": "Огненный щит",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d8",
+            "types": [
+              "FAIR",
+              "COLD"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 186,
+      "name": "Огненная буря",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "7d10",
+            "types": [
+              "FAIR"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 190,
+      "name": "Огненный шар",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "8d6",
+            "types": [
+              "FAIR"
+            ]
+          }
+        ],
+        "upcastDice": "1d6"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 60,
+      "name": "Горящий клинок",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "3d6",
+            "types": [
+              "FAIR"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 166,
+      "name": "Небесный огонь",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "4d6",
+            "types": [
+              "RADIANT"
+            ]
+          },
+          {
+            "dice": "4d6",
+            "types": [
+              "FAIR"
+            ]
+          }
+        ],
+        "upcastDice": "1d6"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 275,
+      "name": "Пылающий шар",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d6",
+            "types": [
+              "FAIR"
+            ]
+          }
+        ],
+        "upcastDice": "1d6"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 87,
+      "name": "Запрет",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "5d10",
+            "types": [
+              "RADIANT",
+              "NECROTIC"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 174,
+      "name": "Обет",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "5d10",
+            "types": [
+              "PSYCHIC"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 205,
+      "name": "Охранные руны",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "5d8",
+            "types": [
+              "THUNDER",
+              "ACID",
+              "FAIR",
+              "COLD",
+              "LIGHTNING"
+            ]
+          }
+        ],
+        "upcastDice": "1d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 366,
+      "name": "Чудо-ягоды",
+      "damage": {
+        "rolls": [
+          {
+            "types": [],
+            "bonus": 1,
+            "healing": true
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 163,
+      "name": "Направленный снаряд",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "4d6",
+            "types": [
+              "RADIANT"
+            ]
+          }
+        ],
+        "upcastDice": "1d6"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 62,
+      "name": "Град шипов",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d10",
+            "types": [
+              "PIERCING"
+            ]
+          }
+        ],
+        "upcastDice": "1d10"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 239,
+      "name": "Поражение",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "14d6",
+            "types": [
+              "NECROTIC"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 236,
+      "name": "Полное исцеление",
+      "damage": {
+        "rolls": [
+          {
+            "types": [],
+            "bonus": 70,
+            "healing": true
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 129,
+      "name": "Лечащее слово",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d4",
+            "types": [],
+            "abilityModifier": true,
+            "healing": true
+          }
+        ],
+        "upcastDice": "1d4"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 284,
+      "name": "Раскалённый металл",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d8",
+            "types": [
+              "FAIR"
+            ]
+          }
+        ],
+        "upcastDice": "1d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 12,
+      "name": "Адское возмездие",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d10",
+            "types": [
+              "FAIR"
+            ]
+          }
+        ],
+        "upcastDice": "1d10"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 299,
+      "name": "Сглаз",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d6",
+            "types": [
+              "NECROTIC"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 59,
+      "name": "Голод Хадара",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d6",
+            "types": [
+              "COLD"
+            ],
+            "condition": "В начале хода"
+          },
+          {
+            "dice": "2d6",
+            "types": [
+              "ACID"
+            ],
+            "condition": "В конце хода"
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 149,
+      "name": "Метка охотника",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d6",
+            "types": []
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 61,
+      "name": "Град",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d8",
+            "types": [
+              "BLUDGEONING"
+            ]
+          },
+          {
+            "dice": "4d6",
+            "types": [
+              "COLD"
+            ]
+          }
+        ],
+        "upcastDice": "1d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 46,
+      "name": "Воспламеняющаяся туча",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "10d8",
+            "types": [
+              "FAIR"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 162,
+      "name": "Нанесение ран",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "3d10",
+            "types": [
+              "NECROTIC"
+            ]
+          }
+        ],
+        "upcastDice": "1d10"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 165,
+      "name": "Нашествие насекомых",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "4d10",
+            "types": [
+              "PIERCING"
+            ]
+          }
+        ],
+        "upcastDice": "1d10"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 159,
+      "name": "Молниевая стрела",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "4d8",
+            "types": [
+              "LIGHTNING"
+            ]
+          },
+          {
+            "dice": "2d8",
+            "types": [
+              "LIGHTNING"
+            ],
+            "condition": "Существа рядом с целью"
+          }
+        ],
+        "upcastDice": "1d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 160,
+      "name": "Молния",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "8d6",
+            "types": [
+              "LIGHTNING"
+            ]
+          }
+        ],
+        "upcastDice": "1d6"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 39,
+      "name": "Волшебная стрела",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d4",
+            "types": [
+              "FORCE"
+            ],
+            "bonus": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 156,
+      "name": "Множественное лечение ран",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "3d8",
+            "types": [],
+            "abilityModifier": true,
+            "healing": true
+          }
+        ],
+        "upcastDice": "1d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 155,
+      "name": "Множественное лечащее слово",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d4",
+            "types": [],
+            "abilityModifier": true,
+            "healing": true
+          }
+        ],
+        "upcastDice": "1d4"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 144,
+      "name": "Мельфова кислотная стрела",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "4d4",
+            "types": [
+              "ACID"
+            ]
+          },
+          {
+            "dice": "2d4",
+            "types": [
+              "ACID"
+            ],
+            "condition": "В конце следующего хода цели"
+          }
+        ],
+        "upcastDice": "1d4"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 148,
+      "name": "Метеоритный дождь",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "20d6",
+            "types": [
+              "FAIR"
+            ]
+          },
+          {
+            "dice": "20d6",
+            "types": [
+              "BLUDGEONING"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 131,
+      "name": "Лунный луч",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d10",
+            "types": [
+              "RADIANT"
+            ]
+          }
+        ],
+        "upcastDice": "1d10"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 28,
+      "name": "Верный пёс Морденкайнена",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "4d8",
+            "types": [
+              "PIERCING"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 151,
+      "name": "Меч Морденкайнена",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "3d10",
+            "types": [
+              "FORCE"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 201,
+      "name": "Отилюков ледяной шар",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "10d6",
+            "types": [
+              "COLD"
+            ]
+          }
+        ],
+        "upcastDice": "1d6"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 43,
+      "name": "Воображаемая сила",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d6",
+            "types": [
+              "PSYCHIC"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 44,
+      "name": "Воображаемый убийца",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "4d10",
+            "types": [
+              "PSYCHIC"
+            ]
+          }
+        ],
+        "upcastDice": "1d10"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 373,
+      "name": "Ядовитые брызги",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d12",
+            "types": [
+              "POISON"
+            ]
+          }
+        ],
+        "cantripScaling": true
+      }
+    },
+    {
+      "table": "spells",
+      "id": 158,
+      "name": "Молебен лечения",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d8",
+            "types": [],
+            "abilityModifier": true,
+            "healing": true
+          }
+        ],
+        "upcastDice": "1d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 277,
+      "name": "Радужные брызги",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "10d6",
+            "types": [
+              "FAIR"
+            ],
+            "condition": "Красный"
+          },
+          {
+            "dice": "10d6",
+            "types": [
+              "ACID"
+            ],
+            "condition": "Оранжевый"
+          },
+          {
+            "dice": "10d6",
+            "types": [
+              "LIGHTNING"
+            ],
+            "condition": "Жёлтый"
+          },
+          {
+            "dice": "10d6",
+            "types": [
+              "POISON"
+            ],
+            "condition": "Зелёный"
+          },
+          {
+            "dice": "10d6",
+            "types": [
+              "COLD"
+            ],
+            "condition": "Голубой"
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 276,
+      "name": "Радужная стена",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "10d6",
+            "types": [
+              "FAIR"
+            ],
+            "condition": "Красный"
+          },
+          {
+            "dice": "10d6",
+            "types": [
+              "ACID"
+            ],
+            "condition": "Оранжевый"
+          },
+          {
+            "dice": "10d6",
+            "types": [
+              "LIGHTNING"
+            ],
+            "condition": "Жёлтый"
+          },
+          {
+            "dice": "10d6",
+            "types": [
+              "POISON"
+            ],
+            "condition": "Зелёный"
+          },
+          {
+            "dice": "10d6",
+            "types": [
+              "COLD"
+            ],
+            "condition": "Голубой"
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 324,
+      "name": "Сотворение пламени",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d8",
+            "types": [
+              "FAIR"
+            ]
+          }
+        ],
+        "cantripScaling": true
+      }
+    },
+    {
+      "table": "spells",
+      "id": 134,
+      "name": "Луч холода",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d8",
+            "types": [
+              "COLD"
+            ]
+          }
+        ],
+        "cantripScaling": true
+      }
+    },
+    {
+      "table": "spells",
+      "id": 132,
+      "name": "Луч болезни",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d8",
+            "types": [
+              "POISON"
+            ]
+          }
+        ],
+        "upcastDice": "1d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 288,
+      "name": "Регенерация",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "4d8",
+            "types": [],
+            "bonus": 15,
+            "healing": true
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 298,
+      "name": "Священное пламя",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d8",
+            "types": [
+              "RADIANT"
+            ]
+          }
+        ],
+        "cantripScaling": true
+      }
+    },
+    {
+      "table": "spells",
+      "id": 211,
+      "name": "Палящий луч",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d6",
+            "types": [
+              "FAIR"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 210,
+      "name": "Палящая кара",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d6",
+            "types": [
+              "FAIR"
+            ]
+          }
+        ],
+        "upcastDice": "1d6"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 73,
+      "name": "Дребезги",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "3d8",
+            "types": [
+              "THUNDER"
+            ]
+          }
+        ],
+        "upcastDice": "1d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 78,
+      "name": "Дубинка",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d8",
+            "types": [
+              "BLUDGEONING"
+            ],
+            "abilityModifier": true
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 371,
+      "name": "Электрошок",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d8",
+            "types": [
+              "LIGHTNING"
+            ]
+          }
+        ],
+        "cantripScaling": true
+      }
+    },
+    {
+      "table": "spells",
+      "id": 367,
+      "name": "Шипы",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d4",
+            "types": [
+              "PIERCING"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 80,
+      "name": "Духовные стражи",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "3d8",
+            "types": [
+              "RADIANT",
+              "NECROTIC"
+            ]
+          }
+        ],
+        "upcastDice": "1d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 22,
+      "name": "Божественное оружие",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d8",
+            "types": [
+              "FORCE"
+            ],
+            "abilityModifier": true
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 185,
+      "name": "Оглушающая кара",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "4d6",
+            "types": [
+              "PSYCHIC"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 63,
+      "name": "Гроза гнева",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d6",
+            "types": [
+              "THUNDER"
+            ],
+            "condition": "Раунд 1"
+          },
+          {
+            "dice": "1d6",
+            "types": [
+              "ACID"
+            ],
+            "condition": "Раунд 2"
+          },
+          {
+            "dice": "10d6",
+            "types": [
+              "LIGHTNING"
+            ],
+            "condition": "Раунд 3"
+          },
+          {
+            "dice": "2d6",
+            "types": [
+              "BLUDGEONING"
+            ],
+            "condition": "Раунд 4"
+          },
+          {
+            "dice": "1d6",
+            "types": [
+              "COLD"
+            ],
+            "condition": "Раунды 5–10"
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 316,
+      "name": "Солнечный луч",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "6d8",
+            "types": [
+              "RADIANT"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 317,
+      "name": "Солнечный ожог",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "12d6",
+            "types": [
+              "RADIANT"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 99,
+      "name": "Знак",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "10d10",
+            "types": [
+              "NECROTIC"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 338,
+      "name": "Терновый кнут",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d6",
+            "types": [
+              "PIERCING"
+            ]
+          }
+        ],
+        "cantripScaling": true
+      }
+    },
+    {
+      "table": "spells",
+      "id": 64,
+      "name": "Громовая кара",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d6",
+            "types": [
+              "THUNDER"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 36,
+      "name": "Волна грома",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d8",
+            "types": [
+              "THUNDER"
+            ]
+          }
+        ],
+        "upcastDice": "1d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 364,
+      "name": "Цунами",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "6d10",
+            "types": [
+              "BLUDGEONING"
+            ]
+          },
+          {
+            "dice": "5d10",
+            "types": [
+              "BLUDGEONING"
+            ],
+            "condition": "Стена перемещается"
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 263,
+      "name": "Прикосновение вампира",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "3d6",
+            "types": [
+              "NECROTIC"
+            ]
+          }
+        ],
+        "upcastDice": "1d6"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 97,
+      "name": "Злая насмешка",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d4",
+            "types": [
+              "PSYCHIC"
+            ]
+          }
+        ],
+        "cantripScaling": true
+      }
+    },
+    {
+      "table": "spells",
+      "id": 187,
+      "name": "Огненная стена",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "5d8",
+            "types": [
+              "FAIR"
+            ]
+          }
+        ],
+        "upcastDice": "1d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 126,
+      "name": "Ледяная стена",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "10d6",
+            "types": [
+              "COLD"
+            ]
+          },
+          {
+            "dice": "5d6",
+            "types": [
+              "COLD"
+            ],
+            "condition": "Холодный воздух"
+          }
+        ],
+        "upcastDice": "2d6"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 337,
+      "name": "Терновая стена",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "7d8",
+            "types": [
+              "PIERCING"
+            ],
+            "condition": "Появление стены"
+          },
+          {
+            "dice": "7d8",
+            "types": [
+              "SLASHING"
+            ],
+            "condition": "Проход сквозь стену"
+          }
+        ],
+        "upcastDice": "1d8"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 213,
+      "name": "Паутина",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "2d4",
+            "types": [
+              "FAIR"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 311,
+      "name": "Смертный ужас",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "4d10",
+            "types": [
+              "PSYCHIC"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 325,
+      "name": "Стена ветров",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "3d8",
+            "types": [
+              "BLUDGEONING"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "spells",
+      "id": 26,
+      "name": "Ведьмин снаряд",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d12",
+            "types": [
+              "LIGHTNING"
+            ]
+          }
+        ],
+        "upcastDice": "1d12"
+      }
+    },
+    {
+      "table": "spells",
+      "id": 58,
+      "name": "Гневная кара",
+      "damage": {
+        "rolls": [
+          {
+            "dice": "1d6",
+            "types": [
+              "PSYCHIC"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

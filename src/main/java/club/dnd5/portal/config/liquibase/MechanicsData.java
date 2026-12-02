@@ -6,6 +6,9 @@ import club.dnd5.portal.model.mechanics.FeatMechanics;
 import club.dnd5.portal.model.mechanics.MagicItemMechanics;
 import club.dnd5.portal.model.mechanics.RaceMechanics;
 import club.dnd5.portal.model.splells.SpellDamage;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.JsonNode;
@@ -53,6 +56,11 @@ final class MechanicsData {
 	private static final ObjectMapper LENIENT = new ObjectMapper();
 
 	private MechanicsData() {
+	}
+
+	/** Валидатор Bean Validation создаётся при первой проверке урона, а не при загрузке класса. */
+	private static final class Validators {
+		static final Validator INSTANCE = Validation.buildDefaultValidatorFactory().getValidator();
 	}
 
 	/** Ошибки партии; пусто — партию можно заливать. */
@@ -107,7 +115,13 @@ final class MechanicsData {
 				if (!target.columns().contains("damage")) {
 					problems.add(at + ": у " + table + " нет damage");
 				} else {
-					check(problems, at + ".damage", () -> STRICT.treeToValue(record.get("damage"), SpellDamage.class));
+					check(problems, at + ".damage", () -> {
+						// ограничения модели (кости «8d6», бонус ±99, длина условия) проверяет и мастерская
+						for (ConstraintViolation<SpellDamage> violation
+							: Validators.INSTANCE.validate(STRICT.treeToValue(record.get("damage"), SpellDamage.class))) {
+							throw new IllegalArgumentException(violation.getPropertyPath() + " " + violation.getMessage());
+						}
+					});
 				}
 			}
 			if (!payload) {
