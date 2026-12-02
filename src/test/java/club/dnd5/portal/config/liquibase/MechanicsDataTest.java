@@ -103,6 +103,18 @@ class MechanicsDataTest {
 	}
 
 	@Test
+	void validateChecksSpellDamageConstraints() {
+		JsonNode root = JSON.readTree("""
+			{"records": [
+			  {"table": "spells", "id": 1, "name": "Огненный шар", "damage": {"rolls": [{"dice": "8d6", "types": ["FAIR"]}], "upcastDice": "1d6"}},
+			  {"table": "spells", "id": 2, "name": "Молния", "damage": {"rolls": [{"dice": "8к6", "types": ["LIGHTNING"]}]}}
+			]}""");
+		List<String> problems = MechanicsData.validate(root);
+		assertThat(problems).hasSize(1);
+		assertThat(problems.get(0)).contains("records[1].damage").contains("dice");
+	}
+
+	@Test
 	void namesCompareLoosely() {
 		assertThat(MechanicsData.normalizeName("  Ёж  колючий ")).isEqualTo(MechanicsData.normalizeName("еж колючий"));
 	}
