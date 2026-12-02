@@ -1,0 +1,33 @@
+# Механика листа персонажа, партия 3: ресурсы архетипов PHB — счётчики на умениях архетипов
+# (кости превосходства, знамение, божественный канал клятв, умения покровителей колдуна и т. д.).
+# Данные — db/changelog/data/mechanics/0057-archetype-counters.json, собраны
+# db/content/mechanics/gen_archetype_counters.py. Заливка — MechanicsDataChange: счётчик с тем же
+# key, уже заведённый в мастерской, не затирается. Откат убирает только счётчики этой партии.
+databaseChangeLog:
+  - changeSet:
+      id: 0057-mechanics-archetype-counters
+      author: mechanics-data
+      changes:
+        - customChange:
+            class: club.dnd5.portal.config.liquibase.MechanicsDataChange
+            file: db/changelog/data/mechanics/0057-archetype-counters.json
+      rollback:
+        - sql:
+            sql: >-
+              update hero_class_feats
+              set mechanics = jsonb_set(mechanics, '{counters}',
+                coalesce((select jsonb_agg(c) from jsonb_array_elements(mechanics -> 'counters') c
+                          where c ->> 'key' not in ('arcane-ward', 'avenging-angel', 'benign-transposition', 'channel-divinity',
+                            'dark-delirium', 'dark-ones-own-luck', 'elder-champion', 'entropic-ward',
+                            'fey-presence', 'holy-nimbus', 'hurl-through-hell', 'misty-escape',
+                            'natural-recovery', 'portent', 'shapechanger', 'superiority-dice',
+                            'the-third-eye', 'tides-of-chaos', 'visions-of-the-past', 'war-priest',
+                            'warding-flare', 'wholeness-of-body', 'wrath-of-the-storm')), '[]'::jsonb))
+              where id in (45, 51, 66, 79, 97, 116, 153, 175, 178, 180, 183, 185, 188, 272, 299, 313, 325, 328, 330, 357, 358, 360, 362, 380, 382)
+                and mechanics -> 'counters' is not null
+        - sql:
+            sql: >-
+              update hero_class_feats
+              set mechanics = nullif(mechanics - 'counters', '{}'::jsonb)
+              where id in (45, 51, 66, 79, 97, 116, 153, 175, 178, 180, 183, 185, 188, 272, 299, 313, 325, 328, 330, 357, 358, 360, 362, 380, 382)
+                and mechanics -> 'counters' = '[]'::jsonb
