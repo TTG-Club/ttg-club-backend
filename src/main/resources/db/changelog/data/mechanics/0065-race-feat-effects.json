@@ -1,0 +1,2487 @@
+{
+  "description": "Постоянные и включаемые эффекты особенностей рас и черт всех источников. Источник — gen_race_feat_effects.py",
+  "records": [
+    {
+      "table": "race_features",
+      "id": 7,
+      "name": "Дварфская устойчивость",
+      "activeEffects": [
+        {
+          "id": "race_features-7",
+          "name": "Сопротивление яду",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.poison"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 29,
+      "name": "Природный доспех",
+      "activeEffects": [
+        {
+          "id": "race_features-29",
+          "name": "Природный доспех",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "17",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 43,
+      "name": "Устойчивость коренастых",
+      "activeEffects": [
+        {
+          "id": "race_features-43",
+          "name": "Устойчивость коренастых",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.poison"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 49,
+      "name": "Дварфская выдержка",
+      "activeEffects": [
+        {
+          "id": "race_features-49",
+          "name": "Дварфская выдержка",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "hitPoints.max",
+              "mode": "add",
+              "value": "@level",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 104,
+      "name": "Адское сопротивление",
+      "activeEffects": [
+        {
+          "id": "race_features-104",
+          "name": "Адское сопротивление",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.fire"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 113,
+      "name": "Небесное сопротивление",
+      "activeEffects": [
+        {
+          "id": "race_features-113",
+          "name": "Небесное сопротивление",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.necrotic",
+            "resistance.radiant"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 118,
+      "name": "Сияющая Душа",
+      "activeEffects": [
+        {
+          "id": "race_features-118",
+          "name": "Сияющая душа",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.fly",
+              "mode": "upgrade",
+              "value": "30",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 141,
+      "name": "Рожденный в горах",
+      "activeEffects": [
+        {
+          "id": "race_features-141",
+          "name": "Рожденный в горах",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.cold"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 161,
+      "name": "Природная броня",
+      "activeEffects": [
+        {
+          "id": "race_features-161",
+          "name": "Природная броня",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "13+@mod.dex",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 171,
+      "name": "Кошачьи когти",
+      "activeEffects": [
+        {
+          "id": "race_features-171",
+          "name": "Кошачьи когти",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.climb",
+              "mode": "upgrade",
+              "value": "20",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 182,
+      "name": "Стражи Глубин",
+      "activeEffects": [
+        {
+          "id": "race_features-182",
+          "name": "Стражи Глубин",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.cold"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 230,
+      "name": "Сопротивление магии",
+      "activeEffects": [
+        {
+          "id": "race_features-230",
+          "name": "Сопротивление магии",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "save.advantage.vsSpell"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 231,
+      "name": "Иммунитет к яду",
+      "activeEffects": [
+        {
+          "id": "race_features-231",
+          "name": "Иммунитет к яду",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "immunity.poison"
+          ],
+          "conditionImmunities": [
+            "poisoned"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 253,
+      "name": "Природный доспех",
+      "activeEffects": [
+        {
+          "id": "race_features-253",
+          "name": "Природный доспех",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "12+@mod.dex",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 264,
+      "name": "Превосходное тёмное зрение",
+      "activeEffects": [
+        {
+          "id": "race_features-264",
+          "name": "Превосходное тёмное зрение",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "120",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 269,
+      "name": "Превосходное тёмное зрение",
+      "activeEffects": [
+        {
+          "id": "race_features-269",
+          "name": "Превосходное тёмное зрение",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "120",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 286,
+      "name": "Превосходное тёмное зрение",
+      "activeEffects": [
+        {
+          "id": "race_features-286",
+          "name": "Превосходное тёмное зрение",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "120",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 303,
+      "name": "Близость к земле",
+      "activeEffects": [
+        {
+          "id": "race_features-303",
+          "name": "Близость к земле",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.lightning"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 322,
+      "name": "Природная броня",
+      "activeEffects": [
+        {
+          "id": "race_features-322",
+          "name": "Природная броня",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "13+@mod.dex",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 329,
+      "name": "Густая шерсть",
+      "activeEffects": [
+        {
+          "id": "race_features-329",
+          "name": "Густая шерсть",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.cold"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 354,
+      "name": "Сопротивление вампиров",
+      "activeEffects": [
+        {
+          "id": "race_features-354",
+          "name": "Сопротивление вампиров",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.necrotic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 363,
+      "name": "Стальное тело",
+      "activeEffects": [
+        {
+          "id": "race_features-363",
+          "name": "Стальное тело",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "immunity.poison"
+          ],
+          "conditionImmunities": [
+            "poisoned"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 378,
+      "name": "Ошеломительное убеждение",
+      "activeEffects": [
+        {
+          "id": "race_features-378",
+          "name": "Ошеломительное убеждение",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.persuasion.advantage"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 401,
+      "name": "Пловцы",
+      "activeEffects": [
+        {
+          "id": "race_features-401",
+          "name": "Пловцы",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.swim",
+              "mode": "upgrade",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 435,
+      "name": "Сопротивление огню",
+      "activeEffects": [
+        {
+          "id": "race_features-435",
+          "name": "Сопротивление огню",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.fire"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 438,
+      "name": "Сопротивление кислоте",
+      "activeEffects": [
+        {
+          "id": "race_features-438",
+          "name": "Сопротивление кислоте",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.acid"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 440,
+      "name": "Пловец",
+      "activeEffects": [
+        {
+          "id": "race_features-440",
+          "name": "Пловец",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.swim",
+              "mode": "upgrade",
+              "value": "30",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 448,
+      "name": "Некротическое сопротивление",
+      "activeEffects": [
+        {
+          "id": "race_features-448",
+          "name": "Некротическое сопротивление",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.necrotic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 490,
+      "name": "Стойкость кованых",
+      "activeEffects": [
+        {
+          "id": "race_features-490",
+          "name": "Стойкость кованых",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.poison"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 492,
+      "name": "Встроенная защита",
+      "activeEffects": [
+        {
+          "id": "race_features-492",
+          "name": "Встроенная защита",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "1",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 524,
+      "name": "Природная броня",
+      "activeEffects": [
+        {
+          "id": "race_features-524",
+          "name": "Природная броня",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "12+@mod.con",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 530,
+      "name": "Оборот",
+      "activeEffects": [
+        {
+          "id": "race_features-530",
+          "name": "Оборот: +1 к КД",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "1",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 536,
+      "name": "Оборот",
+      "activeEffects": [
+        {
+          "id": "race_features-536",
+          "name": "Оборот: чутьё",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "abilityCheck.advantage.wisdom"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 539,
+      "name": "Оборот",
+      "activeEffects": [
+        {
+          "id": "race_features-539",
+          "name": "Оборот: скорость",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 561,
+      "name": "Двойной разум",
+      "activeEffects": [
+        {
+          "id": "race_features-561",
+          "name": "Двойной разум",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "save.advantage.wisdom"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 562,
+      "name": "Психическая дисциплина",
+      "activeEffects": [
+        {
+          "id": "race_features-562",
+          "name": "Психическая дисциплина",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.psychic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 611,
+      "name": "Происхождение — наяда",
+      "activeEffects": [
+        {
+          "id": "race_features-611",
+          "name": "Наяда: плавание",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.swim",
+              "mode": "upgrade",
+              "value": "40",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 612,
+      "name": "Происхождение — нереида",
+      "activeEffects": [
+        {
+          "id": "race_features-612",
+          "name": "Нереида: плавание",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.swim",
+              "mode": "upgrade",
+              "value": "40",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 631,
+      "name": "Полет",
+      "activeEffects": [
+        {
+          "id": "race_features-631",
+          "name": "Полёт",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.fly",
+              "mode": "upgrade",
+              "value": "30",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 636,
+      "name": "Толстая Шкура",
+      "activeEffects": [
+        {
+          "id": "race_features-636",
+          "name": "Толстая шкура",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "1",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 645,
+      "name": "Бескровный",
+      "activeEffects": [
+        {
+          "id": "race_features-645",
+          "name": "Бескровный",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "immunity.poison"
+          ],
+          "conditionImmunities": [
+            "poisoned"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 650,
+      "name": "Устойчивость к ядам",
+      "activeEffects": [
+        {
+          "id": "race_features-650",
+          "name": "Устойчивость к ядам",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.poison"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 663,
+      "name": "Бескровный",
+      "activeEffects": [
+        {
+          "id": "race_features-663",
+          "name": "Бескровный",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "immunity.poison"
+          ],
+          "conditionImmunities": [
+            "poisoned"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 675,
+      "name": "Беспристрастность Ведалкенов",
+      "activeEffects": [
+        {
+          "id": "race_features-675",
+          "name": "Беспристрастность",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "save.advantage.intelligence",
+            "save.advantage.wisdom",
+            "save.advantage.charisma"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 684,
+      "name": "Ограниченная телепатия",
+      "activeEffects": [
+        {
+          "id": "race_features-684",
+          "name": "Ограниченная телепатия",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.telepathy",
+              "mode": "upgrade",
+              "value": "30",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 686,
+      "name": "Телепатическая проницательность",
+      "activeEffects": [
+        {
+          "id": "race_features-686",
+          "name": "Телепатическая проницательность",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "save.advantage.wisdom",
+            "save.advantage.charisma"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 715,
+      "name": "Крылатый",
+      "activeEffects": [
+        {
+          "id": "race_features-715",
+          "name": "Крылатый",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.fly",
+              "mode": "upgrade",
+              "value": "30",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 725,
+      "name": "Острые чувства",
+      "activeEffects": [
+        {
+          "id": "race_features-725",
+          "name": "Острые чувства",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.insight.advantage",
+            "skill.investigation.advantage"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 775,
+      "name": "Заячье сердце",
+      "activeEffects": [
+        {
+          "id": "race_features-775",
+          "name": "Заячье сердце",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "initiative",
+              "mode": "add",
+              "value": "@prof",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 784,
+      "name": "Природа нежити",
+      "activeEffects": [
+        {
+          "id": "race_features-784",
+          "name": "Природа нежити",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.poison"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 810,
+      "name": "Бронированный корпус",
+      "activeEffects": [
+        {
+          "id": "race_features-810",
+          "name": "Бронированный корпус",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "13+@mod.dex",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 812,
+      "name": "Механическая природа",
+      "activeEffects": [
+        {
+          "id": "race_features-812",
+          "name": "Механическая природа",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.poison"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 830,
+      "name": "Телосложение бегемота",
+      "activeEffects": [
+        {
+          "id": "race_features-830",
+          "name": "Телосложение бегемота",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "abilityCheck.advantage.strength",
+            "save.advantage.strength"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 838,
+      "name": "Естественная стойкость",
+      "activeEffects": [
+        {
+          "id": "race_features-838",
+          "name": "Естественная стойкость",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.acid",
+            "resistance.poison"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 845,
+      "name": "Хамелеоновый панцирь",
+      "activeEffects": [
+        {
+          "id": "race_features-845",
+          "name": "Хамелеоновый панцирь",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "13+@mod.dex",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 881,
+      "name": "Благословение бури",
+      "activeEffects": [
+        {
+          "id": "race_features-881",
+          "name": "Благословение бури",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.lightning"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 909,
+      "name": "Природной доспех",
+      "activeEffects": [
+        {
+          "id": "race_features-909",
+          "name": "Природный доспех",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "12+@mod.dex",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 951,
+      "name": "Рождённый в горах",
+      "activeEffects": [
+        {
+          "id": "race_features-951",
+          "name": "Рождённый в горах",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.cold"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 960,
+      "name": "Дуэргарская устойчивость",
+      "activeEffects": [
+        {
+          "id": "race_features-960",
+          "name": "Дуэргарская устойчивость",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.poison"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 995,
+      "name": "Природный доспех",
+      "activeEffects": [
+        {
+          "id": "race_features-995",
+          "name": "Природный доспех",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "13+@mod.dex",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1014,
+      "name": "Дитя морей",
+      "activeEffects": [
+        {
+          "id": "race_features-1014",
+          "name": "Дитя морей",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.cold"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1033,
+      "name": "Сопротивление магии",
+      "activeEffects": [
+        {
+          "id": "race_features-1033",
+          "name": "Сопротивление магии",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "save.advantage.vsSpell"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1052,
+      "name": "Природный доспех",
+      "activeEffects": [
+        {
+          "id": "race_features-1052",
+          "name": "Природный доспех",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "17",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1054,
+      "name": "Панцирная защита",
+      "activeEffects": [
+        {
+          "id": "race_features-1054",
+          "name": "Панцирная защита",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "4",
+              "priority": 20
+            }
+          ],
+          "flags": [
+            "save.advantage.strength",
+            "save.advantage.constitution"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1064,
+      "name": "Стражи глубин",
+      "activeEffects": [
+        {
+          "id": "race_features-1064",
+          "name": "Стражи глубин",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.cold"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1087,
+      "name": "Заячья реакция",
+      "activeEffects": [
+        {
+          "id": "race_features-1087",
+          "name": "Заячья реакция",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "initiative",
+              "mode": "add",
+              "value": "@prof",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1116,
+      "name": "Некротическое сопротивление",
+      "activeEffects": [
+        {
+          "id": "race_features-1116",
+          "name": "Некротическое сопротивление",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.necrotic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1144,
+      "name": "Сопротивление магии",
+      "activeEffects": [
+        {
+          "id": "race_features-1144",
+          "name": "Сопротивление магии",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "save.advantage.vsSpell"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1145,
+      "name": "Сопротивление яду",
+      "activeEffects": [
+        {
+          "id": "race_features-1145",
+          "name": "Сопротивление яду",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.poison"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1153,
+      "name": "Небесное сопротивление",
+      "activeEffects": [
+        {
+          "id": "race_features-1153",
+          "name": "Небесное сопротивление",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.radiant",
+            "resistance.necrotic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1176,
+      "name": "Сопротивление психической энергии",
+      "activeEffects": [
+        {
+          "id": "race_features-1176",
+          "name": "Сопротивление психической энергии",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.psychic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1185,
+      "name": "Сопротивление психической энергии",
+      "activeEffects": [
+        {
+          "id": "race_features-1185",
+          "name": "Сопротивление психической энергии",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.psychic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1232,
+      "name": "Сопротивление электричеству",
+      "activeEffects": [
+        {
+          "id": "race_features-1232",
+          "name": "Сопротивление электричеству",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.lightning"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1238,
+      "name": "Сопротивление огню",
+      "activeEffects": [
+        {
+          "id": "race_features-1238",
+          "name": "Сопротивление огню",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.fire"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1241,
+      "name": "Сопротивление кислоте",
+      "activeEffects": [
+        {
+          "id": "race_features-1241",
+          "name": "Сопротивление кислоте",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.acid"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1262,
+      "name": "Иммунитет к яду",
+      "activeEffects": [
+        {
+          "id": "race_features-1262",
+          "name": "Иммунитет к яду",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "immunity.poison"
+          ],
+          "conditionImmunities": [
+            "poisoned"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1286,
+      "name": "Иммунитет к ядам",
+      "activeEffects": [
+        {
+          "id": "race_features-1286",
+          "name": "Иммунитет к ядам",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "immunity.poison"
+          ],
+          "conditionImmunities": [
+            "poisoned"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1307,
+      "name": "Бронированное покрытие",
+      "activeEffects": [
+        {
+          "id": "race_features-1307",
+          "name": "Бронированное покрытие",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "14+@mod.dex",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1341,
+      "name": "Телепатия",
+      "activeEffects": [
+        {
+          "id": "race_features-1341",
+          "name": "Телепатия",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.telepathy",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1353,
+      "name": "Устойчивость тератектов",
+      "activeEffects": [
+        {
+          "id": "race_features-1353",
+          "name": "Устойчивость тератектов",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.poison"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1354,
+      "name": "Природный доспех",
+      "activeEffects": [
+        {
+          "id": "race_features-1354",
+          "name": "Природный доспех",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "13+@mod.dex",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "race_features",
+      "id": 1358,
+      "name": "Множество ножек",
+      "activeEffects": [
+        {
+          "id": "race_features-1358",
+          "name": "Множество ножек",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 3,
+      "name": "Бдительный",
+      "activeEffects": [
+        {
+          "id": "traits-3",
+          "name": "Бдительный",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "initiative",
+              "mode": "add",
+              "value": "5",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 18,
+      "name": "Крепкий",
+      "activeEffects": [
+        {
+          "id": "traits-18",
+          "name": "Крепкий",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "hitPoints.max",
+              "mode": "add",
+              "value": "2*@level",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 32,
+      "name": "Подвижный",
+      "activeEffects": [
+        {
+          "id": "traits-32",
+          "name": "Подвижный",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 54,
+      "name": "Чтение теней и звёзд",
+      "activeEffects": [
+        {
+          "id": "traits-54",
+          "name": "Тёмное зрение",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "15",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 101,
+      "name": "Драконья шкура",
+      "activeEffects": [
+        {
+          "id": "traits-101",
+          "name": "Драконья шкура",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "13+@mod.dex",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 102,
+      "name": "Инфернальное телосложение",
+      "activeEffects": [
+        {
+          "id": "traits-102",
+          "name": "Инфернальное телосложение",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.cold",
+            "resistance.poison"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 105,
+      "name": "Низкорослое проворство",
+      "activeEffects": [
+        {
+          "id": "traits-105",
+          "name": "Низкорослое проворство",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "5",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 171,
+      "name": "Угли огненного великана",
+      "activeEffects": [
+        {
+          "id": "traits-171",
+          "name": "Рождённый в пламени",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.fire"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 174,
+      "name": "Чуткость каменного гиганта",
+      "activeEffects": [
+        {
+          "id": "traits-174",
+          "name": "Взгляд с вершины горы",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 176,
+      "name": "Ярость морозного великана",
+      "activeEffects": [
+        {
+          "id": "traits-176",
+          "name": "Рождённый во льдах",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.cold"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 198,
+      "name": "Угли огненного великана",
+      "activeEffects": [
+        {
+          "id": "traits-198",
+          "name": "Рождённый Пламенем",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.fire"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 199,
+      "name": "Неистовство ледяного великана",
+      "activeEffects": [
+        {
+          "id": "traits-199",
+          "name": "Рождённый изо льда",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.cold"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 201,
+      "name": "Чуткость каменного великана",
+      "activeEffects": [
+        {
+          "id": "traits-201",
+          "name": "Горное зрение",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 215,
+      "name": "Угли огненного великана",
+      "activeEffects": [
+        {
+          "id": "traits-215",
+          "name": "Рождённый Пламенем",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.fire"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 216,
+      "name": "Неистовство ледяного великана",
+      "activeEffects": [
+        {
+          "id": "traits-216",
+          "name": "Рождённый изо льда",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.cold"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 218,
+      "name": "Чуткость каменного великана",
+      "activeEffects": [
+        {
+          "id": "traits-218",
+          "name": "Горное зрение",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 225,
+      "name": "Полужизнь Аэрени",
+      "activeEffects": [
+        {
+          "id": "traits-225",
+          "name": "Полужизнь Аэрени",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.necrotic",
+            "resistance.radiant"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "traits",
+      "id": 255,
+      "name": "Посвященный в боевые искусства",
+      "activeEffects": [
+        {
+          "id": "traits-255",
+          "name": "Боевые искусства: КД",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "13+@mod.dex",
+              "priority": 20,
+              "condition": "self.armor === \"none\" && self.armor === \"noShield\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    }
+  ]
+}
