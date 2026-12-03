@@ -1,0 +1,1488 @@
+{
+  "description": "Эффекты особенностей классов: боевые стили, воззвания, манёвры, дисциплины. Источник — gen_option_effects.py",
+  "records": [
+    {
+      "table": "options",
+      "id": 39,
+      "name": "Дьявольский взгляд",
+      "activeEffects": [
+        {
+          "id": "option-39",
+          "name": "Дьявольский взгляд",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "120",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 56,
+      "name": "Плащ мух",
+      "activeEffects": [
+        {
+          "id": "option-56",
+          "name": "Плащ мух",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.intimidation.advantage"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 59,
+      "name": "Призрачный взор",
+      "activeEffects": [
+        {
+          "id": "option-59",
+          "name": "Призрачный взор",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "30",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 73,
+      "name": "Оборона",
+      "activeEffects": [
+        {
+          "id": "option-73",
+          "name": "Оборона",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "1",
+              "priority": 20,
+              "condition": "self.armor === \"any\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 76,
+      "name": "Стрельба",
+      "activeEffects": [
+        {
+          "id": "option-76",
+          "name": "Стрельба",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "attack.ranged",
+              "mode": "add",
+              "value": "2",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 130,
+      "name": "Сражение вслепую",
+      "activeEffects": [
+        {
+          "id": "option-130",
+          "name": "Сражение вслепую",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.blindsight",
+              "mode": "upgrade",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 149,
+      "name": "Облачная руна",
+      "activeEffects": [
+        {
+          "id": "option-149",
+          "name": "Облачная руна",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.sleightOfHand.advantage",
+            "skill.deception.advantage"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 151,
+      "name": "Руна льда",
+      "activeEffects": [
+        {
+          "id": "option-151-1",
+          "name": "Руна льда",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.animalHandling.advantage",
+            "skill.intimidation.advantage"
+          ]
+        },
+        {
+          "id": "option-151-2",
+          "name": "Руна льда: стойкость",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "save.strength",
+              "mode": "add",
+              "value": "2",
+              "priority": 20
+            },
+            {
+              "key": "save.constitution",
+              "mode": "add",
+              "value": "2",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 152,
+      "name": "Каменная руна",
+      "activeEffects": [
+        {
+          "id": "option-152",
+          "name": "Каменная руна",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "120",
+              "priority": 20
+            }
+          ],
+          "flags": [
+            "skill.insight.advantage"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 153,
+      "name": "Руна холмов",
+      "activeEffects": [
+        {
+          "id": "option-153-1",
+          "name": "Руна холмов",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.poison"
+          ]
+        },
+        {
+          "id": "option-153-2",
+          "name": "Руна холмов: стойкость",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.bludgeoning",
+            "resistance.piercing",
+            "resistance.slashing"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 154,
+      "name": "Руна бури",
+      "activeEffects": [
+        {
+          "id": "option-154",
+          "name": "Руна бури",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.arcana.advantage"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 168,
+      "name": "Знания",
+      "activeEffects": [
+        {
+          "id": "option-168",
+          "name": "Мутаген: знания",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "abilityCheck.advantage.intelligence",
+            "abilityCheck.disadvantage.charisma"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 169,
+      "name": "Мобильность",
+      "activeEffects": [
+        {
+          "id": "option-169",
+          "name": "Мутаген: мобильность",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "conditionImmunities": [
+            "grappled",
+            "restrained"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 171,
+      "name": "Непроницаемость",
+      "activeEffects": [
+        {
+          "id": "option-171",
+          "name": "Мутаген: непроницаемость",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.piercing",
+            "vulnerability.slashing"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 172,
+      "name": "Неуязвимость",
+      "activeEffects": [
+        {
+          "id": "option-172",
+          "name": "Мутаген: неуязвимость",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.bludgeoning",
+            "vulnerability.piercing"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 173,
+      "name": "Ночное видение",
+      "activeEffects": [
+        {
+          "id": "option-173",
+          "name": "Мутаген: ночное видение",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 180,
+      "name": "Эфирность",
+      "activeEffects": [
+        {
+          "id": "option-180",
+          "name": "Мутаген: эфирность",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.fly",
+              "mode": "upgrade",
+              "value": "20",
+              "priority": 20
+            }
+          ],
+          "flags": [
+            "abilityCheck.disadvantage.strength",
+            "abilityCheck.disadvantage.dexterity"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 229,
+      "name": "Грубая сила",
+      "activeEffects": [
+        {
+          "id": "option-229",
+          "name": "Грубая сила: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.athletics.advantage"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 230,
+      "name": "Едкий метаболизм",
+      "activeEffects": [
+        {
+          "id": "option-230",
+          "name": "Едкий метаболизм: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.acid",
+            "resistance.poison"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 231,
+      "name": "Железная стойкость",
+      "activeEffects": [
+        {
+          "id": "option-231",
+          "name": "Железная стойкость: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "1",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 232,
+      "name": "Звериная форма",
+      "activeEffects": [
+        {
+          "id": "option-232-1",
+          "name": "Звериная форма: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.animalHandling.advantage"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        },
+        {
+          "id": "option-232-2",
+          "name": "Обострённые чувства",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.perception.advantage"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "psi-points",
+            "amount": 2
+          }
+        },
+        {
+          "id": "option-232-3",
+          "name": "Толстая кожа",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "2",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "psi-points",
+            "amount": 2
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 233,
+      "name": "Крепость интеллекта",
+      "activeEffects": [
+        {
+          "id": "option-233",
+          "name": "Крепость интеллекта: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.psychic"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 235,
+      "name": "Мастерство воздуха",
+      "activeEffects": [
+        {
+          "id": "option-235-1",
+          "name": "Создание ветра",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.fly",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "psi-points",
+            "amount": 5
+          }
+        },
+        {
+          "id": "option-235-2",
+          "name": "Туманная форма",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.bludgeoning",
+            "resistance.piercing",
+            "resistance.slashing"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "psi-points",
+            "amount": 6
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 236,
+      "name": "Мастерство леса и земли",
+      "activeEffects": [
+        {
+          "id": "option-236-1",
+          "name": "Мастерство леса и земли: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "1",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        },
+        {
+          "id": "option-236-2",
+          "name": "Бронированная форма",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.bludgeoning",
+            "resistance.piercing",
+            "resistance.slashing"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "psi-points",
+            "amount": 6
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 237,
+      "name": "Мастерство льда",
+      "activeEffects": [
+        {
+          "id": "option-237",
+          "name": "Мастерство льда: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.cold"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 238,
+      "name": "Мастерство огня",
+      "activeEffects": [
+        {
+          "id": "option-238",
+          "name": "Мастерство огня: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.fire"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 241,
+      "name": "Мастерство силы",
+      "activeEffects": [
+        {
+          "id": "option-241",
+          "name": "Инерциальная броня",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "14+@mod.dex",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": [
+            "resistance.force"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "psi-points"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 243,
+      "name": "Пик отчаяния",
+      "activeEffects": [
+        {
+          "id": "option-243",
+          "name": "Пик отчаяния: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.intimidation.advantage"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 248,
+      "name": "Покров страха",
+      "activeEffects": [
+        {
+          "id": "option-248",
+          "name": "Покров страха: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.intimidation.advantage"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 249,
+      "name": "Покров умиротворения",
+      "activeEffects": [
+        {
+          "id": "option-249",
+          "name": "Покров умиротворения: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.persuasion.advantage"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 250,
+      "name": "Покров ярости",
+      "activeEffects": [
+        {
+          "id": "option-250",
+          "name": "Покров ярости: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "5",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 251,
+      "name": "Предвидение",
+      "activeEffects": [
+        {
+          "id": "option-251-1",
+          "name": "Предвидение: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "initiative.advantage"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        },
+        {
+          "id": "option-251-2",
+          "name": "Чувство опасности",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "initiative",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "psi-points",
+            "amount": 5
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 252,
+      "name": "Проворство",
+      "activeEffects": [
+        {
+          "id": "option-252",
+          "name": "Проворство: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 257,
+      "name": "Психические иллюзии",
+      "activeEffects": [
+        {
+          "id": "option-257",
+          "name": "Психические иллюзии: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.deception.advantage"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 258,
+      "name": "Психический сбой",
+      "activeEffects": [
+        {
+          "id": "option-258",
+          "name": "Психический сбой: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.deception.advantage"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 262,
+      "name": "Странствующий хамелеон",
+      "activeEffects": [
+        {
+          "id": "option-262",
+          "name": "Странствующий хамелеон: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.stealth.advantage"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 264,
+      "name": "Третий глаз",
+      "activeEffects": [
+        {
+          "id": "option-264-1",
+          "name": "Третий глаз: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        },
+        {
+          "id": "option-264-2",
+          "name": "Чувство вибрации",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.tremorsense",
+              "mode": "upgrade",
+              "value": "30",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "psi-points",
+            "amount": 2
+          }
+        },
+        {
+          "id": "option-264-3",
+          "name": "Внимательный взгляд",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "abilityCheck.advantage.wisdom"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "psi-points",
+            "amount": 2
+          }
+        },
+        {
+          "id": "option-264-4",
+          "name": "Истинное зрение",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.truesight",
+              "mode": "upgrade",
+              "value": "30",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "psi-points",
+            "amount": 5
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 265,
+      "name": "Уменьшение",
+      "activeEffects": [
+        {
+          "id": "option-265-1",
+          "name": "Уменьшение: психофокус",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.stealth.advantage"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        },
+        {
+          "id": "option-265-2",
+          "name": "Миниатюрная форма",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "skill.stealth",
+              "mode": "add",
+              "value": "5",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "psi-points",
+            "amount": 2
+          }
+        },
+        {
+          "id": "option-265-3",
+          "name": "Микроскопическая форма",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "skill.stealth",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            },
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "5",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "psi-points",
+            "amount": 7
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 280,
+      "name": "Адепт коагуляции",
+      "activeEffects": [
+        {
+          "id": "option-280",
+          "name": "Адепт коагуляции",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "hitPoints.max",
+              "mode": "add",
+              "value": "@classLevel+@mod.con",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 314,
+      "name": "Тотем горы",
+      "activeEffects": [
+        {
+          "id": "option-314",
+          "name": "Тотем горы",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "13+@mod.con",
+              "priority": 20,
+              "condition": "self.armor === \"none\" && self.armor === \"noShield\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 318,
+      "name": "Тотем дождей",
+      "activeEffects": [
+        {
+          "id": "option-318",
+          "name": "Тотем дождей",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.acid",
+            "resistance.poison"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 319,
+      "name": "Тотем сумерек",
+      "activeEffects": [
+        {
+          "id": "option-319",
+          "name": "Тотем сумерек",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "120",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 396,
+      "name": "Пустое тело",
+      "activeEffects": [
+        {
+          "id": "option-396",
+          "name": "Пустое тело",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.slashing",
+            "resistance.piercing",
+            "resistance.bludgeoning",
+            "resistance.fire",
+            "resistance.cold",
+            "resistance.lightning",
+            "resistance.thunder",
+            "resistance.poison",
+            "resistance.acid",
+            "resistance.necrotic",
+            "resistance.radiant",
+            "resistance.psychic"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "ki",
+            "amount": 4
+          }
+        }
+      ]
+    },
+    {
+      "table": "options",
+      "id": 440,
+      "name": "Героическая концентрация",
+      "activeEffects": [
+        {
+          "id": "option-440",
+          "name": "Героическая концентрация",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "2",
+              "priority": 20
+            }
+          ],
+          "flags": [
+            "save.advantage.dexterity"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "maneuver-dice"
+          }
+        }
+      ]
+    }
+  ]
+}
