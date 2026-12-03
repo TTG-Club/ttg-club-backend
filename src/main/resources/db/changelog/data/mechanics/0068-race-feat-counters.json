@@ -436,7 +436,7 @@
       "mechanics": {
         "counters": [
           {
-            "key": "uses",
+            "key": "shifting",
             "name": "Смещение",
             "recovery": "SHORT_REST",
             "scaling": [
@@ -1307,7 +1307,7 @@
       "mechanics": {
         "counters": [
           {
-            "key": "uses",
+            "key": "shifting",
             "name": "Смена формы",
             "recovery": "LONG_REST",
             "max": "@prof"
