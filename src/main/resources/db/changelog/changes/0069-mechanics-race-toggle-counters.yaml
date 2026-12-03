@@ -1,0 +1,33 @@
+# Механика листа персонажа, партия 14 (продолжение): включаемые эффекты рас из партии 11 тратят
+# счётчики партии 14 — «Сияющая душа» свой, «Оборот» разновидностей шифтера — «Смещение»
+# основной расы (ключ shifting). Эффекты партии 11 уже залиты, а MechanicsDataChange пишет
+# только в пустую колонку, поэтому здесь SQL: строка меняется, лишь если active_effects всё ещё
+# в точности как после партии 11. Собрано db/content/mechanics/gen_race_feat_toggle_links.py.
+databaseChangeLog:
+  - changeSet:
+      id: 0069-mechanics-race-toggle-counters
+      author: mechanics-data
+      changes:
+        - sql:
+            sql: >-
+              update race_features t
+              set active_effects = b.next
+              from (values
+                (118, '[{"id":"race_features-118","name":"Сияющая душа","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"movement.fly","mode":"upgrade","value":"30","priority":20}],"flags":[],"activation":{"mode":"toggle"}}]'::jsonb, '[{"id":"race_features-118","name":"Сияющая душа","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"movement.fly","mode":"upgrade","value":"30","priority":20}],"flags":[],"activation":{"mode":"toggle","counter":"uses","amount":1}}]'::jsonb),
+                (530, '[{"id":"race_features-530","name":"Оборот: +1 к КД","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"armorClass","mode":"add","value":"1","priority":20}],"flags":[],"activation":{"mode":"toggle"}}]'::jsonb, '[{"id":"race_features-530","name":"Оборот: +1 к КД","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"armorClass","mode":"add","value":"1","priority":20}],"flags":[],"activation":{"mode":"toggle","counter":"shifting","amount":1}}]'::jsonb),
+                (536, '[{"id":"race_features-536","name":"Оборот: чутьё","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["abilityCheck.advantage.wisdom"],"activation":{"mode":"toggle"}}]'::jsonb, '[{"id":"race_features-536","name":"Оборот: чутьё","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["abilityCheck.advantage.wisdom"],"activation":{"mode":"toggle","counter":"shifting","amount":1}}]'::jsonb),
+                (539, '[{"id":"race_features-539","name":"Оборот: скорость","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"movement.walk","mode":"add","value":"10","priority":20}],"flags":[],"activation":{"mode":"toggle"}}]'::jsonb, '[{"id":"race_features-539","name":"Оборот: скорость","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"movement.walk","mode":"add","value":"10","priority":20}],"flags":[],"activation":{"mode":"toggle","counter":"shifting","amount":1}}]'::jsonb)
+              ) as b(id, prev, next)
+              where t.id = b.id and t.active_effects = b.prev
+      rollback:
+        - sql:
+            sql: >-
+              update race_features t
+              set active_effects = b.next
+              from (values
+                (118, '[{"id":"race_features-118","name":"Сияющая душа","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"movement.fly","mode":"upgrade","value":"30","priority":20}],"flags":[],"activation":{"mode":"toggle","counter":"uses","amount":1}}]'::jsonb, '[{"id":"race_features-118","name":"Сияющая душа","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"movement.fly","mode":"upgrade","value":"30","priority":20}],"flags":[],"activation":{"mode":"toggle"}}]'::jsonb),
+                (530, '[{"id":"race_features-530","name":"Оборот: +1 к КД","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"armorClass","mode":"add","value":"1","priority":20}],"flags":[],"activation":{"mode":"toggle","counter":"shifting","amount":1}}]'::jsonb, '[{"id":"race_features-530","name":"Оборот: +1 к КД","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"armorClass","mode":"add","value":"1","priority":20}],"flags":[],"activation":{"mode":"toggle"}}]'::jsonb),
+                (536, '[{"id":"race_features-536","name":"Оборот: чутьё","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["abilityCheck.advantage.wisdom"],"activation":{"mode":"toggle","counter":"shifting","amount":1}}]'::jsonb, '[{"id":"race_features-536","name":"Оборот: чутьё","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["abilityCheck.advantage.wisdom"],"activation":{"mode":"toggle"}}]'::jsonb),
+                (539, '[{"id":"race_features-539","name":"Оборот: скорость","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"movement.walk","mode":"add","value":"10","priority":20}],"flags":[],"activation":{"mode":"toggle","counter":"shifting","amount":1}}]'::jsonb, '[{"id":"race_features-539","name":"Оборот: скорость","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"movement.walk","mode":"add","value":"10","priority":20}],"flags":[],"activation":{"mode":"toggle"}}]'::jsonb)
+              ) as b(id, prev, next)
+              where t.id = b.id and t.active_effects = b.prev
