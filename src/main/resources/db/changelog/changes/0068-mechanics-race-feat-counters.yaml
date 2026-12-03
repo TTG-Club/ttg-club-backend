@@ -1,0 +1,209 @@
+# Механика листа персонажа, партия 14: ресурсы особенностей рас и разновидностей (race_features)
+# и черт (traits) всех источников — «Оружие дыхания», «Непоколебимая стойкость», «Сияющая душа»,
+# «Везунчик» (очки удачи), «Адепт метамагии» (единицы чародейства), «раз до отдыха» и «по бонусу
+# мастерства». Ступени и формулы лист считает по уровню персонажа.
+# Данные — db/changelog/data/mechanics/0068-race-feat-counters.json, собраны
+# db/content/mechanics/gen_race_feat_counters.py. Заливка — MechanicsDataChange: счётчик с тем же
+# key, уже заведённый в мастерской, не затирается. Откат убирает только счётчики, совпадающие с
+# партией целиком: ключ у типовых счётчиков общий (uses), и по ключу откат задел бы счётчик,
+# заведённый вручную.
+databaseChangeLog:
+  - changeSet:
+      id: 0068-mechanics-race-feat-counters
+      author: mechanics-data
+      changes:
+        - customChange:
+            class: club.dnd5.portal.config.liquibase.MechanicsDataChange
+            file: db/changelog/data/mechanics/0068-race-feat-counters.json
+      rollback:
+        - sql:
+            sql: >-
+              update race_features t
+              set mechanics = jsonb_set(t.mechanics, '{counters}',
+                coalesce((select jsonb_agg(c) from jsonb_array_elements(t.mechanics -> 'counters') c
+                          where c <> b.counter), '[]'::jsonb))
+              from (values
+                (62, '{"key":"uses","name":"Оружие дыхания","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (95, '{"key":"uses","name":"Непоколебимая стойкость","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (118, '{"key":"uses","name":"Сияющая Душа","recovery":"LONG_REST","scaling":[{"level":3,"max":1}]}'::jsonb),
+                (120, '{"key":"uses","name":"Испускание сияния","recovery":"LONG_REST","scaling":[{"level":3,"max":1}]}'::jsonb),
+                (122, '{"key":"uses","name":"Саван Смерти","recovery":"LONG_REST","scaling":[{"level":3,"max":1}]}'::jsonb),
+                (129, '{"key":"uses","name":"Незримая поступь","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (139, '{"key":"uses","name":"Выносливость камня","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (162, '{"key":"uses","name":"Голодная пасть","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (200, '{"key":"uses","name":"Разъяренная мелкота","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (209, '{"key":"uses","name":"Склонись, съёжься и умоляй","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (229, '{"key":"uses","name":"Врожденная магия","recovery":"LONG_REST","scaling":[{"level":3,"max":1}]}'::jsonb),
+                (328, '{"key":"uses","name":"Медвежье объятие","recovery":"LONG_REST","max":"@mod.con","min":1}'::jsonb),
+                (332, '{"key":"uses","name":"Крепкая воля","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (341, '{"key":"uses","name":"Рывок с копьём","recovery":"LONG_REST","max":"@mod.con","min":1}'::jsonb),
+                (352, '{"key":"uses","name":"Тёмная жажда","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (393, '{"key":"uses","name":"Атака с разгона","recovery":"LONG_REST","max":"@mod.con","min":1}'::jsonb),
+                (429, '{"key":"uses","name":"Общение с ветром","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (432, '{"key":"uses","name":"Слияние с камнем","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (436, '{"key":"uses","name":"Выброс пламени","recovery":"LONG_REST","scaling":[{"level":3,"max":1}]}'::jsonb),
+                (441, '{"key":"uses","name":"Призыв волны","recovery":"LONG_REST","scaling":[{"level":3,"max":1}]}'::jsonb),
+                (449, '{"key":"uses","name":"Благословение Королевы Воронов","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (451, '{"key":"uses","name":"Фейский шаг","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (507, '{"key":"shifting","name":"Смещение","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (555, '{"key":"uses","name":"Сохранить лицо","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (600, '{"key":"uses","name":"Ужасное превращение","recovery":"LONG_REST","scaling":[{"level":5,"max":1}]}'::jsonb),
+                (607, '{"key":"uses","name":"Увлекающая красота","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (634, '{"key":"uses","name":"Шепоты духов","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (646, '{"key":"uses","name":"Груда костей","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (651, '{"key":"uses","name":"Неестественная живучесть","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (655, '{"key":"uses","name":"Пожирание плоти","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (657, '{"key":"uses","name":"Парализующие когти","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (660, '{"key":"uses","name":"Ужасающий взгляд","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (661, '{"key":"uses","name":"Воскрешающий саркофаг","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (666, '{"key":"uses","name":"Нематериальный шаг","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (696, '{"key":"uses","name":"Пугающий рев","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (719, '{"key":"uses","name":"Путь теней","recovery":"LONG_REST","max":"@mod.cha","min":1}'::jsonb),
+                (744, '{"key":"uses","name":"Оружие дыхания","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (745, '{"key":"uses","name":"Цветная защита","recovery":"LONG_REST","scaling":[{"level":5,"max":1}]}'::jsonb),
+                (748, '{"key":"uses","name":"Оружие дыхания","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (750, '{"key":"uses","name":"Драгоценный полет","recovery":"LONG_REST","scaling":[{"level":5,"max":1}]}'::jsonb),
+                (753, '{"key":"uses","name":"Оружие дыхания","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (754, '{"key":"uses","name":"Металлическое оружие дыхания","recovery":"LONG_REST","scaling":[{"level":5,"max":1}]}'::jsonb),
+                (762, '{"key":"uses","name":"Вампирский укус","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (778, '{"key":"uses","name":"Заячий скачок","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (785, '{"key":"uses","name":"Знания из прошлой жизни","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (811, '{"key":"uses","name":"Созданный для успеха","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (823, '{"key":"uses","name":"Звездный шаг","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (828, '{"key":"uses","name":"Астральная искра","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (857, '{"key":"uses","name":"Устойчивость хадози","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (859, '{"key":"uses","name":"Крылья фей","recovery":"LONG_REST","scaling":[{"level":6,"max":1}]}'::jsonb),
+                (861, '{"key":"uses","name":"Родство с землёй","recovery":"LONG_REST","scaling":[{"level":6,"max":1}]}'::jsonb),
+                (882, '{"key":"uses","name":"Встречные ветра","recovery":"LONG_REST","scaling":[{"level":3,"max":1}]}'::jsonb),
+                (892, '{"key":"uses","name":"Кузнечная магия","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (897, '{"key":"uses","name":"Магический проход","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (901, '{"key":"uses","name":"Щит стража","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (902, '{"key":"uses","name":"Бдительный страж","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (916, '{"key":"uses","name":"Очертания теней","recovery":"LONG_REST","scaling":[{"level":3,"max":1}]}'::jsonb),
+                (925, '{"key":"uses","name":"Бесстрашие","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (927, '{"key":"uses","name":"Насмешка","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (944, '{"key":"uses","name":"Зовущий ветер","recovery":"LONG_REST","scaling":[{"level":3,"max":1}]}'::jsonb),
+                (952, '{"key":"uses","name":"Выносливость камня","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (968, '{"key":"uses","name":"Воспоминания кенку","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (985, '{"key":"uses","name":"Крик дракона","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (994, '{"key":"uses","name":"Голодная пасть","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (1024, '{"key":"uses","name":"Выброс адреналина","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (1026, '{"key":"uses","name":"Непоколебимая стойкость","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (1072, '{"key":"uses","name":"Незримая поступь","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (1090, '{"key":"uses","name":"Кроличий прыжок","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (1098, '{"key":"uses","name":"Дар фей","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (1099, '{"key":"uses","name":"Удача множества","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (1115, '{"key":"uses","name":"Благословение Королевы воронов","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (1126, '{"key":"shifting","name":"Смена формы","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (1135, '{"key":"uses","name":"Фейский шаг","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (1146, '{"key":"uses","name":"Змеиные заклинания","recovery":"LONG_REST","scaling":[{"level":3,"max":1}]}'::jsonb),
+                (1155, '{"key":"uses","name":"Исцеляющие руки","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (1157, '{"key":"uses","name":"Небесное откровение","recovery":"LONG_REST","scaling":[{"level":3,"max":1}]}'::jsonb),
+                (1195, '{"key":"uses","name":"Камуфляж Свирфнеблина","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (1203, '{"key":"uses","name":"Ярость мелкого","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (1308, '{"key":"uses","name":"Баланс Хаоса","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (1311, '{"key":"uses","name":"Рудиментарные крылья","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (1362, '{"key":"uses","name":"Паутина","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (1363, '{"key":"uses","name":"Вызов паутины","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb)
+              ) as b(id, counter)
+              where t.id = b.id
+                and t.mechanics -> 'counters' is not null
+        - sql:
+            sql: >-
+              update race_features
+              set mechanics = nullif(mechanics - 'counters', '{}'::jsonb)
+              where id in (62, 95, 118, 120, 122, 129, 139, 162, 200, 209, 229, 328, 332, 341, 352, 393, 429, 432, 436, 441, 449, 451, 507, 555, 600, 607, 634, 646, 651, 655, 657, 660, 661, 666, 696, 719, 744, 745, 748, 750, 753, 754, 762, 778, 785, 811, 823, 828, 857, 859, 861, 882, 892, 897, 901, 902, 916, 925, 927, 944, 952, 968, 985, 994, 1024, 1026, 1072, 1090, 1098, 1099, 1115, 1126, 1135, 1146, 1155, 1157, 1195, 1203, 1308, 1311, 1362, 1363)
+                and mechanics -> 'counters' = '[]'::jsonb
+        - sql:
+            sql: >-
+              update traits t
+              set mechanics = jsonb_set(t.mechanics, '{counters}',
+                coalesce((select jsonb_agg(c) from jsonb_array_elements(t.mechanics -> 'counters') c
+                          where c <> b.counter), '[]'::jsonb))
+              from (values
+                (6, '{"key":"luck","name":"Очки удачи","recovery":"LONG_REST","scaling":[{"level":1,"max":3}]}'::jsonb),
+                (9, '{"key":"superiority","name":"Кость превосходства","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (33, '{"key":"uses","name":"Посвящённый в магию","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (49, '{"key":"uses","name":"Усиляющий целитель","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (51, '{"key":"uses","name":"Безобидный","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (54, '{"key":"uses","name":"Чтение теней и звёзд","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (55, '{"key":"uses","name":"Посвящённый в Лей","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (56, '{"key":"uses","name":"Связанный с Лей","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (58, '{"key":"uses","name":"Связанный с кольцом","recovery":"SHORT_REST","scaling":[{"level":1,"max":2}]}'::jsonb),
+                (60, '{"key":"uses","name":"Мастерство рун","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (66, '{"key":"uses","name":"Арканист","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (68, '{"key":"uses","name":"Выживший","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (77, '{"key":"uses","name":"Натуралист","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (80, '{"key":"uses","name":"Теолог","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (89, '{"key":"uses","name":"Друг животных","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (94, '{"key":"uses","name":"Человеческая решимость","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (96, '{"key":"uses","name":"Второй шанс","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (103, '{"key":"uses","name":"Исчезновение","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (106, '{"key":"uses","name":"Орочье буйство","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (108, '{"key":"uses","name":"Телепортация фей","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (113, '{"key":"sorcery","name":"Единицы чародейства","recovery":"LONG_REST","scaling":[{"level":1,"max":2}]}'::jsonb),
+                (130, '{"key":"uses","name":"Начинающий изобретатель","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (137, '{"key":"sorcery","name":"Единицы чародейства","recovery":"LONG_REST","scaling":[{"level":1,"max":2}]}'::jsonb),
+                (144, '{"key":"uses","name":"Телепатия","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (145, '{"key":"uses","name":"Драконья метка","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (148, '{"key":"uses","name":"Дар драгоценного дракона","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (150, '{"key":"uses","name":"Поступивший в Стриксхейвен","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (153, '{"key":"uses","name":"Божественный любимчик","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (155, '{"key":"uses","name":"Оруженосец Соламнии","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (156, '{"key":"uses","name":"Посвященный в Высшее чародейство","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (157, '{"key":"uses","name":"Рыцарь Короны","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (158, '{"key":"uses","name":"Рыцарь Меча","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (159, '{"key":"uses","name":"Рыцарь Розы","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (160, '{"key":"cruelty","name":"Кубы жестокости","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (161, '{"key":"uses","name":"Быстрая память","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (162, '{"key":"uses","name":"Таинственное слияние","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (171, '{"key":"uses","name":"Угли огненного великана","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (173, '{"key":"uses","name":"Хитрость облачного гиганта","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (175, '{"key":"uses","name":"Энергия холмового гиганта","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (176, '{"key":"uses","name":"Ярость морозного великана","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (180, '{"key":"qi","name":"Очки Ци","recovery":"SHORT_REST","scaling":[{"level":1,"max":3}]}'::jsonb),
+                (183, '{"key":"uses","name":"Друг леса","recovery":"SHORT_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (190, '{"key":"uses","name":"Часть стаи","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (192, '{"key":"uses","name":"Адепт Белых Ряс","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (193, '{"key":"uses","name":"Талисман Стриксхейвена","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (194, '{"key":"uses","name":"Агент порядка","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (195, '{"key":"uses","name":"Зловещий наследник","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (196, '{"key":"uses","name":"Картомант","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (197, '{"key":"uses","name":"Когорта хаоса","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (198, '{"key":"uses","name":"Угли огненного великана","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (199, '{"key":"uses","name":"Неистовство ледяного великана","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (201, '{"key":"uses","name":"Чуткость каменного великана","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (204, '{"key":"uses","name":"Праведный наследник","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (205, '{"key":"uses","name":"Резчик рун-ученик","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (206, '{"key":"uses","name":"Резчик рун-адепт","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (207, '{"key":"uses","name":"Наследник стихийного воздуха","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (208, '{"key":"uses","name":"Наследник стихийной земли","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (209, '{"key":"uses","name":"Наследник стихийного огня","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (210, '{"key":"uses","name":"Наследник стихийной воды","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (212, '{"key":"uses","name":"Душа штормового великана","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (213, '{"key":"uses","name":"Удар великанов","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (215, '{"key":"uses","name":"Угли огненного великана","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (216, '{"key":"uses","name":"Неистовство ледяного великана","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (218, '{"key":"uses","name":"Чуткость каменного великана","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (220, '{"key":"uses","name":"Душа штормового великана","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (221, '{"key":"uses","name":"Удар великанов","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (228, '{"key":"uses","name":"Связь c куори","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (233, '{"key":"uses","name":"Агент порядка","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (234, '{"key":"uses","name":"Зловещий наследник","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (238, '{"key":"uses","name":"Праведный наследник","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (245, '{"key":"uses","name":"Адепт Белых одежд","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (247, '{"key":"uses","name":"Адепт Чёрных одежд","recovery":"LONG_REST","scaling":[{"level":1,"max":1}]}'::jsonb),
+                (249, '{"key":"uses","name":"Оруженосец рыцаря Соламнии","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (251, '{"key":"uses","name":"Рыцарь Короны","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (252, '{"key":"uses","name":"Рыцарь Меча","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (253, '{"key":"uses","name":"Рыцарь Розы","recovery":"LONG_REST","max":"@prof"}'::jsonb),
+                (256, '{"key":"qi","name":"Очки Ци","recovery":"SHORT_REST","scaling":[{"level":1,"max":2}]}'::jsonb)
+              ) as b(id, counter)
+              where t.id = b.id
+                and t.mechanics -> 'counters' is not null
+        - sql:
+            sql: >-
+              update traits
+              set mechanics = nullif(mechanics - 'counters', '{}'::jsonb)
+              where id in (6, 9, 33, 49, 51, 54, 55, 56, 58, 60, 66, 68, 77, 80, 89, 94, 96, 103, 106, 108, 113, 130, 137, 144, 145, 148, 150, 153, 155, 156, 157, 158, 159, 160, 161, 162, 171, 173, 175, 176, 180, 183, 190, 192, 193, 194, 195, 196, 197, 198, 199, 201, 204, 205, 206, 207, 208, 209, 210, 212, 213, 215, 216, 218, 220, 221, 228, 233, 234, 238, 245, 247, 249, 251, 252, 253, 256)
+                and mechanics -> 'counters' = '[]'::jsonb
