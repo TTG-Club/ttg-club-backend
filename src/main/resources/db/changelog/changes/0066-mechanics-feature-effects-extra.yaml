@@ -1,0 +1,52 @@
+# Механика листа персонажа, партия 12: добор эффектов умений классов и архетипов, которые не
+# попали в кандидаты партий 9 и 10 — бонус и преимущество к инициативе, преимущество на проверки
+# и спасброски Силы («Мощь великана» — включаемая, тратит своё «uses»).
+# Данные — db/changelog/data/mechanics/0066-feature-effects-extra.json, собраны
+# db/content/mechanics/gen_feature_effects_extra.py. Заливка — MechanicsDataChange: эффекты
+# пишутся только в пустую колонку active_effects. Откат обнуляет колонку только там, где она
+# совпадает с партией.
+databaseChangeLog:
+  - changeSet:
+      id: 0066-mechanics-feature-effects-extra
+      author: mechanics-data
+      changes:
+        - customChange:
+            class: club.dnd5.portal.config.liquibase.MechanicsDataChange
+            file: db/changelog/data/mechanics/0066-feature-effects-extra.json
+      rollback:
+        - sql:
+            sql: >-
+              update hero_class_feats t
+              set active_effects = null
+              from (values
+                (246, '[{"id":"feature-a246","name":"Лихая удаль","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"initiative","mode":"add","value":"@mod.cha","priority":20}],"flags":[]}]'::jsonb),
+                (258, '[{"id":"feature-a258","name":"Мастер засад","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["initiative.advantage"]}]'::jsonb),
+                (333, '[{"id":"feature-a333","name":"Инициатива","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"initiative","mode":"add","value":"@mod.int","priority":20}],"flags":[]}]'::jsonb),
+                (495, '[{"id":"feature-a495","name":"Инициатива","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"initiative","mode":"add","value":"@mod.int","priority":20}],"flags":[]}]'::jsonb),
+                (513, '[{"id":"feature-a513","name":"Опытный исследователь","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"initiative","mode":"add","value":"@mod.int","priority":20}],"flags":[]}]'::jsonb),
+                (562, '[{"id":"feature-a562","name":"Тренированная спина","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["skill.athletics.advantage"]}]'::jsonb),
+                (709, '[{"id":"feature-a709","name":"Мощь великана","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["abilityCheck.advantage.strength","save.advantage.strength"],"activation":{"mode":"toggle","counter":"uses"}}]'::jsonb),
+                (897, '[{"id":"feature-a897","name":"Переброс","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"initiative","mode":"add","value":"@prof","priority":20}],"flags":[]}]'::jsonb),
+                (966, '[{"id":"feature-a966","name":"Упорно выживающий","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"initiative","mode":"add","value":"@mod.cha","priority":20}],"flags":[]}]'::jsonb),
+                (1523, '[{"id":"feature-a1523","name":"Шестое чувство","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"initiative","mode":"add","value":"@mod.cha","priority":20}],"flags":[]}]'::jsonb),
+                (1653, '[{"id":"feature-a1653","name":"Азарт битвы","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["initiative.advantage"]}]'::jsonb),
+                (1757, '[{"id":"feature-a1757","name":"Плавные шаги","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"initiative","mode":"add","value":"@prof","priority":20}],"flags":[]}]'::jsonb),
+                (1842, '[{"id":"feature-a1842","name":"Быстрый выстрел","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"initiative","mode":"add","value":"@prof","priority":20}],"flags":[]}]'::jsonb),
+                (1867, '[{"id":"feature-a1867","name":"Мощь рун","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["save.advantage.strength","abilityCheck.advantage.strength"],"activation":{"mode":"toggle","counter":"uses"}}]'::jsonb),
+                (2060, '[{"id":"feature-a2060","name":"Всегда начеку","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["initiative.advantage"]}]'::jsonb),
+                (2075, '[{"id":"feature-a2075","name":"Чудовищный рост","description":"","disabled":true,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["save.advantage.strength","abilityCheck.advantage.strength"],"activation":{"mode":"toggle"}}]'::jsonb),
+                (2239, '[{"id":"feature-a2239","name":"Смертоносный охотник","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"initiative","mode":"add","value":"@prof","priority":20}],"flags":[]}]'::jsonb),
+                (2271, '[{"id":"feature-a2271","name":"Быстрый выхват","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["initiative.advantage"]}]'::jsonb),
+                (2291, '[{"id":"feature-a2291","name":"Древнее знание","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["save.advantage.vsSpell"]}]'::jsonb)
+              ) as b(id, effects)
+              where t.id = b.id and t.active_effects = b.effects
+        - sql:
+            sql: >-
+              update hero_class_traits t
+              set active_effects = null
+              from (values
+                (390, '[{"id":"feature-c390","name":"Боеготовность","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["initiative.advantage"]}]'::jsonb),
+                (456, '[{"id":"feature-c456","name":"Ускоренные рефлексы","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"initiative","mode":"add","value":"@mod.int","priority":20}],"flags":[]}]'::jsonb),
+                (643, '[{"id":"feature-c643","name":"Чутьё опасности","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[],"flags":["initiative.advantage"]}]'::jsonb)
+              ) as b(id, effects)
+              where t.id = b.id and t.active_effects = b.effects
