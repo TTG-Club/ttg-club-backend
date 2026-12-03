@@ -23,6 +23,20 @@ class MechanicsJsonTest {
 	private final ObjectMapper mapper = JsonMapper.builder().build();
 
 	@Test
+	void raceAbilityBonusVariantsRoundTrip() {
+		String json = """
+			{"abilityBonusVariants":[\
+			{"name":"+2 и +1","abilityBonuses":[{"bonus":2},{"bonus":1}]},\
+			{"name":"+1 к трём","abilityBonuses":[{"bonus":1,"count":3}]}]}""";
+
+		RaceMechanics mechanics = mapper.readValue(json, RaceMechanics.class);
+
+		assertEquals(2, mechanics.getAbilityBonusVariants().size());
+		assertEquals(3, mechanics.getAbilityBonusVariants().get(1).getAbilityBonuses().get(0).resolveCount());
+		assertEquals(mapper.readTree(json), mapper.valueToTree(mechanics));
+	}
+
+	@Test
 	void activeEffectKeepsUnknownFieldsOnEveryLevel() {
 		String json = """
 			{"name":"Ярость","futureTopLevel":{"a":[1,2]},\

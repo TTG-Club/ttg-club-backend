@@ -57,6 +57,16 @@ public class RaceMechanics implements GrantingMechanics {
     private List<AbilityBonus> abilityBonuses;
 
     /**
+     * Варианты повышения характеристик, из которых игрок выбирает один: «Выберите одно из:
+     * (а) +2 к одной и +1 к другой; (б) +1 к трём различным» (расы MPMM и «Настройка
+     * происхождения»). Складываются с {@link #abilityBonuses}: постоянная прибавка расы
+     * лежит там, а выбор варианта — здесь.
+     */
+    @Schema(description = "Варианты повышения характеристик; игрок выбирает один",
+            requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+    private List<AbilityBonusVariant> abilityBonusVariants;
+
+    /**
      * Постоянные модификаторы листа: чувства, сопротивления, скорости, хиты, КД,
      * тип существа. Тёмное зрение — тоже чувство здесь ({@code senses}, тип
      * {@code DARKVISION}): его дарит умение, своего поля у записи нет, а деталь
