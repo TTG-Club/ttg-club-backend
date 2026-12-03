@@ -1,0 +1,3198 @@
+{
+  "description": "Постоянные эффекты умений классов и архетипов всех источников. Источник — gen_feature_effects.py",
+  "records": [
+    {
+      "table": "hero_class_feats",
+      "id": 87,
+      "name": "Душа кузницы",
+      "activeEffects": [
+        {
+          "id": "feature-a87",
+          "name": "Душа кузницы",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "1",
+              "priority": 20,
+              "condition": "self.armor === \"heavy\""
+            }
+          ],
+          "flags": [
+            "resistance.fire"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 89,
+      "name": "Святой кузницы и огня",
+      "activeEffects": [
+        {
+          "id": "feature-a89",
+          "name": "Святой кузницы и огня",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "immunity.fire"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 100,
+      "name": "Покровительство природы",
+      "activeEffects": [
+        {
+          "id": "feature-a100",
+          "name": "Покровительство природы",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "immunity.poison"
+          ],
+          "conditionImmunities": [
+            "poisoned"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 148,
+      "name": "Элегантный придворный",
+      "activeEffects": [
+        {
+          "id": "feature-a148",
+          "name": "Элегантный придворный",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "skill.persuasion",
+              "mode": "add",
+              "value": "@mod.wis",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 176,
+      "name": "Аура преданности",
+      "activeEffects": [
+        {
+          "id": "feature-a176",
+          "name": "Аура преданности",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "conditionImmunities": [
+            "charmed"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 219,
+      "name": "Угроза из засады",
+      "activeEffects": [
+        {
+          "id": "feature-a219",
+          "name": "Угроза из засады",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "initiative",
+              "mode": "add",
+              "value": "@mod.wis",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 220,
+      "name": "Теневой взор",
+      "activeEffects": [
+        {
+          "id": "feature-a220",
+          "name": "Теневой взор",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 257,
+      "name": "Превосходная мобильность",
+      "activeEffects": [
+        {
+          "id": "feature-a257",
+          "name": "Превосходная мобильность",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 267,
+      "name": "Драконья устойчивость",
+      "activeEffects": [
+        {
+          "id": "feature-a267",
+          "name": "Драконья устойчивость",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "hitPoints.max",
+              "mode": "add",
+              "value": "@classLevel",
+              "priority": 20
+            },
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "13+@mod.dex",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 281,
+      "name": "Глаза тьмы",
+      "activeEffects": [
+        {
+          "id": "feature-a281",
+          "name": "Глаза тьмы",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "120",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 288,
+      "name": "Сердце шторма",
+      "activeEffects": [
+        {
+          "id": "feature-a288",
+          "name": "Сердце шторма",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.lightning",
+            "resistance.thunder"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 291,
+      "name": "Душа ветра",
+      "activeEffects": [
+        {
+          "id": "feature-a291",
+          "name": "Душа ветра",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.fly",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": [
+            "immunity.lightning",
+            "immunity.thunder"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 310,
+      "name": "Единение с не-жизнью",
+      "activeEffects": [
+        {
+          "id": "feature-a310",
+          "name": "Единение с не-жизнью",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.necrotic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 316,
+      "name": "Сопротивление заклинаниям",
+      "activeEffects": [
+        {
+          "id": "feature-a316",
+          "name": "Сопротивление заклинаниям",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "save.advantage.vsSpell"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 359,
+      "name": "Чарующая защита",
+      "activeEffects": [
+        {
+          "id": "feature-a359",
+          "name": "Чарующая защита",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "conditionImmunities": [
+            "charmed"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 361,
+      "name": "Пробуждённый разум",
+      "activeEffects": [
+        {
+          "id": "feature-a361",
+          "name": "Пробуждённый разум",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.telepathy",
+              "mode": "upgrade",
+              "value": "30",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 363,
+      "name": "Ментальный щит",
+      "activeEffects": [
+        {
+          "id": "feature-a363",
+          "name": "Ментальный щит",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.psychic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 376,
+      "name": "Сияющая душа",
+      "activeEffects": [
+        {
+          "id": "feature-a376",
+          "name": "Сияющая душа",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.radiant"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 412,
+      "name": "Положенное по праву рождения",
+      "activeEffects": [
+        {
+          "id": "feature-a412",
+          "name": "Положенное по праву рождения",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "save.advantage.vsSpell"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 433,
+      "name": "Объятие леса",
+      "activeEffects": [
+        {
+          "id": "feature-a433",
+          "name": "Объятие леса",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "conditionImmunities": [
+            "charmed",
+            "frightened"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 530,
+      "name": "Саван теней",
+      "activeEffects": [
+        {
+          "id": "feature-a530",
+          "name": "Саван теней",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "30",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 543,
+      "name": "Святость тела",
+      "activeEffects": [
+        {
+          "id": "feature-a543",
+          "name": "Святость тела",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "save.advantage.death"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 547,
+      "name": "Эмиссар энтропии",
+      "activeEffects": [
+        {
+          "id": "feature-a547",
+          "name": "Эмиссар энтропии",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "save.advantage.vsSpell"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 551,
+      "name": "Первый удар",
+      "activeEffects": [
+        {
+          "id": "feature-a551",
+          "name": "Первый удар",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            },
+            {
+              "key": "initiative",
+              "mode": "add",
+              "value": "@prof",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 559,
+      "name": "Рубашка мускулов",
+      "activeEffects": [
+        {
+          "id": "feature-a559",
+          "name": "Рубашка мускулов",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "10+@mod.str+@mod.con",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 568,
+      "name": "Пугающее присутствие",
+      "activeEffects": [
+        {
+          "id": "feature-a568",
+          "name": "Пугающее присутствие",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "conditionImmunities": [
+            "frightened"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 597,
+      "name": "Мощная защита",
+      "activeEffects": [
+        {
+          "id": "feature-a597",
+          "name": "Мощная защита",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "10+@mod.dex+@mod.cha",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 632,
+      "name": "Химическое мастерство",
+      "activeEffects": [
+        {
+          "id": "feature-a632",
+          "name": "Химическое мастерство",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.acid",
+            "resistance.poison"
+          ],
+          "conditionImmunities": [
+            "poisoned"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 638,
+      "name": "Грибное тело",
+      "activeEffects": [
+        {
+          "id": "feature-a638",
+          "name": "Грибное тело",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "conditionImmunities": [
+            "blinded",
+            "stunned",
+            "poisoned"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 682,
+      "name": "Глаза ночи",
+      "activeEffects": [
+        {
+          "id": "feature-a682",
+          "name": "Глаза ночи",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "300",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 692,
+      "name": "Грибное тело",
+      "activeEffects": [
+        {
+          "id": "feature-a692",
+          "name": "Грибное тело",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "conditionImmunities": [
+            "blinded",
+            "stunned",
+            "frightened",
+            "poisoned"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 704,
+      "name": "Защищенный разум",
+      "activeEffects": [
+        {
+          "id": "feature-a704",
+          "name": "Защищенный разум",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.psychic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 735,
+      "name": "Аура рвения",
+      "activeEffects": [
+        {
+          "id": "feature-a735",
+          "name": "Аура рвения",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 741,
+      "name": "Аура стража",
+      "activeEffects": [
+        {
+          "id": "feature-a741",
+          "name": "Аура стража",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "initiative",
+              "mode": "add",
+              "value": "@prof",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 769,
+      "name": "Психическая защита",
+      "activeEffects": [
+        {
+          "id": "feature-a769",
+          "name": "Психическая защита",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.psychic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 779,
+      "name": "Дар моря",
+      "activeEffects": [
+        {
+          "id": "feature-a779",
+          "name": "Дар моря",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.swim",
+              "mode": "upgrade",
+              "value": "40",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 780,
+      "name": "Океаническая душа",
+      "activeEffects": [
+        {
+          "id": "feature-a780",
+          "name": "Океаническая душа",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.cold"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 892,
+      "name": "Странный метаболизм",
+      "activeEffects": [
+        {
+          "id": "feature-a892",
+          "name": "Странный метаболизм",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "immunity.poison"
+          ],
+          "conditionImmunities": [
+            "poisoned"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 921,
+      "name": "Мастерство преследователя",
+      "activeEffects": [
+        {
+          "id": "feature-a921",
+          "name": "Мастерство преследователя",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 969,
+      "name": "Унаследованная сила",
+      "activeEffects": [
+        {
+          "id": "feature-a969",
+          "name": "Унаследованная сила",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "save.strength",
+              "mode": "add",
+              "value": "@prof",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 982,
+      "name": "Быстрые ноги",
+      "activeEffects": [
+        {
+          "id": "feature-a982",
+          "name": "Быстрые ноги",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 992,
+      "name": "Механический разум",
+      "activeEffects": [
+        {
+          "id": "feature-a992",
+          "name": "Механический разум",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "immunity.psychic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1015,
+      "name": "Шкура нежити",
+      "activeEffects": [
+        {
+          "id": "feature-a1015",
+          "name": "Шкура нежити",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.necrotic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1059,
+      "name": "Аспект восхождения",
+      "activeEffects": [
+        {
+          "id": "feature-a1059",
+          "name": "Аспект восхождения",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.blindsight",
+              "mode": "upgrade",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1098,
+      "name": "Воплощение порчи",
+      "activeEffects": [
+        {
+          "id": "feature-a1098",
+          "name": "Воплощение порчи",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "2",
+              "priority": 20
+            }
+          ],
+          "flags": [
+            "resistance.necrotic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1152,
+      "name": "Заражение неживым",
+      "activeEffects": [
+        {
+          "id": "feature-a1152",
+          "name": "Заражение неживым",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "conditionImmunities": [
+            "frightened"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1153,
+      "name": "Могильный удар",
+      "activeEffects": [
+        {
+          "id": "feature-a1153",
+          "name": "Могильный удар",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.necrotic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1174,
+      "name": "Душа света",
+      "activeEffects": [
+        {
+          "id": "feature-a1174",
+          "name": "Душа света",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.necrotic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1178,
+      "name": "Аура рвения",
+      "activeEffects": [
+        {
+          "id": "feature-a1178",
+          "name": "Аура рвения",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "initiative",
+              "mode": "add",
+              "value": "@prof",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1193,
+      "name": "Первый удар, последний удар",
+      "activeEffects": [
+        {
+          "id": "feature-a1193",
+          "name": "Первый удар, последний удар",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "initiative.advantage"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1203,
+      "name": "Тёмный обман",
+      "activeEffects": [
+        {
+          "id": "feature-a1203",
+          "name": "Тёмный обман",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1221,
+      "name": "Пламя в желудке",
+      "activeEffects": [
+        {
+          "id": "feature-a1221",
+          "name": "Пламя в желудке",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.cold",
+            "resistance.poison",
+            "resistance.psychic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1224,
+      "name": "Кошачье зрение",
+      "activeEffects": [
+        {
+          "id": "feature-a1224",
+          "name": "Кошачье зрение",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1256,
+      "name": "Рука правосудия",
+      "activeEffects": [
+        {
+          "id": "feature-a1256",
+          "name": "Рука правосудия",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "conditionImmunities": [
+            "frightened"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1272,
+      "name": "Тёмное зрение",
+      "activeEffects": [
+        {
+          "id": "feature-a1272",
+          "name": "Тёмное зрение",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "30",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1277,
+      "name": "Дом среди волн",
+      "activeEffects": [
+        {
+          "id": "feature-a1277",
+          "name": "Дом среди волн",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.swim",
+              "mode": "upgrade",
+              "value": "30",
+              "priority": 20
+            },
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1284,
+      "name": "Это было предсказано",
+      "activeEffects": [
+        {
+          "id": "feature-a1284",
+          "name": "Это было предсказано",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "save.advantage.dexterity",
+            "skill.insight.advantage",
+            "skill.perception.advantage",
+            "resistance.fire",
+            "resistance.poison",
+            "resistance.force"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1285,
+      "name": "Быстрота мысли и действия",
+      "activeEffects": [
+        {
+          "id": "feature-a1285",
+          "name": "Быстрота мысли и действия",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "5",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1287,
+      "name": "Скорость богов",
+      "activeEffects": [
+        {
+          "id": "feature-a1287",
+          "name": "Скорость богов",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "5",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1295,
+      "name": "Мир путешественника",
+      "activeEffects": [
+        {
+          "id": "feature-a1295",
+          "name": "Мир путешественника",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.fire",
+            "resistance.cold"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1311,
+      "name": "Помеченный тенью",
+      "activeEffects": [
+        {
+          "id": "feature-a1311",
+          "name": "Помеченный тенью",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1322,
+      "name": "Механический разум",
+      "activeEffects": [
+        {
+          "id": "feature-a1322",
+          "name": "Механический разум",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "immunity.psychic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1326,
+      "name": "Непоколебимость",
+      "activeEffects": [
+        {
+          "id": "feature-a1326",
+          "name": "Непоколебимость",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "conditionImmunities": [
+            "frightened"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1389,
+      "name": "Щит Ворона",
+      "activeEffects": [
+        {
+          "id": "feature-a1389",
+          "name": "Щит Ворона",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "save.advantage.death",
+            "resistance.necrotic"
+          ],
+          "conditionImmunities": [
+            "frightened"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1399,
+      "name": "Квантовый скачок",
+      "activeEffects": [
+        {
+          "id": "feature-a1399",
+          "name": "Квантовый скачок",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.bludgeoning",
+            "resistance.piercing",
+            "resistance.slashing"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1449,
+      "name": "Потустороннее спокойствие",
+      "activeEffects": [
+        {
+          "id": "feature-a1449",
+          "name": "Потустороннее спокойствие",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.psychic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1496,
+      "name": "Вестник мора",
+      "activeEffects": [
+        {
+          "id": "feature-a1496",
+          "name": "Вестник мора",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.necrotic",
+            "immunity.poison"
+          ],
+          "conditionImmunities": [
+            "poisoned"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1498,
+      "name": "Аура ясности",
+      "activeEffects": [
+        {
+          "id": "feature-a1498",
+          "name": "Аура ясности",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "conditionImmunities": [
+            "blinded"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1503,
+      "name": "Контроль яда",
+      "activeEffects": [
+        {
+          "id": "feature-a1503",
+          "name": "Контроль яда",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.poison"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1525,
+      "name": "Мертвецки бледный",
+      "activeEffects": [
+        {
+          "id": "feature-a1525",
+          "name": "Мертвецки бледный",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.necrotic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1534,
+      "name": "Ночной хищник",
+      "activeEffects": [
+        {
+          "id": "feature-a1534",
+          "name": "Ночной хищник",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1538,
+      "name": "Вечная ночь",
+      "activeEffects": [
+        {
+          "id": "feature-a1538",
+          "name": "Вечная ночь",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.necrotic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1541,
+      "name": "Симбиот - страж",
+      "activeEffects": [
+        {
+          "id": "feature-a1541",
+          "name": "Симбиот - страж",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "initiative.advantage"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1551,
+      "name": "Алая энергия",
+      "activeEffects": [
+        {
+          "id": "feature-a1551",
+          "name": "Алая энергия",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "hitPoints.max",
+              "mode": "add",
+              "value": "@classLevel",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1592,
+      "name": "Митридатизм",
+      "activeEffects": [
+        {
+          "id": "feature-a1592",
+          "name": "Митридатизм",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "immunity.poison"
+          ],
+          "conditionImmunities": [
+            "poisoned"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1617,
+      "name": "Живучесть бессмертных",
+      "activeEffects": [
+        {
+          "id": "feature-a1617",
+          "name": "Живучесть бессмертных",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "hitPoints.max",
+              "mode": "add",
+              "value": "@classLevel",
+              "priority": 20
+            },
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "10+@mod.dex+@mod.con",
+              "priority": 20,
+              "condition": "self.armor === \"none\" && self.armor === \"noShield\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1671,
+      "name": "Магистр следования",
+      "activeEffects": [
+        {
+          "id": "feature-a1671",
+          "name": "Магистр следования",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.truesight",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1674,
+      "name": "Непоколебимый",
+      "activeEffects": [
+        {
+          "id": "feature-a1674",
+          "name": "Непоколебимый",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "conditionImmunities": [
+            "frightened"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1693,
+      "name": "Проклятая плоть",
+      "activeEffects": [
+        {
+          "id": "feature-a1693",
+          "name": "Проклятая плоть",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "immunity.necrotic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1694,
+      "name": "Столп проклятий",
+      "activeEffects": [
+        {
+          "id": "feature-a1694",
+          "name": "Столп проклятий",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.blindsight",
+              "mode": "upgrade",
+              "value": "15",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1734,
+      "name": "Логический ум",
+      "activeEffects": [
+        {
+          "id": "feature-a1734",
+          "name": "Логический ум",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "conditionImmunities": [
+            "charmed"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1762,
+      "name": "Глаза ночи",
+      "activeEffects": [
+        {
+          "id": "feature-a1762",
+          "name": "Глаза ночи",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1812,
+      "name": "Тень могилы",
+      "activeEffects": [
+        {
+          "id": "feature-a1812",
+          "name": "Тень могилы",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": [
+            "resistance.cold",
+            "resistance.necrotic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1898,
+      "name": "Глаза ночи",
+      "activeEffects": [
+        {
+          "id": "feature-a1898",
+          "name": "Глаза ночи",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1923,
+      "name": "Мастер света",
+      "activeEffects": [
+        {
+          "id": "feature-a1923",
+          "name": "Мастер света",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.necrotic",
+            "immunity.radiant"
+          ],
+          "conditionImmunities": [
+            "blinded"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1926,
+      "name": "Некротический дух",
+      "activeEffects": [
+        {
+          "id": "feature-a1926",
+          "name": "Некротический дух",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.necrotic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1949,
+      "name": "Твердое тело",
+      "activeEffects": [
+        {
+          "id": "feature-a1949",
+          "name": "Твердое тело",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "10+@mod.con+@mod.wis",
+              "priority": 20,
+              "condition": "self.armor === \"none\" && self.armor === \"noShield\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1953,
+      "name": "Могущественная форма",
+      "activeEffects": [
+        {
+          "id": "feature-a1953",
+          "name": "Могущественная форма",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "ability.constitution",
+              "mode": "add",
+              "value": "2",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1977,
+      "name": "Пробужденный разум",
+      "activeEffects": [
+        {
+          "id": "feature-a1977",
+          "name": "Пробужденный разум",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "13+@mod.wis",
+              "priority": 20,
+              "condition": "self.armor === \"none\" && self.armor === \"noShield\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2045,
+      "name": "Святое сердце",
+      "activeEffects": [
+        {
+          "id": "feature-a2045",
+          "name": "Святое сердце",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.necrotic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2048,
+      "name": "Экзоскелет",
+      "activeEffects": [
+        {
+          "id": "feature-a2048",
+          "name": "Экзоскелет",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "14+@mod.dex",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2058,
+      "name": "Воздушный ас",
+      "activeEffects": [
+        {
+          "id": "feature-a2058",
+          "name": "Воздушный ас",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2095,
+      "name": "Образец рыцарства",
+      "activeEffects": [
+        {
+          "id": "feature-a2095",
+          "name": "Образец рыцарства",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "conditionImmunities": [
+            "frightened",
+            "charmed"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2101,
+      "name": "Высший хищник",
+      "activeEffects": [
+        {
+          "id": "feature-a2101",
+          "name": "Высший хищник",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2213,
+      "name": "Безошибочное зрение",
+      "activeEffects": [
+        {
+          "id": "feature-a2213",
+          "name": "Безошибочное зрение",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.truesight",
+              "mode": "upgrade",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2238,
+      "name": "Следопыт дикой природы",
+      "activeEffects": [
+        {
+          "id": "feature-a2238",
+          "name": "Следопыт дикой природы",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2252,
+      "name": "Бросить вызов смерти",
+      "activeEffects": [
+        {
+          "id": "feature-a2252",
+          "name": "Бросить вызов смерти",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "deathSave",
+              "mode": "add",
+              "value": "@prof",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2277,
+      "name": "Стальные нервы",
+      "activeEffects": [
+        {
+          "id": "feature-a2277",
+          "name": "Стальные нервы",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "conditionImmunities": [
+            "frightened"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2301,
+      "name": "Выработанный иммунитет",
+      "activeEffects": [
+        {
+          "id": "feature-a2301",
+          "name": "Выработанный иммунитет",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.poison",
+            "resistance.necrotic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2313,
+      "name": "Крепкое телосложение",
+      "activeEffects": [
+        {
+          "id": "feature-a2313",
+          "name": "Крепкое телосложение",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "hitPoints.max",
+              "mode": "add",
+              "value": "@classLevel",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2340,
+      "name": "Непостижимый разум",
+      "activeEffects": [
+        {
+          "id": "feature-a2340",
+          "name": "Непостижимый разум",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.psychic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2352,
+      "name": "Железное телосложение",
+      "activeEffects": [
+        {
+          "id": "feature-a2352",
+          "name": "Железное телосложение",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "10+@mod.dex+@mod.con",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2385,
+      "name": "Сумеречное зрение",
+      "activeEffects": [
+        {
+          "id": "feature-a2385",
+          "name": "Сумеречное зрение",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 47,
+      "name": "Аура защиты",
+      "activeEffects": [
+        {
+          "id": "feature-c47",
+          "name": "Аура защиты",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "save.strength",
+              "mode": "add",
+              "value": "@mod.cha",
+              "priority": 20
+            },
+            {
+              "key": "save.dexterity",
+              "mode": "add",
+              "value": "@mod.cha",
+              "priority": 20
+            },
+            {
+              "key": "save.constitution",
+              "mode": "add",
+              "value": "@mod.cha",
+              "priority": 20
+            },
+            {
+              "key": "save.intelligence",
+              "mode": "add",
+              "value": "@mod.cha",
+              "priority": 20
+            },
+            {
+              "key": "save.wisdom",
+              "mode": "add",
+              "value": "@mod.cha",
+              "priority": 20
+            },
+            {
+              "key": "save.charisma",
+              "mode": "add",
+              "value": "@mod.cha",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 48,
+      "name": "Аура отваги",
+      "activeEffects": [
+        {
+          "id": "feature-c48",
+          "name": "Аура отваги",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "conditionImmunities": [
+            "frightened"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 70,
+      "name": "Защита без доспехов",
+      "activeEffects": [
+        {
+          "id": "feature-c70",
+          "name": "Защита без доспехов",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "10+@mod.dex+@mod.con",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 73,
+      "name": "Чувство опасности",
+      "activeEffects": [
+        {
+          "id": "feature-c73",
+          "name": "Чувство опасности",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "save.advantage.dexterity"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 78,
+      "name": "Дикий инстинкт",
+      "activeEffects": [
+        {
+          "id": "feature-c78",
+          "name": "Дикий инстинкт",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "initiative.advantage"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 91,
+      "name": "Защита без доспехов",
+      "activeEffects": [
+        {
+          "id": "feature-c91",
+          "name": "Защита без доспехов",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "10+@mod.dex+@mod.wis",
+              "priority": 20,
+              "condition": "self.armor === \"none\" && self.armor === \"noShield\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 104,
+      "name": "Чистота тела",
+      "activeEffects": [
+        {
+          "id": "feature-c104",
+          "name": "Чистота тела",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "immunity.poison"
+          ],
+          "conditionImmunities": [
+            "poisoned"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 318,
+      "name": "Тёмное усиление",
+      "activeEffects": [
+        {
+          "id": "feature-c318",
+          "name": "Тёмное усиление",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "5",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 330,
+      "name": "Бродяга",
+      "activeEffects": [
+        {
+          "id": "feature-c330",
+          "name": "Бродяга",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "5",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 431,
+      "name": "Телепатия",
+      "activeEffects": [
+        {
+          "id": "feature-c431",
+          "name": "Телепатия",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.telepathy",
+              "mode": "upgrade",
+              "value": "120",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 442,
+      "name": "Псионическое тело",
+      "activeEffects": [
+        {
+          "id": "feature-c442",
+          "name": "Псионическое тело",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.bludgeoning",
+            "resistance.piercing",
+            "resistance.slashing",
+            "immunity.poison"
+          ],
+          "conditionImmunities": [
+            "poisoned"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 464,
+      "name": "Неоспоримый гений",
+      "activeEffects": [
+        {
+          "id": "feature-c464",
+          "name": "Неоспоримый гений",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "ability.intelligence",
+              "mode": "add",
+              "value": "4",
+              "priority": 20
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 484,
+      "name": "Духовное вознесение",
+      "activeEffects": [
+        {
+          "id": "feature-c484",
+          "name": "Духовное вознесение",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "immunity.poison"
+          ],
+          "conditionImmunities": [
+            "poisoned"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 513,
+      "name": "Призрачная форма",
+      "activeEffects": [
+        {
+          "id": "feature-c513",
+          "name": "Призрачная форма",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "immunity.poison"
+          ],
+          "conditionImmunities": [
+            "poisoned",
+            "grappled",
+            "prone",
+            "restrained",
+            "petrified"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 562,
+      "name": "Защита без доспехов",
+      "activeEffects": [
+        {
+          "id": "feature-c562",
+          "name": "Защита без доспехов",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "10+@mod.dex+@mod.wis",
+              "priority": 20,
+              "condition": "self.armor === \"none\" && self.armor === \"noShield\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 575,
+      "name": "Чистота тела",
+      "activeEffects": [
+        {
+          "id": "feature-c575",
+          "name": "Чистота тела",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "conditionImmunities": [
+            "poisoned"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 585,
+      "name": "Железный подбородок",
+      "activeEffects": [
+        {
+          "id": "feature-c585",
+          "name": "Железный подбородок",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "12+@mod.con",
+              "priority": 20,
+              "condition": "self.armor === \"none\" && self.armor === \"noShield\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 602,
+      "name": "Школа суровых уроков",
+      "activeEffects": [
+        {
+          "id": "feature-c602",
+          "name": "Школа суровых уроков",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.psychic"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 604,
+      "name": "Несокрушимый",
+      "activeEffects": [
+        {
+          "id": "feature-c604",
+          "name": "Несокрушимый",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "save.advantage.strength",
+            "save.advantage.dexterity",
+            "save.advantage.constitution"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 634,
+      "name": "Защита без доспехов",
+      "activeEffects": [
+        {
+          "id": "feature-c634",
+          "name": "Защита без доспехов",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "10+@mod.dex+@mod.con",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 684,
+      "name": "Закалённый жизнью",
+      "activeEffects": [
+        {
+          "id": "feature-c684",
+          "name": "Закалённый жизнью",
+          "description": "",
+          "disabled": false,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "upgrade",
+              "value": "10+@mod.con",
+              "priority": 20,
+              "condition": "self.armor === \"none\""
+            }
+          ],
+          "flags": []
+        }
+      ]
+    }
+  ]
+}

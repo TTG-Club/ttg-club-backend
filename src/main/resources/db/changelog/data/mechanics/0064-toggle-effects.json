@@ -1,0 +1,1591 @@
+{
+  "description": "Включаемые эффекты умений классов и архетипов всех источников: ярость, песнь клинка и т.п. Источник — gen_toggle_effects.py",
+  "records": [
+    {
+      "table": "hero_class_feats",
+      "id": 2,
+      "name": "Бездумная ярость",
+      "activeEffects": [
+        {
+          "id": "feature-a2",
+          "name": "Бездумная ярость",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          },
+          "conditionImmunities": [
+            "frightened",
+            "charmed"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 188,
+      "name": "Мстящий ангел",
+      "activeEffects": [
+        {
+          "id": "feature-a188",
+          "name": "Мстящий ангел",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.fly",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "avenging-angel"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 202,
+      "name": "Непобедимый покоритель",
+      "activeEffects": [
+        {
+          "id": "feature-a202",
+          "name": "Аватар покорения",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.slashing",
+            "resistance.piercing",
+            "resistance.bludgeoning",
+            "resistance.fire",
+            "resistance.cold",
+            "resistance.lightning",
+            "resistance.thunder",
+            "resistance.poison",
+            "resistance.acid",
+            "resistance.necrotic",
+            "resistance.radiant",
+            "resistance.force",
+            "resistance.psychic"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 279,
+      "name": "Крылья из другого мира",
+      "activeEffects": [
+        {
+          "id": "feature-a279",
+          "name": "Крылья из другого мира",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.fly",
+              "mode": "upgrade",
+              "value": "30",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 285,
+      "name": "Мрачная форма",
+      "activeEffects": [
+        {
+          "id": "feature-a285",
+          "name": "Мрачная форма",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.acid",
+            "resistance.bludgeoning",
+            "resistance.cold",
+            "resistance.fire",
+            "resistance.lightning",
+            "resistance.necrotic",
+            "resistance.piercing",
+            "resistance.poison",
+            "resistance.psychic",
+            "resistance.slashing",
+            "resistance.thunder"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "sorcery-points",
+            "amount": 6
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 335,
+      "name": "Стойкая магия",
+      "activeEffects": [
+        {
+          "id": "feature-a335",
+          "name": "Стойкая магия",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "2",
+              "priority": 20
+            },
+            {
+              "key": "save.strength",
+              "mode": "add",
+              "value": "2",
+              "priority": 20
+            },
+            {
+              "key": "save.dexterity",
+              "mode": "add",
+              "value": "2",
+              "priority": 20
+            },
+            {
+              "key": "save.constitution",
+              "mode": "add",
+              "value": "2",
+              "priority": 20
+            },
+            {
+              "key": "save.intelligence",
+              "mode": "add",
+              "value": "2",
+              "priority": 20
+            },
+            {
+              "key": "save.wisdom",
+              "mode": "add",
+              "value": "2",
+              "priority": 20
+            },
+            {
+              "key": "save.charisma",
+              "mode": "add",
+              "value": "2",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 469,
+      "name": "Возвышенный чемпион",
+      "activeEffects": [
+        {
+          "id": "feature-a469",
+          "name": "Возвышенный чемпион",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "save.advantage.wisdom"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 477,
+      "name": "Песнь клинка",
+      "activeEffects": [
+        {
+          "id": "feature-a477",
+          "name": "Песнь клинка",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "@mod.int",
+              "priority": 20
+            },
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": [
+            "skill.acrobatics.advantage"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 595,
+      "name": "Укрепляющий эликсир",
+      "activeEffects": [
+        {
+          "id": "feature-a595",
+          "name": "Укрепляющий эликсир",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.bludgeoning",
+            "resistance.piercing",
+            "resistance.slashing"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 705,
+      "name": "Оплот силы",
+      "activeEffects": [
+        {
+          "id": "feature-a705",
+          "name": "Оплот силы",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "2",
+              "priority": 20
+            },
+            {
+              "key": "save.dexterity",
+              "mode": "add",
+              "value": "2",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 722,
+      "name": "Пробуждение астрального Я",
+      "activeEffects": [
+        {
+          "id": "feature-a722",
+          "name": "Астральное Я",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "2",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "ki",
+            "amount": 5
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 724,
+      "name": "Песнь клинка",
+      "activeEffects": [
+        {
+          "id": "feature-a724",
+          "name": "Песнь клинка",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "@mod.int",
+              "priority": 20
+            },
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": [
+            "skill.acrobatics.advantage"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 740,
+      "name": "Божественный канал",
+      "activeEffects": [
+        {
+          "id": "feature-a740",
+          "name": "Воля Стража",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "save.advantage.intelligence",
+            "save.advantage.wisdom",
+            "save.advantage.charisma"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "channel-divinity"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 744,
+      "name": "Оплот смертных",
+      "activeEffects": [
+        {
+          "id": "feature-a744",
+          "name": "Оплот смертных",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.truesight",
+              "mode": "upgrade",
+              "value": "120",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 754,
+      "name": "Извивающийся поток",
+      "activeEffects": [
+        {
+          "id": "feature-a754",
+          "name": "Извивающийся поток",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.fly",
+              "mode": "upgrade",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 760,
+      "name": "Призрачная походка",
+      "activeEffects": [
+        {
+          "id": "feature-a760",
+          "name": "Призрачная форма",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.fly",
+              "mode": "upgrade",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 815,
+      "name": "Стихийный дар",
+      "activeEffects": [
+        {
+          "id": "feature-a815",
+          "name": "Стихийный полёт",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.fly",
+              "mode": "upgrade",
+              "value": "30",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 858,
+      "name": "Манипулирующая рука",
+      "activeEffects": [
+        {
+          "id": "feature-a858",
+          "name": "Манипулирующая рука",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          },
+          "conditionImmunities": [
+            "charmed"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 920,
+      "name": "Гибридная трансформация",
+      "activeEffects": [
+        {
+          "id": "feature-a920",
+          "name": "Гибридная форма",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "1",
+              "priority": 20
+            }
+          ],
+          "flags": [
+            "abilityCheck.advantage.strength",
+            "save.advantage.strength"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 927,
+      "name": "Титаническая ярость",
+      "activeEffects": [
+        {
+          "id": "feature-a927",
+          "name": "Титаническая ярость",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "immunity.poison"
+          ],
+          "activation": {
+            "mode": "toggle"
+          },
+          "conditionImmunities": [
+            "frightened"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 958,
+      "name": "Боевой клич амазонок",
+      "activeEffects": [
+        {
+          "id": "feature-a958",
+          "name": "Боевой клич амазонок",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.bludgeoning",
+            "resistance.piercing",
+            "resistance.slashing"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1013,
+      "name": "Облик ужаса",
+      "activeEffects": [
+        {
+          "id": "feature-a1013",
+          "name": "Облик ужаса",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          },
+          "conditionImmunities": [
+            "frightened"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1016,
+      "name": "Проекция духа",
+      "activeEffects": [
+        {
+          "id": "feature-a1016",
+          "name": "Проекция духа",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.bludgeoning",
+            "resistance.piercing",
+            "resistance.slashing"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1107,
+      "name": "Мистический ловкач",
+      "activeEffects": [
+        {
+          "id": "feature-a1107",
+          "name": "Мистический ловкач",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.athletics.advantage",
+            "abilityCheck.advantage.dexterity"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1180,
+      "name": "Дитя бури",
+      "activeEffects": [
+        {
+          "id": "feature-a1180",
+          "name": "Дитя бури",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.stealth.advantage",
+            "initiative.advantage"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1305,
+      "name": "Духовная прогулка",
+      "activeEffects": [
+        {
+          "id": "feature-a1305",
+          "name": "Духовная прогулка",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.acid",
+            "resistance.cold",
+            "resistance.fire",
+            "resistance.lightning",
+            "resistance.thunder",
+            "resistance.bludgeoning",
+            "resistance.piercing",
+            "resistance.slashing"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          },
+          "conditionImmunities": [
+            "grappled",
+            "prone",
+            "petrified",
+            "restrained"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1319,
+      "name": "Аспект вестника",
+      "activeEffects": [
+        {
+          "id": "feature-a1319",
+          "name": "Аспект вестника",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.fly",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1343,
+      "name": "Призыв драконьей маски",
+      "activeEffects": [
+        {
+          "id": "feature-a1343",
+          "name": "Драконья маска",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "@mod.int",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1344,
+      "name": "Призыв сердца дракона",
+      "activeEffects": [
+        {
+          "id": "feature-a1344",
+          "name": "Сердце дракона",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "save.wisdom",
+              "mode": "add",
+              "value": "@mod.int",
+              "priority": 20
+            },
+            {
+              "key": "save.charisma",
+              "mode": "add",
+              "value": "@mod.int",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1345,
+      "name": "Призыв драконьих крыльев",
+      "activeEffects": [
+        {
+          "id": "feature-a1345",
+          "name": "Драконьи крылья",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1346,
+      "name": "Призыв драконьего хвоста",
+      "activeEffects": [
+        {
+          "id": "feature-a1346",
+          "name": "Драконий хвост",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          },
+          "conditionImmunities": [
+            "grappled"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1430,
+      "name": "Сила и ум",
+      "activeEffects": [
+        {
+          "id": "feature-a1430",
+          "name": "Сила и ум",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.acid",
+            "resistance.bludgeoning",
+            "resistance.cold",
+            "resistance.fire",
+            "resistance.lightning",
+            "resistance.necrotic",
+            "resistance.piercing",
+            "resistance.poison",
+            "resistance.radiant",
+            "resistance.slashing",
+            "resistance.thunder",
+            "resistance.force"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1459,
+      "name": "Обряд кровавой луны",
+      "activeEffects": [
+        {
+          "id": "feature-a1459",
+          "name": "Кровавое безумие",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.darkvision",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            },
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": [
+            "resistance.bludgeoning",
+            "resistance.piercing",
+            "resistance.slashing",
+            "skill.perception.advantage"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "wild-shape"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1497,
+      "name": "Божественный канал",
+      "activeEffects": [
+        {
+          "id": "feature-a1497",
+          "name": "Взор инквизитора",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "skill.investigation.advantage",
+            "skill.perception.advantage",
+            "skill.insight.advantage"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "channel-divinity"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1500,
+      "name": "Апокалиптическое откровение",
+      "activeEffects": [
+        {
+          "id": "feature-a1500",
+          "name": "Апокалиптическое откровение",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.truesight",
+              "mode": "upgrade",
+              "value": "120",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1635,
+      "name": "Спектральная форма",
+      "activeEffects": [
+        {
+          "id": "feature-a1635",
+          "name": "Спектральная форма",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.slashing",
+            "resistance.piercing",
+            "resistance.bludgeoning",
+            "resistance.fire",
+            "resistance.cold",
+            "resistance.lightning",
+            "resistance.thunder",
+            "resistance.poison",
+            "resistance.acid",
+            "resistance.necrotic",
+            "resistance.radiant",
+            "resistance.force",
+            "resistance.psychic"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1705,
+      "name": "Духовный чемпион",
+      "activeEffects": [
+        {
+          "id": "feature-a1705",
+          "name": "Одержимость духами",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.bludgeoning",
+            "resistance.piercing",
+            "resistance.slashing"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1731,
+      "name": "Мастер кулинарии",
+      "activeEffects": [
+        {
+          "id": "feature-a1731",
+          "name": "Чудовищный пир",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          },
+          "conditionImmunities": [
+            "poisoned",
+            "frightened"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1756,
+      "name": "Танец клинков",
+      "activeEffects": [
+        {
+          "id": "feature-a1756",
+          "name": "Танец клинков",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            },
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "1",
+              "priority": 20
+            }
+          ],
+          "flags": [
+            "skill.acrobatics.advantage",
+            "skill.athletics.advantage"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1907,
+      "name": "Мастер пяти элементов",
+      "activeEffects": [
+        {
+          "id": "feature-a1907",
+          "name": "Элементальная форма",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.fly",
+              "mode": "upgrade",
+              "value": "60",
+              "priority": 20
+            }
+          ],
+          "flags": [
+            "resistance.bludgeoning",
+            "resistance.piercing",
+            "resistance.slashing"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "uses"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 1912,
+      "name": "Мастер астральный воин",
+      "activeEffects": [
+        {
+          "id": "feature-a1912",
+          "name": "Астральное Я",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.slashing",
+            "resistance.piercing",
+            "resistance.bludgeoning",
+            "resistance.fire",
+            "resistance.cold",
+            "resistance.lightning",
+            "resistance.thunder",
+            "resistance.poison",
+            "resistance.acid",
+            "resistance.necrotic",
+            "resistance.radiant",
+            "resistance.psychic"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2008,
+      "name": "Стойка стража",
+      "activeEffects": [
+        {
+          "id": "feature-a2008",
+          "name": "Стойка стража",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "armorClass",
+              "mode": "add",
+              "value": "1",
+              "priority": 20
+            },
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "-10",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2011,
+      "name": "Стойкий защитник",
+      "activeEffects": [
+        {
+          "id": "feature-a2011",
+          "name": "Стойкий защитник",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "save.advantage.strength",
+            "save.advantage.constitution"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2064,
+      "name": "Распахнутые глаза",
+      "activeEffects": [
+        {
+          "id": "feature-a2064",
+          "name": "Распахнутые глаза",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "sense.truesight",
+              "mode": "upgrade",
+              "value": "30",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 2137,
+      "name": "Неистовство",
+      "activeEffects": [
+        {
+          "id": "feature-a2137",
+          "name": "Неистовство: скорость",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [
+            {
+              "key": "movement.walk",
+              "mode": "add",
+              "value": "10",
+              "priority": 20
+            }
+          ],
+          "flags": [],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 71,
+      "name": "Ярость",
+      "activeEffects": [
+        {
+          "id": "feature-c71",
+          "name": "Ярость",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.bludgeoning",
+            "resistance.piercing",
+            "resistance.slashing",
+            "abilityCheck.advantage.strength",
+            "save.advantage.strength"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "rage"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 108,
+      "name": "Пустое тело",
+      "activeEffects": [
+        {
+          "id": "feature-c108",
+          "name": "Пустое тело",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.slashing",
+            "resistance.piercing",
+            "resistance.bludgeoning",
+            "resistance.fire",
+            "resistance.cold",
+            "resistance.lightning",
+            "resistance.thunder",
+            "resistance.poison",
+            "resistance.acid",
+            "resistance.necrotic",
+            "resistance.radiant",
+            "resistance.psychic"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "ki",
+            "amount": 4
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 595,
+      "name": "На пределе",
+      "activeEffects": [
+        {
+          "id": "feature-c595",
+          "name": "На пределе",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.bludgeoning",
+            "resistance.piercing",
+            "resistance.slashing"
+          ],
+          "activation": {
+            "mode": "toggle"
+          }
+        }
+      ]
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 633,
+      "name": "Ярость",
+      "activeEffects": [
+        {
+          "id": "feature-c633",
+          "name": "Ярость",
+          "description": "",
+          "disabled": true,
+          "origin": "feature",
+          "transfer": true,
+          "duration": {
+            "type": "permanent"
+          },
+          "changes": [],
+          "flags": [
+            "resistance.bludgeoning",
+            "resistance.piercing",
+            "resistance.slashing",
+            "save.advantage.strength",
+            "abilityCheck.advantage.strength",
+            "abilityCheck.advantage.constitution"
+          ],
+          "activation": {
+            "mode": "toggle",
+            "counter": "rage"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2859 @@
+{
+  "description": "Ресурсы особенностей рас и черт всех источников: счётчики использований. Источник — gen_race_feat_counters.py",
+  "records": [
+    {
+      "table": "race_features",
+      "id": 62,
+      "name": "Оружие дыхания",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Оружие дыхания",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 95,
+      "name": "Непоколебимая стойкость",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Непоколебимая стойкость",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 118,
+      "name": "Сияющая Душа",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Сияющая Душа",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 120,
+      "name": "Испускание сияния",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Испускание сияния",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 122,
+      "name": "Саван Смерти",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Саван Смерти",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 129,
+      "name": "Незримая поступь",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Незримая поступь",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 139,
+      "name": "Выносливость камня",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Выносливость камня",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 162,
+      "name": "Голодная пасть",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Голодная пасть",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 200,
+      "name": "Разъяренная мелкота",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Разъяренная мелкота",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 209,
+      "name": "Склонись, съёжься и умоляй",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Склонись, съёжься и умоляй",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 229,
+      "name": "Врожденная магия",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Врожденная магия",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 328,
+      "name": "Медвежье объятие",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Медвежье объятие",
+            "recovery": "LONG_REST",
+            "max": "@mod.con",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 332,
+      "name": "Крепкая воля",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Крепкая воля",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 341,
+      "name": "Рывок с копьём",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Рывок с копьём",
+            "recovery": "LONG_REST",
+            "max": "@mod.con",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 352,
+      "name": "Тёмная жажда",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Тёмная жажда",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 393,
+      "name": "Атака с разгона",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Атака с разгона",
+            "recovery": "LONG_REST",
+            "max": "@mod.con",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 429,
+      "name": "Общение с ветром",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Общение с ветром",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 432,
+      "name": "Слияние с камнем",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Слияние с камнем",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 436,
+      "name": "Выброс пламени",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Выброс пламени",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 441,
+      "name": "Призыв волны",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Призыв волны",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 449,
+      "name": "Благословение Королевы Воронов",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Благословение Королевы Воронов",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 451,
+      "name": "Фейский шаг",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Фейский шаг",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 507,
+      "name": "Смещение",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "shifting",
+            "name": "Смещение",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 555,
+      "name": "Сохранить лицо",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Сохранить лицо",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 600,
+      "name": "Ужасное превращение",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Ужасное превращение",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 5,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 607,
+      "name": "Увлекающая красота",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Увлекающая красота",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 634,
+      "name": "Шепоты духов",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Шепоты духов",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 646,
+      "name": "Груда костей",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Груда костей",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 651,
+      "name": "Неестественная живучесть",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Неестественная живучесть",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 655,
+      "name": "Пожирание плоти",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Пожирание плоти",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 657,
+      "name": "Парализующие когти",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Парализующие когти",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 660,
+      "name": "Ужасающий взгляд",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Ужасающий взгляд",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 661,
+      "name": "Воскрешающий саркофаг",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Воскрешающий саркофаг",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 666,
+      "name": "Нематериальный шаг",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Нематериальный шаг",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 696,
+      "name": "Пугающий рев",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Пугающий рев",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 719,
+      "name": "Путь теней",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Путь теней",
+            "recovery": "LONG_REST",
+            "max": "@mod.cha",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 744,
+      "name": "Оружие дыхания",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Оружие дыхания",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 745,
+      "name": "Цветная защита",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Цветная защита",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 5,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 748,
+      "name": "Оружие дыхания",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Оружие дыхания",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 750,
+      "name": "Драгоценный полет",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Драгоценный полет",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 5,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 753,
+      "name": "Оружие дыхания",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Оружие дыхания",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 754,
+      "name": "Металлическое оружие дыхания",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Металлическое оружие дыхания",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 5,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 762,
+      "name": "Вампирский укус",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Вампирский укус",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 778,
+      "name": "Заячий скачок",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Заячий скачок",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 785,
+      "name": "Знания из прошлой жизни",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Знания из прошлой жизни",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 811,
+      "name": "Созданный для успеха",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Созданный для успеха",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 823,
+      "name": "Звездный шаг",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Звездный шаг",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 828,
+      "name": "Астральная искра",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Астральная искра",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 857,
+      "name": "Устойчивость хадози",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Устойчивость хадози",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 859,
+      "name": "Крылья фей",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Крылья фей",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 861,
+      "name": "Родство с землёй",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Родство с землёй",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 882,
+      "name": "Встречные ветра",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Встречные ветра",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 892,
+      "name": "Кузнечная магия",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Кузнечная магия",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 897,
+      "name": "Магический проход",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Магический проход",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 901,
+      "name": "Щит стража",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Щит стража",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 902,
+      "name": "Бдительный страж",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Бдительный страж",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 916,
+      "name": "Очертания теней",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Очертания теней",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 925,
+      "name": "Бесстрашие",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Бесстрашие",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 927,
+      "name": "Насмешка",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Насмешка",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 944,
+      "name": "Зовущий ветер",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Зовущий ветер",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 952,
+      "name": "Выносливость камня",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Выносливость камня",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 968,
+      "name": "Воспоминания кенку",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Воспоминания кенку",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 985,
+      "name": "Крик дракона",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Крик дракона",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 994,
+      "name": "Голодная пасть",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Голодная пасть",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1024,
+      "name": "Выброс адреналина",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Выброс адреналина",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1026,
+      "name": "Непоколебимая стойкость",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Непоколебимая стойкость",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1072,
+      "name": "Незримая поступь",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Незримая поступь",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1090,
+      "name": "Кроличий прыжок",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Кроличий прыжок",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1098,
+      "name": "Дар фей",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Дар фей",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1099,
+      "name": "Удача множества",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Удача множества",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1115,
+      "name": "Благословение Королевы воронов",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Благословение Королевы воронов",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1126,
+      "name": "Смена формы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "shifting",
+            "name": "Смена формы",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1135,
+      "name": "Фейский шаг",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Фейский шаг",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1146,
+      "name": "Змеиные заклинания",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Змеиные заклинания",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1155,
+      "name": "Исцеляющие руки",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Исцеляющие руки",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1157,
+      "name": "Небесное откровение",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Небесное откровение",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1195,
+      "name": "Камуфляж Свирфнеблина",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Камуфляж Свирфнеблина",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1203,
+      "name": "Ярость мелкого",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Ярость мелкого",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1308,
+      "name": "Баланс Хаоса",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Баланс Хаоса",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1311,
+      "name": "Рудиментарные крылья",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Рудиментарные крылья",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1362,
+      "name": "Паутина",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Паутина",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "race_features",
+      "id": 1363,
+      "name": "Вызов паутины",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Вызов паутины",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 6,
+      "name": "Везунчик",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "luck",
+            "name": "Очки удачи",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 9,
+      "name": "Воинский адепт",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "superiority",
+            "name": "Кость превосходства",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 33,
+      "name": "Посвящённый в магию",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Посвящённый в магию",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 49,
+      "name": "Усиляющий целитель",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Усиляющий целитель",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 51,
+      "name": "Безобидный",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Безобидный",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 54,
+      "name": "Чтение теней и звёзд",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Чтение теней и звёзд",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 55,
+      "name": "Посвящённый в Лей",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Посвящённый в Лей",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 56,
+      "name": "Связанный с Лей",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Связанный с Лей",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 58,
+      "name": "Связанный с кольцом",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Связанный с кольцом",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 60,
+      "name": "Мастерство рун",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Мастерство рун",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 66,
+      "name": "Арканист",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Арканист",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 68,
+      "name": "Выживший",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Выживший",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 77,
+      "name": "Натуралист",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Натуралист",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 80,
+      "name": "Теолог",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Теолог",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 89,
+      "name": "Друг животных",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Друг животных",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 94,
+      "name": "Человеческая решимость",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Человеческая решимость",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 96,
+      "name": "Второй шанс",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Второй шанс",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 103,
+      "name": "Исчезновение",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Исчезновение",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 106,
+      "name": "Орочье буйство",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Орочье буйство",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 108,
+      "name": "Телепортация фей",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Телепортация фей",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 113,
+      "name": "Адепт метамагии",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "sorcery",
+            "name": "Единицы чародейства",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 130,
+      "name": "Начинающий изобретатель",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Начинающий изобретатель",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 137,
+      "name": "Адепт метамагии",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "sorcery",
+            "name": "Единицы чародейства",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 144,
+      "name": "Телепатия",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Телепатия",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 145,
+      "name": "Драконья метка",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Драконья метка",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 148,
+      "name": "Дар драгоценного дракона",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Дар драгоценного дракона",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 150,
+      "name": "Поступивший в Стриксхейвен",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Поступивший в Стриксхейвен",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 153,
+      "name": "Божественный любимчик",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Божественный любимчик",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 155,
+      "name": "Оруженосец Соламнии",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Оруженосец Соламнии",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 156,
+      "name": "Посвященный в Высшее чародейство",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Посвященный в Высшее чародейство",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 157,
+      "name": "Рыцарь Короны",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Рыцарь Короны",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 158,
+      "name": "Рыцарь Меча",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Рыцарь Меча",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 159,
+      "name": "Рыцарь Розы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Рыцарь Розы",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 160,
+      "name": "Жестокий",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "cruelty",
+            "name": "Кубы жестокости",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 161,
+      "name": "Быстрая память",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Быстрая память",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 162,
+      "name": "Таинственное слияние",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Таинственное слияние",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 171,
+      "name": "Угли огненного великана",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Угли огненного великана",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 173,
+      "name": "Хитрость облачного гиганта",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Хитрость облачного гиганта",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 175,
+      "name": "Энергия холмового гиганта",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Энергия холмового гиганта",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 176,
+      "name": "Ярость морозного великана",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Ярость морозного великана",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 180,
+      "name": "Внутренний покой",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "qi",
+            "name": "Очки Ци",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 183,
+      "name": "Друг леса",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Друг леса",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 190,
+      "name": "Часть стаи",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Часть стаи",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 192,
+      "name": "Адепт Белых Ряс",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Адепт Белых Ряс",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 193,
+      "name": "Талисман Стриксхейвена",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Талисман Стриксхейвена",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 194,
+      "name": "Агент порядка",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Агент порядка",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 195,
+      "name": "Зловещий наследник",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Зловещий наследник",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 196,
+      "name": "Картомант",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Картомант",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 197,
+      "name": "Когорта хаоса",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Когорта хаоса",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 198,
+      "name": "Угли огненного великана",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Угли огненного великана",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 199,
+      "name": "Неистовство ледяного великана",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Неистовство ледяного великана",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 201,
+      "name": "Чуткость каменного великана",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Чуткость каменного великана",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 204,
+      "name": "Праведный наследник",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Праведный наследник",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 205,
+      "name": "Резчик рун-ученик",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Резчик рун-ученик",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 206,
+      "name": "Резчик рун-адепт",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Резчик рун-адепт",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 207,
+      "name": "Наследник стихийного воздуха",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Наследник стихийного воздуха",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 208,
+      "name": "Наследник стихийной земли",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Наследник стихийной земли",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 209,
+      "name": "Наследник стихийного огня",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Наследник стихийного огня",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 210,
+      "name": "Наследник стихийной воды",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Наследник стихийной воды",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 212,
+      "name": "Душа штормового великана",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Душа штормового великана",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 213,
+      "name": "Удар великанов",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Удар великанов",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 215,
+      "name": "Угли огненного великана",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Угли огненного великана",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 216,
+      "name": "Неистовство ледяного великана",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Неистовство ледяного великана",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 218,
+      "name": "Чуткость каменного великана",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Чуткость каменного великана",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 220,
+      "name": "Душа штормового великана",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Душа штормового великана",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 221,
+      "name": "Удар великанов",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Удар великанов",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 228,
+      "name": "Связь c куори",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Связь c куори",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 233,
+      "name": "Агент порядка",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Агент порядка",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 234,
+      "name": "Зловещий наследник",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Зловещий наследник",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 238,
+      "name": "Праведный наследник",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Праведный наследник",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 245,
+      "name": "Адепт Белых одежд",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Адепт Белых одежд",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 247,
+      "name": "Адепт Чёрных одежд",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Адепт Чёрных одежд",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 249,
+      "name": "Оруженосец рыцаря Соламнии",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Оруженосец рыцаря Соламнии",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 251,
+      "name": "Рыцарь Короны",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Рыцарь Короны",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 252,
+      "name": "Рыцарь Меча",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Рыцарь Меча",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 253,
+      "name": "Рыцарь Розы",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "uses",
+            "name": "Рыцарь Розы",
+            "recovery": "LONG_REST",
+            "max": "@prof"
+          }
+        ]
+      }
+    },
+    {
+      "table": "traits",
+      "id": 256,
+      "name": "Воин Ци",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "qi",
+            "name": "Очки Ци",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

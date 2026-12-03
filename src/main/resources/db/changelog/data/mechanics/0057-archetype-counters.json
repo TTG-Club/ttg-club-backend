@@ -1,0 +1,526 @@
+{
+  "description": "Ресурсы архетипов PHB: счётчики на умениях. Источник — gen_archetype_counters.py",
+  "records": [
+    {
+      "table": "hero_class_feats",
+      "id": 45,
+      "name": "Гнев бури",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "wrath-of-the-storm",
+            "name": "Гнев бури",
+            "shortName": "Гнев",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 51,
+      "name": "Боевой священник",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "war-priest",
+            "name": "Боевой священник",
+            "shortName": "Священник",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 79,
+      "name": "Защищающая вспышка",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "warding-flare",
+            "name": "Защищающая вспышка",
+            "shortName": "Вспышка",
+            "recovery": "LONG_REST",
+            "max": "@mod.wis",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 66,
+      "name": "Видения прошлого",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "visions-of-the-past",
+            "name": "Видения прошлого",
+            "shortName": "Видения",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 17,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 97,
+      "name": "Естественное восстановление",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "natural-recovery",
+            "name": "Естественное восстановление",
+            "shortName": "Восстановление",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 2,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 116,
+      "name": "Боевое превосходство",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "superiority-dice",
+            "name": "Кости превосходства",
+            "shortName": "Превосходство",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 4
+              },
+              {
+                "level": 7,
+                "max": 5
+              },
+              {
+                "level": 15,
+                "max": 6
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 153,
+      "name": "Исцеление тела",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "wholeness-of-body",
+            "name": "Исцеление тела",
+            "shortName": "Исцеление",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 175,
+      "name": "Божественный канал",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "channel-divinity",
+            "name": "Божественный канал",
+            "shortName": "Канал",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 178,
+      "name": "Святой нимб",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "holy-nimbus",
+            "name": "Святой нимб",
+            "shortName": "Нимб",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 20,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 180,
+      "name": "Божественный канал",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "channel-divinity",
+            "name": "Божественный канал",
+            "shortName": "Канал",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 183,
+      "name": "Древний чемпион",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "elder-champion",
+            "name": "Древний чемпион",
+            "shortName": "Чемпион",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 20,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 185,
+      "name": "Божественный канал",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "channel-divinity",
+            "name": "Божественный канал",
+            "shortName": "Канал",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 3,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 188,
+      "name": "Мстящий ангел",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "avenging-angel",
+            "name": "Мстящий ангел",
+            "shortName": "Ангел",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 20,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 272,
+      "name": "Поток хаоса",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "tides-of-chaos",
+            "name": "Поток хаоса",
+            "shortName": "Хаос",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 357,
+      "name": "Фейская внешность",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "fey-presence",
+            "name": "Фейская внешность",
+            "shortName": "Внешность",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 358,
+      "name": "Туманное исчезновение",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "misty-escape",
+            "name": "Туманное исчезновение",
+            "shortName": "Исчезновение",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 360,
+      "name": "Тёмное исступление",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "dark-delirium",
+            "name": "Тёмное исступление",
+            "shortName": "Исступление",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 380,
+      "name": "Удача темнейшего",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "dark-ones-own-luck",
+            "name": "Удача темнейшего",
+            "shortName": "Удача",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 382,
+      "name": "Бросок сквозь ад",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "hurl-through-hell",
+            "name": "Бросок сквозь ад",
+            "shortName": "Бросок",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 14,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 362,
+      "name": "Энтропическая опека",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "entropic-ward",
+            "name": "Энтропическая опека",
+            "shortName": "Опека",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 313,
+      "name": "Магическая защита",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "arcane-ward",
+            "name": "Хиты магической защиты",
+            "shortName": "Защита",
+            "recovery": "LONG_REST",
+            "max": "2*@classLevel+@mod.int",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 299,
+      "name": "Безопасное перемещение",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "benign-transposition",
+            "name": "Безопасное перемещение",
+            "shortName": "Перемещение",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 6,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 328,
+      "name": "Знамение",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "portent",
+            "name": "Кости знамения",
+            "shortName": "Знамение",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 2,
+                "max": 2
+              },
+              {
+                "level": 14,
+                "max": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 330,
+      "name": "Третий глаз",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "the-third-eye",
+            "name": "Третий глаз",
+            "shortName": "Третий глаз",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_feats",
+      "id": 325,
+      "name": "Перевёртыш",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "shapechanger",
+            "name": "Перевёртыш",
+            "shortName": "Перевёртыш",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 10,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

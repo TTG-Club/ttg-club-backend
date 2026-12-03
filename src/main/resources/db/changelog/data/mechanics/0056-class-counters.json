@@ -1,0 +1,291 @@
+{
+  "description": "Ресурсы классов PHB: счётчики на умениях. Источник — gen_class_counters.py",
+  "records": [
+    {
+      "table": "hero_class_traits",
+      "id": 71,
+      "name": "Ярость",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "rage",
+            "name": "Ярость",
+            "shortName": "Ярость",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 2
+              },
+              {
+                "level": 3,
+                "max": 3
+              },
+              {
+                "level": 6,
+                "max": 4
+              },
+              {
+                "level": 12,
+                "max": 5
+              },
+              {
+                "level": 17,
+                "max": 6
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 1,
+      "name": "Вдохновение барда",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "bardic-inspiration",
+            "name": "Вдохновение барда",
+            "shortName": "Вдохновение",
+            "recovery": "LONG_REST",
+            "max": "@mod.cha",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 27,
+      "name": "Божественный канал: Изгнание нежити",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "channel-divinity",
+            "name": "Божественный канал",
+            "shortName": "Канал",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 2,
+                "max": 1
+              },
+              {
+                "level": 6,
+                "max": 2
+              },
+              {
+                "level": 18,
+                "max": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 19,
+      "name": "Дикий облик",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "wild-shape",
+            "name": "Дикий облик",
+            "shortName": "Облик",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 2,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 85,
+      "name": "Второе дыхание",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "second-wind",
+            "name": "Второе дыхание",
+            "shortName": "Дыхание",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 86,
+      "name": "Всплеск действий",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "action-surge",
+            "name": "Всплеск действий",
+            "shortName": "Всплеск",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 2,
+                "max": 1
+              },
+              {
+                "level": 17,
+                "max": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 90,
+      "name": "Упорный",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "indomitable",
+            "name": "Упорный",
+            "shortName": "Упорный",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 9,
+                "max": 1
+              },
+              {
+                "level": 13,
+                "max": 2
+              },
+              {
+                "level": 17,
+                "max": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 93,
+      "name": "Ци",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "ki",
+            "name": "Очки ци",
+            "shortName": "Ци",
+            "recovery": "SHORT_REST",
+            "max": "@classLevel"
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 38,
+      "name": "Божественное чувство",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "divine-sense",
+            "name": "Божественное чувство",
+            "shortName": "Чувство",
+            "recovery": "LONG_REST",
+            "max": "1+@mod.cha",
+            "min": 1
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 39,
+      "name": "Наложение рук",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "lay-on-hands",
+            "name": "Наложение рук",
+            "shortName": "Руки",
+            "recovery": "LONG_REST",
+            "max": "5*@classLevel"
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 122,
+      "name": "Удача",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "stroke-of-luck",
+            "name": "Удача",
+            "shortName": "Удача",
+            "recovery": "SHORT_REST",
+            "scaling": [
+              {
+                "level": 20,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 66,
+      "name": "Источник магии",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "sorcery-points",
+            "name": "Единицы чародейства",
+            "shortName": "Чародейство",
+            "recovery": "LONG_REST",
+            "max": "@classLevel"
+          }
+        ]
+      }
+    },
+    {
+      "table": "hero_class_traits",
+      "id": 12,
+      "name": "Магическое восстановление",
+      "mechanics": {
+        "counters": [
+          {
+            "key": "arcane-recovery",
+            "name": "Магическое восстановление",
+            "shortName": "Восстановление",
+            "recovery": "LONG_REST",
+            "scaling": [
+              {
+                "level": 1,
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
