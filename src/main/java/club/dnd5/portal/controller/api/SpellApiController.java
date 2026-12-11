@@ -7,6 +7,7 @@ import club.dnd5.portal.dto.api.RequestApi;
 import club.dnd5.portal.dto.api.spell.ReferenceClassApi;
 import club.dnd5.portal.dto.api.spell.SpellApi;
 import club.dnd5.portal.dto.api.spell.SpellDetailApi;
+import club.dnd5.portal.dto.api.spell.SpellLinkOptionsApi;
 import club.dnd5.portal.dto.api.spell.SpellRequestApi;
 import club.dnd5.portal.dto.api.spell.SpellSaveApi;
 import club.dnd5.portal.dto.api.audit.RevisionInfoApi;
@@ -33,6 +34,7 @@ import club.dnd5.portal.repository.classes.ArchetypeSpellRepository;
 import club.dnd5.portal.repository.classes.ClassRepository;
 import club.dnd5.portal.repository.datatable.SpellRepository;
 import club.dnd5.portal.util.PageAndSortUtil;
+import club.dnd5.portal.service.spell.SpellLinkService;
 import club.dnd5.portal.service.spell.SpellPredicateBuilder;
 import club.dnd5.portal.util.SpecificationUtil;
 import io.swagger.v3.oas.annotations.Operation;
@@ -83,6 +85,7 @@ public class SpellApiController {
 	private final BookResolver bookResolver;
 	private final AuditService auditService;
 	private final WorkshopPreview workshopPreview;
+	private final SpellLinkService spellLinkService;
 
 	@Operation(summary = "Получение краткого списка заклинаний")
 	@PostMapping(value = "/api/v1/spells", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -123,9 +126,10 @@ public class SpellApiController {
 		Spell spell = new Spell();
 		spell.setBook(bookResolver.getCustomBook());
 		applySpellRequest(spell, request);
-		spell.setHeroClass(new ArrayList<>());
 		saveTimeCast(spell, request);
 		Spell saved = spellRepository.saveAndFlush(spell);
+		spellLinkService.applyLinks(saved, request);
+		spellRepository.flush();
 		auditService.record(ENTITY_TYPE, saved.getId(), RevisionOperation.CREATE, request);
 		return ResponseEntity.ok(getSpellDetail(saved));
 	}
@@ -142,11 +146,29 @@ public class SpellApiController {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Spell with the same englishName already exists");
 		}
 
-		auditService.record(ENTITY_TYPE, id, RevisionOperation.UPDATE, new SpellSaveApi(spell));
+		auditService.record(ENTITY_TYPE, id, RevisionOperation.UPDATE, spellLinkService.fillLinks(new SpellSaveApi(spell), spell));
 		applySpellRequest(spell, request);
 		saveTimeCast(spell, request);
+		spellLinkService.applyLinks(spell, request);
 		Spell saved = spellRepository.saveAndFlush(spell);
 		return ResponseEntity.ok(getSpellDetail(saved));
+	}
+
+	@Operation(summary = "Заклинание в виде формы мастерской, со связями с классами, архетипами и расами")
+	@PreAuthorize("hasAnyRole('MODERATOR', 'ADMIN')")
+	@Transactional(readOnly = true)
+	@GetMapping(value = "/api/v1/workshop/spells/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+	public SpellSaveApi getWorkshopSpell(@PathVariable Integer id) {
+		Spell spell = spellRepository.findById(id).orElseThrow(PageNotFoundException::new);
+		return spellLinkService.fillLinks(new SpellSaveApi(spell), spell);
+	}
+
+	@Operation(summary = "Классы, архетипы и расы, к которым можно привязать заклинание")
+	@PreAuthorize("hasAnyRole('MODERATOR', 'ADMIN')")
+	@Transactional(readOnly = true)
+	@GetMapping(value = "/api/v1/workshop/spells/link-options", produces = MediaType.APPLICATION_JSON_VALUE)
+	public SpellLinkOptionsApi getSpellLinkOptions() {
+		return spellLinkService.getOptions();
 	}
 
 	@Operation(summary = "Предпросмотр заклинания без сохранения")
