@@ -11,7 +11,7 @@ import lombok.*;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class SearchApi {
 	@NonNull private Object name;
-	@NonNull private Object englishName;
+	private Object englishName;
 	@NonNull private Object section;
 	@NonNull private Object url;
 	private Object description;
