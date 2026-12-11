@@ -21,10 +21,12 @@ public class SpellLinkOptionsApi {
 	public static class ClassOption {
 		private final Integer id;
 		private final String name;
+		private final String englishName;
 		private final String source;
 
 		public ClassOption(HeroClass heroClass) {
 			id = heroClass.getId();
+			englishName = heroClass.getEnglishName();
 			name = heroClass.getCapitalazeName();
 			source = heroClass.getBook() == null ? null : heroClass.getBook().getSource();
 		}
@@ -34,6 +36,7 @@ public class SpellLinkOptionsApi {
 	public static class SubclassOption {
 		private final Integer id;
 		private final String name;
+		private final String englishName;
 		private final Integer classId;
 		private final String className;
 		private final ArchetypeSpellLevelType spellLevelType;
@@ -41,6 +44,7 @@ public class SpellLinkOptionsApi {
 
 		public SubclassOption(Archetype archetype) {
 			id = archetype.getId();
+			englishName = archetype.getEnglishName();
 			name = archetype.getCapitalizeName();
 			classId = archetype.getHeroClass().getId();
 			className = archetype.getHeroClass().getCapitalazeName();
@@ -55,12 +59,14 @@ public class SpellLinkOptionsApi {
 	public static class RaceOption {
 		private final Integer id;
 		private final String name;
+		private final String englishName;
 		/** Название основной расы у разновидности. */
 		private final String parentName;
 		private final String source;
 
 		public RaceOption(Race race) {
 			id = race.getId();
+			englishName = race.getEnglishName();
 			name = race.getCapitalazeName();
 			parentName = race.getParent() == null ? null : race.getParent().getCapitalazeName();
 			source = race.getBook() == null ? null : race.getBook().getSource();
