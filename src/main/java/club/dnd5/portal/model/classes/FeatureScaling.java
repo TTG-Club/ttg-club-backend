@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.classes;
 
+import lombok.EqualsAndHashCode;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
 import jakarta.validation.constraints.Max;
@@ -28,6 +29,7 @@ import java.util.Objects;
 @NoArgsConstructor
 @JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE,
 	isGetterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@EqualsAndHashCode
 public class FeatureScaling {
 	@Min(1)
 	@Max(20)

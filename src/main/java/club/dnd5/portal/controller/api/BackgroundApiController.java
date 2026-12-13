@@ -121,6 +121,7 @@ public class BackgroundApiController {
 			});
 		auditService.record(ENTITY_TYPE, id, RevisionOperation.UPDATE, new BackgroundSaveApi(background));
 		applyBackgroundRequest(background, request);
+		background.markUpdated();
 		Background saved = backgroundRepository.saveAndFlush(background);
 		return ResponseEntity.ok(new BackgroundDetailApi(saved));
 	}

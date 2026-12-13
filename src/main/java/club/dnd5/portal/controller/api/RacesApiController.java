@@ -230,6 +230,7 @@ public class RacesApiController {
 		auditService.record(ENTITY_TYPE, id, RevisionOperation.UPDATE,
 			new RaceSaveApi(race, raceAbilityBonusRepository.findAllByRaceId(id), raceFeatureRepository.findAllByRaceId(id)));
 		applyRaceRequest(race, request);
+		race.markUpdated();
 		Race saved = raceRepository.saveAndFlush(race);
 		syncAbilities(saved, request);
 		syncFeatures(saved, request);

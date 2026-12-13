@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.races;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import club.dnd5.portal.model.mechanics.RaceMechanics;
 import club.dnd5.portal.model.effect.ActiveEffect;
 import jakarta.persistence.OrderColumn;
@@ -30,7 +31,7 @@ import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "race_features")
-public class Feature {
+public class Feature extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

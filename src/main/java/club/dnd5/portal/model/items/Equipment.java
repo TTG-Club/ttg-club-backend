@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.items;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import java.util.HashSet;
 import org.hibernate.type.SqlTypes;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -17,7 +18,7 @@ import java.util.Set;
 
 @Entity
 @Table(name = "equipments")
-public class Equipment {
+public class Equipment extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

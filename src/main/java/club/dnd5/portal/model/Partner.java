@@ -9,7 +9,7 @@ import jakarta.persistence.*;
 @Setter
 @Entity
 @Table(name = "partners")
-public class Partner {
+public class Partner extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Short id;

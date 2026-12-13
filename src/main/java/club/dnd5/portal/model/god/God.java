@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.god;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import java.util.ArrayList;
 import org.hibernate.type.SqlTypes;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -19,7 +20,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "gods")
-public class God {
+public class God extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

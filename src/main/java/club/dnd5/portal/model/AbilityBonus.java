@@ -17,7 +17,7 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "race_bonuses")
-public class AbilityBonus {
+public class AbilityBonus extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

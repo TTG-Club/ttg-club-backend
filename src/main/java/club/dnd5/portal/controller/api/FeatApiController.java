@@ -147,6 +147,7 @@ public class FeatApiController {
 			});
 		auditService.record(ENTITY_TYPE, id, RevisionOperation.UPDATE, new FeatSaveApi(trait));
 		applyFeatRequest(trait, request);
+		trait.markUpdated();
 		Trait saved = featRepository.saveAndFlush(trait);
 		return ResponseEntity.ok(new FeatDetailApi(saved));
 	}

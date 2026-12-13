@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.token;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import lombok.Data;
 
 import jakarta.persistence.*;
@@ -13,7 +14,7 @@ import jakarta.persistence.*;
 		@Index(name = "token_border_type_url_index", columnList = "type, url", unique = true)
 	}
 )
-public class TokenBorder {
+public class TokenBorder extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;

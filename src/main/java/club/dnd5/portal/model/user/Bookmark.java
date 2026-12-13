@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.user;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -21,7 +22,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "bookmarks")
-public class Bookmark {
+public class Bookmark extends TimestampedEntity {
 	@Id
 	@JdbcTypeCode(SqlTypes.CHAR)
 	private UUID uuid;

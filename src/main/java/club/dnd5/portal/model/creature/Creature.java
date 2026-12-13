@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.creature;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import club.dnd5.portal.util.markup.Markup;
 import club.dnd5.portal.model.*;
 import club.dnd5.portal.model.book.Book;
@@ -23,7 +24,7 @@ import java.util.stream.Collectors;
 @Setter
 @Entity
 @Table(name = "creatures")
-public class Creature implements FoundryCommon {
+public class Creature extends TimestampedEntity implements FoundryCommon {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

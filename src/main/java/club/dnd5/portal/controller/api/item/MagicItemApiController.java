@@ -176,6 +176,7 @@ public class MagicItemApiController {
 			});
 		auditService.record(ENTITY_TYPE, id, RevisionOperation.UPDATE, new MagicItemSaveApi(item));
 		applyItemRequest(item, request);
+		item.markUpdated();
 		MagicItem saved = magicItemRepository.saveAndFlush(item);
 		return new MagicItemDetailApi(saved);
 	}

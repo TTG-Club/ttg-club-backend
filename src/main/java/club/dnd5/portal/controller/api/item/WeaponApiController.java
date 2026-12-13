@@ -156,6 +156,7 @@ public class WeaponApiController {
 			});
 		auditService.record(ENTITY_TYPE, id, RevisionOperation.UPDATE, new WeaponSaveApi(weapon));
 		applyWeaponRequest(weapon, request);
+		weapon.markUpdated();
 		Weapon saved = weaponRepository.saveAndFlush(weapon);
 		return new WeaponDetailApi(saved);
 	}

@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.classes;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import club.dnd5.portal.model.mechanics.ClassMechanics;
 import club.dnd5.portal.model.effect.ActiveEffect;
 import club.dnd5.portal.model.book.Book;
@@ -19,7 +20,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "options")
-public class Option {
+public class Option extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.classes;
 
+import lombok.EqualsAndHashCode;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
 import jakarta.validation.Valid;
@@ -23,6 +24,7 @@ import java.util.List;
 @NoArgsConstructor
 @JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE,
 	isGetterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@EqualsAndHashCode
 public class FeatureOptionsChoice {
 	/** Подпись выбора; пусто — название списка вариантов. */
 	@Size(max = 255)
@@ -43,6 +45,7 @@ public class FeatureOptionsChoice {
 	@NoArgsConstructor
 	@JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE,
 		isGetterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+	@EqualsAndHashCode
 	public static class Step {
 		@Min(1)
 		@Max(20)

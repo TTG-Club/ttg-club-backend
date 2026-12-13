@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.mechanics;
 
+import lombok.EqualsAndHashCode;
 import club.dnd5.portal.model.effect.ActiveEffect;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
@@ -28,6 +29,7 @@ import java.util.List;
  */
 @Getter
 @Setter
+@EqualsAndHashCode
 public class MagicItemMechanics {
     @Schema(description = "Когда механика работает", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
     private MagicItemActivation activation;

@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.classes.archetype;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import club.dnd5.portal.model.classes.FeatureOption;
 import club.dnd5.portal.model.classes.FeatureOptionsChoice;
 import club.dnd5.portal.model.classes.FeatureScaling;
@@ -21,7 +22,7 @@ import java.util.List;
 @Setter
 @Entity
 @Table(name = "hero_class_feats")
-public class ArchetypeTrait {
+public class ArchetypeTrait extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

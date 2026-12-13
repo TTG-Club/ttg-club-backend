@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.effect;
 
+import lombok.EqualsAndHashCode;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -29,6 +30,7 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@EqualsAndHashCode(callSuper = true)
 public class ActiveEffect extends UnknownFieldsHolder {
     private String id;
     private String name;
@@ -105,6 +107,7 @@ public class ActiveEffect extends UnknownFieldsHolder {
     @Setter
     @NoArgsConstructor
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @EqualsAndHashCode(callSuper = true)
     public static class Duration extends UnknownFieldsHolder {
         private String type;
         private Integer value;
@@ -126,6 +129,7 @@ public class ActiveEffect extends UnknownFieldsHolder {
     @Setter
     @NoArgsConstructor
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @EqualsAndHashCode(callSuper = true)
     public static class Change extends UnknownFieldsHolder {
         private String key;
         private String mode;
@@ -141,6 +145,7 @@ public class ActiveEffect extends UnknownFieldsHolder {
     @Setter
     @NoArgsConstructor
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @EqualsAndHashCode(callSuper = true)
     public static class ChangeStep extends UnknownFieldsHolder {
         /** На сколько за период; отрицательное — значение убывает. */
         private Integer by;
@@ -155,6 +160,7 @@ public class ActiveEffect extends UnknownFieldsHolder {
     @Setter
     @NoArgsConstructor
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @EqualsAndHashCode(callSuper = true)
     public static class Aura extends UnknownFieldsHolder {
         private Integer radius;
         private String target;
@@ -177,6 +183,7 @@ public class ActiveEffect extends UnknownFieldsHolder {
     @Setter
     @NoArgsConstructor
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @EqualsAndHashCode(callSuper = true)
     public static class Variant extends UnknownFieldsHolder {
         private String group;
         private String label;
@@ -193,6 +200,7 @@ public class ActiveEffect extends UnknownFieldsHolder {
     @Setter
     @NoArgsConstructor
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @EqualsAndHashCode(callSuper = true)
     public static class Activation extends UnknownFieldsHolder {
         private String mode;
         /**
@@ -211,6 +219,7 @@ public class ActiveEffect extends UnknownFieldsHolder {
     @Setter
     @NoArgsConstructor
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @EqualsAndHashCode(callSuper = true)
     public static class Charges extends UnknownFieldsHolder {
         private Integer max;
         /** Сколько осталось; автор ставит равным {@link #max}. */
@@ -224,6 +233,7 @@ public class ActiveEffect extends UnknownFieldsHolder {
     @Setter
     @NoArgsConstructor
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @EqualsAndHashCode(callSuper = true)
     public static class Save extends UnknownFieldsHolder {
         private String ability;
         private Integer dc;
@@ -237,6 +247,7 @@ public class ActiveEffect extends UnknownFieldsHolder {
     @Setter
     @NoArgsConstructor
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @EqualsAndHashCode(callSuper = true)
     public static class RecurringSave extends UnknownFieldsHolder {
         private String ability;
         private Integer dc;
@@ -248,6 +259,7 @@ public class ActiveEffect extends UnknownFieldsHolder {
     @Setter
     @NoArgsConstructor
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @EqualsAndHashCode(callSuper = true)
     public static class RecurringDamage extends UnknownFieldsHolder {
         private List<DamagePart> damageParts;
         private String timing;
@@ -265,6 +277,7 @@ public class ActiveEffect extends UnknownFieldsHolder {
     @Setter
     @NoArgsConstructor
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @EqualsAndHashCode(callSuper = true)
     public static class Escape extends UnknownFieldsHolder {
         /** {@code self} либо {@code adjacent}; нет — сам носитель. */
         private String by;
@@ -285,6 +298,7 @@ public class ActiveEffect extends UnknownFieldsHolder {
     @Setter
     @NoArgsConstructor
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @EqualsAndHashCode(callSuper = true)
     public static class EscapeCheck extends UnknownFieldsHolder {
         /** Ключ навыка системы ({@code athletics}). */
         private String skill;
@@ -297,6 +311,7 @@ public class ActiveEffect extends UnknownFieldsHolder {
     @Setter
     @NoArgsConstructor
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @EqualsAndHashCode(callSuper = true)
     public static class Stage extends UnknownFieldsHolder {
         private String label;
         private List<Change> changes;

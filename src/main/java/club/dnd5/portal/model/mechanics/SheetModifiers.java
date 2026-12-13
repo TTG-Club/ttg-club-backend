@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.mechanics;
 
+import lombok.EqualsAndHashCode;
 import club.dnd5.portal.model.creature.Condition;
 import club.dnd5.portal.model.CreatureType;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -36,6 +37,7 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@EqualsAndHashCode
 public class SheetModifiers {
     @Schema(description = "Прибавка к максимуму хитов")
     private HitPointsModifier hitPoints;

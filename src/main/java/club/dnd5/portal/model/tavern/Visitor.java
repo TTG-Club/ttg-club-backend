@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.tavern;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import java.util.ArrayList;
 import org.hibernate.type.SqlTypes;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -32,7 +33,7 @@ import lombok.Setter;
 @EqualsAndHashCode(of = "name")
 @Entity
 @Table(name = "taverna_visitors")
-public class Visitor {
+public class Visitor extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

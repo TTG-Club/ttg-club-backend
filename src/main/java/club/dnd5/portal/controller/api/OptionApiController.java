@@ -197,6 +197,7 @@ public class OptionApiController {
 			});
 		auditService.record(ENTITY_TYPE, id, RevisionOperation.UPDATE, new OptionSaveApi(option));
 		applyOptionRequest(option, request);
+		option.markUpdated();
 		Option saved = optionRepository.saveAndFlush(option);
 		return ResponseEntity.ok(new OptionDetailApi(saved));
 	}
