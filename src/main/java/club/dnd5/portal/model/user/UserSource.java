@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.user;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -16,7 +17,7 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table (name =  "user_sources")
-public class UserSource {
+public class UserSource extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;

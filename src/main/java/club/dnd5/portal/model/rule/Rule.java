@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.rule;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import club.dnd5.portal.model.book.Book;
 import club.dnd5.portal.util.StringUtil;
 import lombok.Getter;
@@ -17,7 +18,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "rules")
-public class Rule {
+public class Rule extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

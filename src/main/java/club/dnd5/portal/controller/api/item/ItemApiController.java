@@ -128,6 +128,7 @@ public class ItemApiController {
 			});
 		auditService.record(ENTITY_TYPE, id, RevisionOperation.UPDATE, new ItemSaveApi(item));
 		applyItemRequest(item, request);
+		item.markUpdated();
 		Equipment saved = itemRepository.saveAndFlush(item);
 		return new ItemDetailApi(saved);
 	}

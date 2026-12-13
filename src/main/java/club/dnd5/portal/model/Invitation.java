@@ -1,5 +1,7 @@
 package club.dnd5.portal.model;
 
+import java.time.Instant;
+import org.hibernate.annotations.UpdateTimestamp;
 import club.dnd5.portal.model.user.UserParty;
 import lombok.Data;
 
@@ -43,4 +45,9 @@ public class Invitation {
 		// Check if current date is after the expiration date
 		return new Date().after(expirationDate);
 	}
+
+	/** Время последнего изменения; Hibernate проставляет при вставке и каждом UPDATE строки. */
+	@UpdateTimestamp
+	@Column(name = "updated_at")
+	private Instant updatedAt;
 }

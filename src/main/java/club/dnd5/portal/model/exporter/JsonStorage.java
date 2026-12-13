@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.exporter;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import club.dnd5.portal.model.FoundryVersion;
 import club.dnd5.portal.model.JsonStorageCompositeKey;
 import club.dnd5.portal.model.JsonType;
@@ -14,7 +15,7 @@ import java.io.Serializable;
 @Getter
 @Setter
 @IdClass(JsonStorageCompositeKey.class)
-public class JsonStorage implements Serializable {
+public class JsonStorage extends TimestampedEntity implements Serializable {
 	@Id
 	private Integer refId;
 

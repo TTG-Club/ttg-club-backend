@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.charactersheet;
 
+import org.hibernate.annotations.UpdateTimestamp;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -47,4 +48,9 @@ public class SavedCharacterSheet {
 
 	@Column(name = "created_at", nullable = false, updatable = false)
 	private Instant createdAt;
+
+	/** Время последнего изменения; Hibernate проставляет при вставке и каждом UPDATE строки. */
+	@UpdateTimestamp
+	@Column(name = "updated_at")
+	private Instant updatedAt;
 }

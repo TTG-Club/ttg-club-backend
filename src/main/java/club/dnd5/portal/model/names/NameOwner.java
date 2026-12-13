@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.names;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,7 +12,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "name_owners")
-public class NameOwner {
+public class NameOwner extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;

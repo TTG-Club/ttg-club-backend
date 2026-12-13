@@ -150,6 +150,7 @@ public class SpellApiController {
 		applySpellRequest(spell, request);
 		saveTimeCast(spell, request);
 		spellLinkService.applyLinks(spell, request);
+		spell.markUpdated();
 		Spell saved = spellRepository.saveAndFlush(spell);
 		return ResponseEntity.ok(getSpellDetail(saved));
 	}

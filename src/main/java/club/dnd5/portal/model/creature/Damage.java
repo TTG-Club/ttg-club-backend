@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.creature;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -17,7 +18,7 @@ import lombok.Setter;
 
 @Entity
 @Table(name= "action_damage")
-public class Damage {
+public class Damage extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

@@ -10,7 +10,7 @@ import jakarta.persistence.Id;
 @Getter
 @Setter
 @Entity
-public class SiteConfiguration {
+public class SiteConfiguration extends TimestampedEntity {
 	@Id
 	@Column(name = "config_key")
 	private String key;

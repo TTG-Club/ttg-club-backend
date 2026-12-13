@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.creature;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -14,7 +15,7 @@ import lombok.Setter;
 @Table(name = "creature_races")
 @Getter
 @Setter
-public class CreatureRace {
+public class CreatureRace extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

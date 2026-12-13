@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.tavern;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -16,7 +17,7 @@ import lombok.Setter;
 @Table(name = "taverna_drinks")
 @Getter
 @Setter
-public class TavernaDrink {
+public class TavernaDrink extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

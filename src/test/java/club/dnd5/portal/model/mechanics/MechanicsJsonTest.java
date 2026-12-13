@@ -52,6 +52,29 @@ class MechanicsJsonTest {
 		assertEquals(mapper.readTree(json), mapper.valueToTree(effect));
 	}
 
+	/**
+	 * Hibernate хранит снимок jsonb-поля копией через JSON и сравнивает его с текущим значением
+	 * через equals: без сравнения по значению любое загруженное поле считалось бы изменённым,
+	 * а запись получала бы лишний UPDATE и новую дату updated_at при простом чтении.
+	 */
+	@Test
+	void jsonCopyEqualsOriginal() {
+		String race = """
+			{"abilityBonusVariants":[{"name":"+2 и +1","abilityBonuses":[{"bonus":2},{"bonus":1}]}]}""";
+		String effect = """
+			{"name":"Ярость","futureTopLevel":{"a":[1,2]},\
+			"duration":{"type":"minutes","value":1,"futureDuration":"x"},\
+			"changes":[{"key":"damage.melee","mode":"add","value":"2","step":{"by":1,"per":"level"}}],\
+			"aura":{"radius":10}}""";
+
+		RaceMechanics raceMechanics = mapper.readValue(race, RaceMechanics.class);
+		ActiveEffect activeEffect = mapper.readValue(effect, ActiveEffect.class);
+
+		assertEquals(raceMechanics, mapper.readValue(mapper.writeValueAsString(raceMechanics), RaceMechanics.class));
+		assertEquals(activeEffect, mapper.readValue(mapper.writeValueAsString(activeEffect), ActiveEffect.class));
+		assertEquals(new ClassMechanics(), new ClassMechanics());
+	}
+
 	@Test
 	void emptyFieldsAreNotWritten() {
 		ClassMechanics mechanics = new ClassMechanics();

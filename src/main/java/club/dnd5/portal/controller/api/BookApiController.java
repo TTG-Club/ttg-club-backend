@@ -110,6 +110,7 @@ public class BookApiController {
 		book.setType(request.getType());
 		book.setYear(request.getYear());
 		book.setDescription(Markup.emptyToNull(Markup.trimBlocks(request.getDescription())));
+		book.markUpdated();
 		return new BookEditApi(bookRepository.saveAndFlush(book));
 	}
 

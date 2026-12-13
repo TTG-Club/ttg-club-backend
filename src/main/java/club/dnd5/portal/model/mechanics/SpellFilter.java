@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.mechanics;
 
+import lombok.EqualsAndHashCode;
 import club.dnd5.portal.model.splells.MagicSchool;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -22,6 +23,7 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@EqualsAndHashCode
 public class SpellFilter {
     @Schema(description = "Точный уровень заклинания; 0 — заговор", example = "1")
     private Integer level;

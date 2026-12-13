@@ -95,6 +95,7 @@ public class RuleApiController {
 			});
 		auditService.record(ENTITY_TYPE, id, RevisionOperation.UPDATE, new RuleSaveApi(rule));
 		applyRuleRequest(rule, request);
+		rule.markUpdated();
 		Rule saved = ruleRepository.saveAndFlush(rule);
 		return ResponseEntity.ok(new RuleDetailApi(saved));
 	}

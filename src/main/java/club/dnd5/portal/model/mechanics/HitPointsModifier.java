@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.mechanics;
 
+import lombok.EqualsAndHashCode;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
@@ -26,6 +27,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@EqualsAndHashCode
 public class HitPointsModifier {
     @Schema(description = "Постоянная прибавка", example = "40")
     private Integer flat;

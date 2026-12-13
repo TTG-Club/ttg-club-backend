@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.classes;
 
+import lombok.EqualsAndHashCode;
 import club.dnd5.portal.model.effect.ActiveEffect;
 import club.dnd5.portal.model.mechanics.ClassMechanics;
 import club.dnd5.portal.util.StringUtil;
@@ -29,6 +30,7 @@ import java.util.List;
 @NoArgsConstructor
 @JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE,
 	isGetterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@EqualsAndHashCode
 public class FeatureOption {
 	@NotBlank
 	@Size(max = 255)

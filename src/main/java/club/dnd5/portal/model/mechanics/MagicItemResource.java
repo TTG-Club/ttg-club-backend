@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.mechanics;
 
+import lombok.EqualsAndHashCode;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
@@ -12,6 +13,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
+@EqualsAndHashCode
 public class MagicItemResource {
     @Schema(description = "Максимум зарядов", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
     private Integer maxCharges;

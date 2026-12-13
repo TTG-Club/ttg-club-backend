@@ -128,6 +128,7 @@ public class ArmorApiController {
 			});
 		auditService.record(ENTITY_TYPE, id, RevisionOperation.UPDATE, new ArmorSaveApi(armor));
 		applyArmorRequest(armor, request);
+		armor.markUpdated();
 		Armor saved = armorRepository.saveAndFlush(armor);
 		return new ArmorDetailApi(saved);
 	}

@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.classes;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import club.dnd5.portal.model.mechanics.ClassMechanics;
 import club.dnd5.portal.model.effect.ActiveEffect;
 import club.dnd5.portal.model.AbilityType;
@@ -28,7 +29,7 @@ import java.util.stream.Collectors;
 
 @Entity
 @Table(name = "classes")
-public class HeroClass {
+public class HeroClass extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

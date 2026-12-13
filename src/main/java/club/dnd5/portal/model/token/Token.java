@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.token;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -15,7 +16,7 @@ import jakarta.persistence.*;
 		@Index(columnList = "refId")
 	}
 )
-public class Token {
+public class Token extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;

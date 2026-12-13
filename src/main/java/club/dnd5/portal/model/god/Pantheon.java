@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.god;
 
+import club.dnd5.portal.model.TimestampedEntity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,7 +17,7 @@ import lombok.ToString;
 @ToString
 @Entity
 @Table(name = "god_pantheons")
-public class Pantheon {
+public class Pantheon extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

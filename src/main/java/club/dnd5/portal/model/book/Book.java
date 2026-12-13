@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.book;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import club.dnd5.portal.util.StringUtil;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -18,7 +19,7 @@ import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "books")
-public class Book implements Serializable, Comparable<Book>{
+public class Book extends TimestampedEntity implements Serializable, Comparable<Book>{
 	private static final long serialVersionUID = 1L;
 
 	@Id

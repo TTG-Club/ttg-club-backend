@@ -1,5 +1,7 @@
 package club.dnd5.portal.model;
 
+import java.time.Instant;
+import org.hibernate.annotations.UpdateTimestamp;
 import club.dnd5.portal.model.user.User;
 import lombok.Getter;
 import lombok.Setter;
@@ -33,4 +35,9 @@ public class YoutubeVideo {
 	public YoutubeVideo() {
 		this.created = LocalDateTime.now();
 	}
+
+	/** Время последнего изменения; Hibernate проставляет при вставке и каждом UPDATE строки. */
+	@UpdateTimestamp
+	@Column(name = "updated_at")
+	private Instant updatedAt;
 }
