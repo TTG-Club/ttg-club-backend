@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.trait;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import club.dnd5.portal.model.mechanics.FeatMechanics;
 import club.dnd5.portal.model.effect.ActiveEffect;
 import java.util.ArrayList;
@@ -21,7 +22,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "traits")
-public class Trait {
+public class Trait extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

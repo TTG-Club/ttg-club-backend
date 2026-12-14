@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.encounters;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import club.dnd5.portal.model.book.Book;
 import club.dnd5.portal.model.creature.HabitatType;
 import lombok.Getter;
@@ -24,7 +25,7 @@ import jakarta.persistence.Table;
 @Table(name = "random_encounters",
 	indexes = {@Index(name = "fn_index", columnList = "start, end, level, type")}
 )
-public class RandomEncounterRow {
+public class RandomEncounterRow extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

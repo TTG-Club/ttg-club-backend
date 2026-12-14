@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.creature;
 
+import lombok.EqualsAndHashCode;
 import club.dnd5.portal.model.AbilityType;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
@@ -13,6 +14,7 @@ import lombok.Setter;
 @Setter
 @JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE,
 	isGetterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@EqualsAndHashCode
 public class Spellcater {
 	private Byte level;
 	private Byte dc;

@@ -27,7 +27,7 @@ import lombok.ToString;
 
 @Entity
 @Table(name = "conditions")
-public class Condition {
+public class Condition extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

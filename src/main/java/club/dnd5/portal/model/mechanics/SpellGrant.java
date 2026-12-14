@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.mechanics;
 
+import lombok.EqualsAndHashCode;
 import club.dnd5.portal.model.AbilityType;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -32,6 +33,7 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@EqualsAndHashCode
 public class SpellGrant {
     /**
      * Заклинания и заговоры, которые черта даёт знать.

@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.races;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import club.dnd5.portal.model.mechanics.RaceMechanics;
 import club.dnd5.portal.model.effect.ActiveEffect;
 import club.dnd5.portal.model.*;
@@ -28,7 +29,7 @@ import java.util.stream.Stream;
 
 @Entity
 @Table(name = "races")
-public class Race implements Serializable {
+public class Race extends TimestampedEntity implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	@Id

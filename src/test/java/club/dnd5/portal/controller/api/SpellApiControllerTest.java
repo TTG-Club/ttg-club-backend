@@ -9,6 +9,7 @@ import club.dnd5.portal.repository.datatable.SpellRepository;
 import club.dnd5.portal.service.AuditService;
 import club.dnd5.portal.service.BookResolver;
 import club.dnd5.portal.service.WorkshopPreview;
+import club.dnd5.portal.service.spell.SpellLinkService;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.junit.jupiter.api.Test;
@@ -36,7 +37,8 @@ class SpellApiControllerTest {
 			mock(ArchetypeSpellRepository.class),
 			mock(BookResolver.class),
 			mock(AuditService.class),
-			mock(WorkshopPreview.class)
+			mock(WorkshopPreview.class),
+			mock(SpellLinkService.class)
 		);
 		SpellFilter filter = new SpellFilter(
 			Collections.emptyList(),

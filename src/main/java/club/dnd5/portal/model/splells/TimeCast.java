@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.splells;
 
+import lombok.EqualsAndHashCode;
 import club.dnd5.portal.model.TimeUnit;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
@@ -16,6 +17,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE,
 	isGetterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@EqualsAndHashCode
 public class TimeCast {
 	private int number;
 	private TimeUnit unit;

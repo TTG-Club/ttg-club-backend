@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.classes;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -19,7 +20,7 @@ import lombok.Setter;
 @EqualsAndHashCode(of = "code")
 @Entity
 @Table(name = "option_type_definitions")
-public class OptionTypeDefinition {
+public class OptionTypeDefinition extends TimestampedEntity {
 	/** Код типа; он же хранится в options.option_type, option_types.option_type, classes.option_type, archetypes.option_type. */
 	@Id
 	@Column(length = 64)

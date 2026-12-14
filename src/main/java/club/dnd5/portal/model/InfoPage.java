@@ -12,7 +12,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "info_pages")
-public class InfoPage {
+public class InfoPage extends TimestampedEntity {
 	@Id
 	@Column(name = "url", nullable = false)
 	private String url;

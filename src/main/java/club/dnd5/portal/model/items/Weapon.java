@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.items;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import club.dnd5.portal.model.DamageType;
 import club.dnd5.portal.model.Dice;
 import club.dnd5.portal.model.book.Book;
@@ -16,7 +17,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "weapons")
-public class Weapon {
+public class Weapon extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

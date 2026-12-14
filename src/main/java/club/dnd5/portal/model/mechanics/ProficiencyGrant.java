@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.mechanics;
 
+import lombok.EqualsAndHashCode;
 import club.dnd5.portal.model.AbilityType;
 import club.dnd5.portal.model.items.ArmorCategory;
 import club.dnd5.portal.model.SkillType;
@@ -44,6 +45,7 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@EqualsAndHashCode
 public class ProficiencyGrant {
     /**
      * Категории оружия. «Воинское оружие» — это пара

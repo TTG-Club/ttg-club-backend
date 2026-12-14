@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.effect;
 
+import lombok.EqualsAndHashCode;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 
@@ -25,6 +26,7 @@ import java.util.Map;
  * ({@code tools.jackson}), а jsonb-колонки сериализует Hibernate своим маппером; аннотации
  * {@code com.fasterxml.jackson.annotation} понимают оба.
  */
+@EqualsAndHashCode
 public abstract class UnknownFieldsHolder {
     private final Map<String, Object> unknownFields = new LinkedHashMap<>();
 

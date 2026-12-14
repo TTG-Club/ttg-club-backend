@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.splells;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import club.dnd5.portal.model.AbilityType;
 import club.dnd5.portal.model.DamageType;
 import club.dnd5.portal.model.FoundryCommon;
@@ -25,7 +26,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "spells")
-public class Spell implements FoundryCommon {
+public class Spell extends TimestampedEntity implements FoundryCommon {
 	public static final int MAX_LEVEL = 9;
 
 	@Id
