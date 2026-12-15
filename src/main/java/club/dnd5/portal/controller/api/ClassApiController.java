@@ -162,6 +162,7 @@ public class ClassApiController {
 			heroClass.setFeatureLevelDefenitions(new ArrayList<>());
 		}
 		syncFeatureLevelDefinitions(heroClass.getFeatureLevelDefenitions(), request.getTableColumns());
+		heroClass.markUpdated();
 		HeroClass saved = classRepo.saveAndFlush(heroClass);
 		syncClassTraits(saved, request);
 		saved.setTraits(heroClassTraitRepository.findAllByHeroClassIdAndArchitypeFalse(saved.getId()));
@@ -248,6 +249,7 @@ public class ClassApiController {
 			archetype.setFeatureLevelDefenitions(new ArrayList<>());
 		}
 		syncFeatureLevelDefinitions(archetype.getFeatureLevelDefenitions(), request.getTableColumns());
+		archetype.markUpdated();
 		Archetype saved = archetypeRepository.saveAndFlush(archetype);
 		syncArchetypeTraits(saved, request);
 		return new ArchetypeEditApi(saved, archetypeTraitRepository.findAllByArchetypeId(saved.getId()));

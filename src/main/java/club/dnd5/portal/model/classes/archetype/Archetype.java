@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.classes.archetype;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import club.dnd5.portal.model.mechanics.ClassMechanics;
 import club.dnd5.portal.model.effect.ActiveEffect;
 import club.dnd5.portal.model.SpellcasterType;
@@ -27,7 +28,7 @@ import java.util.stream.Collectors;
 @Table(name = "archetypes")
 @Getter
 @Setter
-public class Archetype {
+public class Archetype extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

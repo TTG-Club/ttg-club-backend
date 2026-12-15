@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.classes;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -16,7 +17,7 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "classesFeatureLevelDefinitions")
-public class FeatureLevelDefinition {
+public class FeatureLevelDefinition extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

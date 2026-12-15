@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.creature;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import org.hibernate.type.SqlTypes;
 import org.hibernate.annotations.JdbcTypeCode;
 import java.util.List;
@@ -18,7 +19,7 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "lairs")
-public class Lair {
+public class Lair extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int lairId;

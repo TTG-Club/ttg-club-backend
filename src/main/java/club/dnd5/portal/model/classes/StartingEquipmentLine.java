@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.classes;
 
+import lombok.EqualsAndHashCode;
 import club.dnd5.portal.exception.ApiException;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
@@ -25,6 +26,7 @@ import java.util.Set;
 @NoArgsConstructor
 @JsonAutoDetect(fieldVisibility = Visibility.ANY, getterVisibility = Visibility.NONE,
 	isGetterVisibility = Visibility.NONE, setterVisibility = Visibility.NONE)
+@EqualsAndHashCode
 public class StartingEquipmentLine {
 	public static final int MAX_LINES = 20;
 	public static final int MAX_OPTIONS = 5;

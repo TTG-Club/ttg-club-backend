@@ -1,5 +1,7 @@
 package club.dnd5.portal.model;
 
+import java.time.Instant;
+import org.hibernate.annotations.UpdateTimestamp;
 import lombok.*;
 
 import jakarta.persistence.*;
@@ -34,4 +36,9 @@ public class NewsBanner {
 	public void prePersist() {
 		this.createdAt = LocalDateTime.now();
 	}
+
+	/** Время последнего изменения; Hibernate проставляет при вставке и каждом UPDATE строки. */
+	@UpdateTimestamp
+	@Column(name = "updated_at")
+	private Instant updatedAt;
 }

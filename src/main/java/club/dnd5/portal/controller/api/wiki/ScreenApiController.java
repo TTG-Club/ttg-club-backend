@@ -133,6 +133,7 @@ public class ScreenApiController {
 		Screen parent = resolveParent(id, request.getParentId());
 		auditService.record(ENTITY_TYPE, id, RevisionOperation.UPDATE, new ScreenSaveApi(screen));
 		applyScreenRequest(screen, request, parent);
+		screen.markUpdated();
 		Screen saved = screenRepository.saveAndFlush(screen);
 		return ResponseEntity.ok(new ScreenDetailApi(saved));
 	}

@@ -14,7 +14,7 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "languages")
-public class Language {
+public class Language extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;

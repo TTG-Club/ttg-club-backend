@@ -1,5 +1,7 @@
 package club.dnd5.portal.model.user;
 
+import java.time.Instant;
+import org.hibernate.annotations.UpdateTimestamp;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -53,4 +55,9 @@ public class User {
     public User() {
     	this.createDate = LocalDateTime.now();
     }
+
+	/** Время последнего изменения; Hibernate проставляет при вставке и каждом UPDATE строки. */
+	@UpdateTimestamp
+	@Column(name = "updated_at")
+	private Instant updatedAt;
 }

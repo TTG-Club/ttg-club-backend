@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.splells;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -17,7 +18,7 @@ import lombok.Setter;
 @Table(name = "wild_magics")
 @Getter
 @Setter
-public class WildMagic {
+public class WildMagic extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

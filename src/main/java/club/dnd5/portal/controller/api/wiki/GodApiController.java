@@ -137,6 +137,7 @@ public class GodApiController {
 		Pantheon pantheon = pantheonRepository.findById(request.getPantheonId()).orElseThrow(PageNotFoundException::new);
 		auditService.record(ENTITY_TYPE, id, RevisionOperation.UPDATE, new GodSaveApi(god));
 		applyGodRequest(god, request, pantheon);
+		god.markUpdated();
 		return new GodEditApi(godRepository.saveAndFlush(god));
 	}
 

@@ -1,5 +1,6 @@
 package club.dnd5.portal.repository;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.util.Calendar;
@@ -24,7 +25,7 @@ import lombok.Setter;
 @AllArgsConstructor
 
 @Entity
-public class VerificationToken {
+public class VerificationToken extends TimestampedEntity {
 	public static final int EXPIRATION = 60 * 24;
 
 	@Id

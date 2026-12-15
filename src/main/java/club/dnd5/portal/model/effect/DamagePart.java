@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.effect;
 
+import lombok.EqualsAndHashCode;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -18,6 +19,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@EqualsAndHashCode
 public class DamagePart {
     /** Формула части, напр. {@code 2к6@dmg.fire}. */
     private String formula;

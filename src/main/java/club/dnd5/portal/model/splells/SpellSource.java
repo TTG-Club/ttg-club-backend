@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.splells;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -17,7 +18,7 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "spell_source")
-public class SpellSource {
+public class SpellSource extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.background;
 
+import club.dnd5.portal.model.TimestampedEntity;
 import club.dnd5.portal.model.mechanics.FeatMechanics;
 import club.dnd5.portal.model.effect.ActiveEffect;
 import java.util.ArrayList;
@@ -22,7 +23,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "backgrounds")
-public class Background {
+public class Background extends TimestampedEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;

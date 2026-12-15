@@ -1,5 +1,6 @@
 package club.dnd5.portal.model.charactersheet;
 
+import org.hibernate.annotations.UpdateTimestamp;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -54,4 +55,9 @@ public class CharacterSheetEditor {
 	/** Когда владелец разрешил; null — ещё не отвечал. */
 	@Column(name = "decided_at")
 	private Instant decidedAt;
+
+	/** Время последнего изменения; Hibernate проставляет при вставке и каждом UPDATE строки. */
+	@UpdateTimestamp
+	@Column(name = "updated_at")
+	private Instant updatedAt;
 }
