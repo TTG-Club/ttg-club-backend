@@ -23,6 +23,7 @@ import club.dnd5.portal.model.SkillType;
 import club.dnd5.portal.model.SpellcasterType;
 import club.dnd5.portal.model.book.Book;
 import club.dnd5.portal.model.classes.FeatureOption;
+import club.dnd5.portal.model.classes.FeatureOptionList;
 import club.dnd5.portal.model.classes.FeatureOptionsChoice;
 import club.dnd5.portal.model.classes.FeatureScaling;
 import club.dnd5.portal.model.classes.FeatureLevelDefinition;
@@ -219,11 +220,8 @@ public class ClassDetailApi extends ClassApi {
 		private final String child;
 		/** Рост по уровням. */
 		private final List<FeatureScaling> scaling;
-		/** Варианты умения и их настройка (форма мастерской). */
-		private final String optionsType;
-		private final String optionsName;
-		private final List<FeatureOption> options;
-		private final FeatureOptionsChoice optionsChoice;
+		/** Списки вариантов умения и их настройка (форма мастерской). */
+		private final List<FeatureOptionList> optionLists;
 		/** Механика для листа персонажа (модель core-api); {@code null} — не заполнена. */
 		@JsonInclude(JsonInclude.Include.NON_NULL)
 		private final ClassMechanics mechanics;
@@ -240,38 +238,53 @@ public class ClassDetailApi extends ClassApi {
 			optional = trait.getOptional() == 1;
 			child = trait.getChild();
 			scaling = scalingOf(trait.getScaling());
-			optionsType = trait.getOptionsType();
-			optionsName = trait.getOptionsName();
-			options = optionsOf(trait.getOptions());
-			optionsChoice = trait.getOptionsChoice();
+			optionLists = trait.getOptionLists() == null ? Collections.emptyList() : trait.getOptionLists();
 			mechanics = trait.getMechanics();
 			activeEffects = trait.getActiveEffects();
 		}
 	}
 
 	/**
-	 * Варианты умения: {@code null} старых строк — пустой список.
+	 * Списки вариантов умения для страницы класса и листа: варианты — с адресом в разделе
+	 * «Особенности классов»; на странице подкласса скрытые варианты умений класса не показываются.
 	 *
-	 * @param options варианты из сущности
-	 * @return варианты для ответа
+	 * @param lists списки умения
+	 * @param hideHidden убрать варианты «скрывать в подклассе»
+	 * @return списки для ответа
 	 */
-	private static List<FeatureOption> optionsOf(List<FeatureOption> options) {
-		return options == null ? Collections.emptyList() : options;
+	private static List<FeatureOptionListApi> optionListApisOf(List<FeatureOptionList> lists, boolean hideHidden) {
+		if (lists == null) {
+			return Collections.emptyList();
+		}
+		return lists.stream()
+			.map(list -> new FeatureOptionListApi(list, hideHidden))
+			.collect(Collectors.toList());
 	}
 
-	/**
-	 * Варианты умения для страницы класса и листа: с адресом в разделе «Особенности классов»;
-	 * на странице подкласса скрытые варианты умений класса не показываются.
-	 *
-	 * @param options варианты умения
-	 * @param hideHidden убрать варианты «скрывать в подклассе»
-	 * @return варианты для ответа
-	 */
-	private static List<FeatureOptionApi> optionApisOf(List<FeatureOption> options, boolean hideHidden) {
-		return optionsOf(options).stream()
-			.filter(option -> !hideHidden || !option.isHideInSubclasses())
-			.map(FeatureOptionApi::new)
-			.collect(Collectors.toList());
+	/** Список вариантов умения на странице класса и в листе. */
+	@Getter
+	public static class FeatureOptionListApi {
+		/** Тип списка: по нему лист различает списки одного умения; {@code null} — без типа. */
+		@JsonInclude(JsonInclude.Include.NON_NULL)
+		private final String type;
+		/** Название списка. */
+		@JsonInclude(JsonInclude.Include.NON_NULL)
+		private final String name;
+		/** Варианты. */
+		private final List<FeatureOptionApi> options;
+		/** Выбор из вариантов для листа; {@code null} — справка. */
+		@JsonInclude(JsonInclude.Include.NON_NULL)
+		private final FeatureOptionsChoice choice;
+
+		private FeatureOptionListApi(FeatureOptionList list, boolean hideHidden) {
+			type = list.getType();
+			name = list.getName();
+			options = (list.getOptions() == null ? Collections.<FeatureOption>emptyList() : list.getOptions()).stream()
+				.filter(option -> !hideHidden || !option.isHideInSubclasses())
+				.map(FeatureOptionApi::new)
+				.collect(Collectors.toList());
+			choice = list.getChoice();
+		}
 	}
 
 	/** Вариант умения на странице класса: поля варианта и адрес в разделе «Особенности классов». */
@@ -583,14 +596,8 @@ public class ClassDetailApi extends ClassApi {
 		private final boolean archetypeRoot;
 		/** Рост по уровням. */
 		private final List<FeatureScaling> scaling;
-		/** Название списка вариантов; {@code null} — вариантов нет. */
-		@JsonInclude(JsonInclude.Include.NON_NULL)
-		private final String optionsName;
-		/** Варианты умения. */
-		private final List<FeatureOptionApi> options;
-		/** Выбор из вариантов для листа; {@code null} — справка. */
-		@JsonInclude(JsonInclude.Include.NON_NULL)
-		private final FeatureOptionsChoice optionsChoice;
+		/** Списки вариантов умения; пусто — вариантов нет. */
+		private final List<FeatureOptionListApi> optionLists;
 		/** Механика для листа персонажа (модель core-api); {@code null} — не заполнена. */
 		@JsonInclude(JsonInclude.Include.NON_NULL)
 		private final ClassMechanics mechanics;
@@ -613,9 +620,7 @@ public class ClassDetailApi extends ClassApi {
 			archetypeFeature = false;
 			archetypeRoot = false;
 			scaling = scalingOf(trait.getScaling());
-			optionsName = trait.getOptionsName();
-			options = optionApisOf(trait.getOptions(), isSubclassPage);
-			optionsChoice = trait.getOptionsChoice();
+			optionLists = optionListApisOf(trait.getOptionLists(), isSubclassPage);
 			mechanics = trait.getMechanics();
 			activeEffects = trait.getActiveEffects();
 		}
@@ -631,9 +636,7 @@ public class ClassDetailApi extends ClassApi {
 			archetypeFeature = true;
 			archetypeRoot = true;
 			scaling = Collections.emptyList();
-			optionsName = null;
-			options = Collections.emptyList();
-			optionsChoice = null;
+			optionLists = Collections.emptyList();
 			mechanics = archetype.getMechanics();
 			activeEffects = archetype.getActiveEffects();
 		}
@@ -649,9 +652,7 @@ public class ClassDetailApi extends ClassApi {
 			archetypeFeature = true;
 			archetypeRoot = false;
 			scaling = scalingOf(trait.getScaling());
-			optionsName = trait.getOptionsName();
-			options = optionApisOf(trait.getOptions(), false);
-			optionsChoice = trait.getOptionsChoice();
+			optionLists = optionListApisOf(trait.getOptionLists(), false);
 			mechanics = trait.getMechanics();
 			activeEffects = trait.getActiveEffects();
 		}

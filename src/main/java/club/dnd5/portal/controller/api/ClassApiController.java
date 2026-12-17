@@ -21,6 +21,7 @@ import club.dnd5.portal.service.WorkshopPreview;
 import club.dnd5.portal.model.Dice;
 import club.dnd5.portal.model.book.Book;
 import club.dnd5.portal.model.book.TypeBook;
+import club.dnd5.portal.model.classes.FeatureOptionList;
 import club.dnd5.portal.model.classes.FeatureScaling;
 import club.dnd5.portal.model.classes.HeroClass;
 import club.dnd5.portal.model.classes.HeroClassTrait;
@@ -310,14 +311,11 @@ public class ClassApiController {
 				trait.setName(value.getName().trim()); trait.setSuffix(trimToNull(value.getSuffix())); trait.setLevel(value.getLevel());
 				trait.setDescription(Markup.trimBlocks(value.getDescription())); trait.setChild(trimToNull(value.getChild()));
 				trait.setArchetype(archetype); trait.setBook(archetype.getBook());
-				// варианты: старый клиент их не присылает (null) — тогда и тип, и выбор остаются как есть
-				if (value.getOptions() != null) {
-					String optionsType = trimToNull(value.getOptionsType());
-					optionTypeResolver.resolve(optionsType);
-					trait.setOptionsType(optionsType);
-					trait.setOptionsName(trimToNull(value.getOptionsName()));
-					trait.setOptions(FeatureOptionProjection.normalize(value.getOptions()));
-					trait.setOptionsChoice(value.getOptionsChoice());
+				// списки вариантов: старый клиент их не присылает (null) — тогда они остаются как есть
+				if (value.getOptionLists() != null) {
+					List<FeatureOptionList> optionLists = FeatureOptionProjection.normalizeLists(value.getOptionLists());
+					optionLists.forEach(list -> optionTypeResolver.resolve(list.getType()));
+					trait.setOptionLists(optionLists);
 				}
 				// рост: присланный заменяет сохранённый; null — оставить как есть
 				if (value.getScaling() != null) {
@@ -334,7 +332,7 @@ public class ClassApiController {
 			}).collect(Collectors.toList());
 		archetypeTraitRepository.saveAll(traits); archetypeTraitRepository.flush();
 		// раздел «Особенности классов» — копия вариантов умений
-		traits.forEach(trait -> featureOptionProjection.sync(trait.getOptionsType(), trait.getOptions(), archetype.getBook()));
+		traits.forEach(trait -> featureOptionProjection.syncLists(trait.getOptionLists(), archetype.getBook()));
 		List<Integer> retained = traits.stream().map(ArchetypeTrait::getId).collect(Collectors.toList());
 		existing.values().stream().filter(trait -> !retained.contains(trait.getId())).forEach(archetypeTraitRepository::delete);
 	}
@@ -471,14 +469,11 @@ public class ClassApiController {
 				trait.setChild(trimToNull(traitRequest.getChild()));
 				trait.setArchitype(false);
 				trait.setHeroClass(heroClass);
-				// варианты: старый клиент их не присылает (null) — тогда и тип, и выбор остаются как есть
-				if (traitRequest.getOptions() != null) {
-					String optionsType = trimToNull(traitRequest.getOptionsType());
-					optionTypeResolver.resolve(optionsType);
-					trait.setOptionsType(optionsType);
-					trait.setOptionsName(trimToNull(traitRequest.getOptionsName()));
-					trait.setOptions(FeatureOptionProjection.normalize(traitRequest.getOptions()));
-					trait.setOptionsChoice(traitRequest.getOptionsChoice());
+				// списки вариантов: старый клиент их не присылает (null) — тогда они остаются как есть
+				if (traitRequest.getOptionLists() != null) {
+					List<FeatureOptionList> optionLists = FeatureOptionProjection.normalizeLists(traitRequest.getOptionLists());
+					optionLists.forEach(list -> optionTypeResolver.resolve(list.getType()));
+					trait.setOptionLists(optionLists);
 				}
 				// рост: присланный заменяет сохранённый; null — оставить как есть
 				if (traitRequest.getScaling() != null) {
@@ -498,7 +493,7 @@ public class ClassApiController {
 		heroClassTraitRepository.saveAll(traits);
 		heroClassTraitRepository.flush();
 		// раздел «Особенности классов» — копия вариантов умений
-		traits.forEach(trait -> featureOptionProjection.sync(trait.getOptionsType(), trait.getOptions(), heroClass.getBook()));
+		traits.forEach(trait -> featureOptionProjection.syncLists(trait.getOptionLists(), heroClass.getBook()));
 		List<Integer> ids = traits.stream()
 			.map(HeroClassTrait::getId)
 			.collect(Collectors.toList());

@@ -8,7 +8,11 @@ import jakarta.validation.constraints.NotEmpty;
 import tools.jackson.databind.annotation.JsonDeserialize;
 import club.dnd5.portal.util.markup.MarkupBlocksDeserializer;
 import club.dnd5.portal.model.classes.FeatureOption;
+import club.dnd5.portal.model.classes.FeatureOptionList;
 import club.dnd5.portal.model.classes.FeatureOptionsChoice;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonSetter;
+import lombok.AccessLevel;
 import club.dnd5.portal.model.classes.FeatureScaling;
 import club.dnd5.portal.model.classes.HeroClassTrait;
 import club.dnd5.portal.model.classes.archetype.ArchetypeTrait;
@@ -37,15 +41,16 @@ public class ClassTraitSaveApi {
 	private List<@NotBlank String> description;
 	private boolean optional;
 	private String child;
-	/** Тип списка вариантов; пусто — у умения нет вариантов. */
-	private String optionsType;
-	/** Название списка вариантов. */
-	private String optionsName;
-	/** Варианты умения; {@code null} — оставить как есть. */
-	private List<@Valid FeatureOption> options;
-	/** Выбор из вариантов; {@code null} — варианты только справка. */
-	@Valid
-	private FeatureOptionsChoice optionsChoice;
+	/** Списки вариантов умения; {@code null} — оставить как есть, пустой — вариантов нет. */
+	private List<@Valid FeatureOptionList> optionLists;
+	/**
+	 * Один список вариантов из снимков ревизий до db/changelog 0072 (поля optionsType, optionsName,
+	 * options, optionsChoice): при восстановлении такой ревизии становится единственным списком.
+	 */
+	@JsonIgnore
+	@Getter(AccessLevel.NONE)
+	@Setter(AccessLevel.NONE)
+	private FeatureOptionList legacyOptionList;
 	/** Рост по уровням; {@code null} — оставить как есть. */
 	private List<@Valid FeatureScaling> scaling;
 	/** Механика для листа персонажа (модель core-api), сохраняется целиком; {@code null} — оставить как есть. */
@@ -63,10 +68,7 @@ public class ClassTraitSaveApi {
 		optional = trait.getOptional() != 0;
 		child = trait.getChild();
 		scaling = trait.getScaling();
-		optionsType = trait.getOptionsType();
-		optionsName = trait.getOptionsName();
-		options = trait.getOptions();
-		optionsChoice = trait.getOptionsChoice();
+		optionLists = trait.getOptionLists();
 		mechanics = trait.getMechanics();
 		activeEffects = trait.getActiveEffects();
 	}
@@ -79,11 +81,48 @@ public class ClassTraitSaveApi {
 		description = trait.getDescription();
 		child = trait.getChild();
 		scaling = trait.getScaling();
-		optionsType = trait.getOptionsType();
-		optionsName = trait.getOptionsName();
-		options = trait.getOptions();
-		optionsChoice = trait.getOptionsChoice();
+		optionLists = trait.getOptionLists();
 		mechanics = trait.getMechanics();
 		activeEffects = trait.getActiveEffects();
+	}
+
+	/**
+	 * Списки вариантов; у снимка ревизии до 0072 — его единственный список.
+	 *
+	 * @return списки; {@code null} — оставить как есть
+	 */
+	public List<FeatureOptionList> getOptionLists() {
+		if (optionLists != null || legacyOptionList == null || legacyOptionList.getOptions() == null) {
+			return optionLists;
+		}
+		return List.of(legacyOptionList);
+	}
+
+	@JsonSetter("optionsType")
+	private void setLegacyOptionsType(String value) {
+		legacyOptionList().setType(value);
+	}
+
+	@JsonSetter("optionsName")
+	private void setLegacyOptionsName(String value) {
+		legacyOptionList().setName(value);
+	}
+
+	@JsonSetter("options")
+	private void setLegacyOptions(List<FeatureOption> value) {
+		legacyOptionList().setOptions(value);
+	}
+
+	@JsonSetter("optionsChoice")
+	private void setLegacyOptionsChoice(FeatureOptionsChoice value) {
+		legacyOptionList().setChoice(value);
+	}
+
+	private FeatureOptionList legacyOptionList() {
+		if (legacyOptionList == null) {
+			legacyOptionList = new FeatureOptionList();
+			legacyOptionList.setOptions(null);
+		}
+		return legacyOptionList;
 	}
 }
