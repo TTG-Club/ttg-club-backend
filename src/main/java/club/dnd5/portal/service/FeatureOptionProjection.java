@@ -2,6 +2,7 @@ package club.dnd5.portal.service;
 
 import club.dnd5.portal.model.book.Book;
 import club.dnd5.portal.model.classes.FeatureOption;
+import club.dnd5.portal.model.classes.FeatureOptionList;
 import club.dnd5.portal.model.classes.HeroClassTrait;
 import club.dnd5.portal.model.classes.Option;
 import club.dnd5.portal.model.classes.OptionTypeDefinition;
@@ -12,8 +13,10 @@ import club.dnd5.portal.repository.classes.OptionTypeDefinitionRepository;
 import club.dnd5.portal.repository.datatable.OptionRepository;
 import club.dnd5.portal.util.markup.Markup;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -28,7 +31,7 @@ import java.util.stream.Collectors;
 /**
  * Раздел «Особенности классов» как копия вариантов умений.
  * <p>
- * Вариант правится только в умении класса или архетипа ({@code options} у умения, db/changelog 0048);
+ * Вариант правится только в умении класса или архетипа (списки {@code option_lists} у умения, db/changelog 0072);
  * при сохранении класса записи таблицы {@code options} того же типа приводятся к вариантам умения:
  * недостающие создаются, совпадающие по английскому названию обновляются, а выпавшие из умения
  * теряют этот тип (запись без типов удаляется). Так адреса /options/&lt;slug&gt;, поиск и фильтры раздела
@@ -87,6 +90,59 @@ public class FeatureOptionProjection {
 	}
 
 	/**
+	 * Приводит списки вариантов из запроса мастерской к хранимому виду: строки обрезаются, варианты
+	 * каждого списка — как в {@link #normalize(List)}, совсем пустые списки (без типа, названия,
+	 * вариантов и выбора) отбрасываются.
+	 *
+	 * @param lists списки из запроса; может быть {@code null}
+	 * @return списки для сохранения
+	 * @throws ResponseStatusException 400, если тип повторяется в двух списках одного умения: раздел
+	 *     обновлялся бы из обоих и терял варианты одного из них
+	 */
+	public static List<FeatureOptionList> normalizeLists(List<FeatureOptionList> lists) {
+		List<FeatureOptionList> result = new ArrayList<>();
+		if (lists == null) {
+			return result;
+		}
+		Set<String> types = new java.util.HashSet<>();
+		for (FeatureOptionList list : lists) {
+			if (list == null) {
+				continue;
+			}
+			String type = trimToNull(list.getType());
+			String name = trimToNull(list.getName());
+			List<FeatureOption> options = normalize(list.getOptions());
+			if (type == null && name == null && options.isEmpty() && list.getChoice() == null) {
+				continue;
+			}
+			if (type != null && !types.add(type.toUpperCase(Locale.ROOT))) {
+				throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+					"Тип вариантов «" + type + "» повторяется в одном умении");
+			}
+			FeatureOptionList normalized = new FeatureOptionList();
+			normalized.setType(type);
+			normalized.setName(name);
+			normalized.setOptions(options);
+			normalized.setChoice(list.getChoice());
+			result.add(normalized);
+		}
+		return result;
+	}
+
+	/**
+	 * Обновляет записи раздела по всем спискам вариантов одного умения.
+	 *
+	 * @param lists списки вариантов умения
+	 * @param fallbackBook книга класса — для вариантов без своей книги
+	 */
+	public void syncLists(List<FeatureOptionList> lists, Book fallbackBook) {
+		if (lists == null) {
+			return;
+		}
+		lists.forEach(list -> sync(list.getType(), list.getOptions(), fallbackBook));
+	}
+
+	/**
 	 * Обновляет записи раздела по вариантам одного умения.
 	 *
 	 * @param typeCode тип списка вариантов умения; пусто — ничего не делается
@@ -140,8 +196,8 @@ public class FeatureOptionProjection {
 	}
 
 	/**
-	 * Умение, где правятся варианты записи раздела: первое умение класса или архетипа с одним из
-	 * её типов.
+	 * Умение, где правятся варианты записи раздела: первое умение класса или архетипа, у которого
+	 * один из списков вариантов — её типа.
 	 *
 	 * @param option запись раздела
 	 * @return адрес умения на странице класса и его название; пусто — запись правится сама
@@ -151,14 +207,14 @@ public class FeatureOptionProjection {
 			? List.of()
 			: option.getOptionTypes().stream().map(OptionTypeDefinition::getCode).toList();
 		for (String code : codes) {
-			Optional<HeroClassTrait> classTrait = heroClassTraitRepository.findFirstByOptionsType(code);
+			Optional<HeroClassTrait> classTrait = heroClassTraitRepository.findFirstByOptionListType(code);
 			if (classTrait.isPresent()) {
 				HeroClassTrait trait = classTrait.get();
 				return Optional.of(new ManagingFeature(
 					String.format("/classes/%s#c%d", trait.getHeroClass().getUrlName(), trait.getId()),
 					trait.getName()));
 			}
-			Optional<ArchetypeTrait> archetypeTrait = archetypeTraitRepository.findFirstByOptionsType(code);
+			Optional<ArchetypeTrait> archetypeTrait = archetypeTraitRepository.findFirstByOptionListType(code);
 			if (archetypeTrait.isPresent()) {
 				ArchetypeTrait trait = archetypeTrait.get();
 				return Optional.of(new ManagingFeature(

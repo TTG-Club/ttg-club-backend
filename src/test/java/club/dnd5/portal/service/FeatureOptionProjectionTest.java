@@ -2,6 +2,7 @@ package club.dnd5.portal.service;
 
 import club.dnd5.portal.model.book.Book;
 import club.dnd5.portal.model.classes.FeatureOption;
+import club.dnd5.portal.model.classes.FeatureOptionList;
 import club.dnd5.portal.model.classes.HeroClass;
 import club.dnd5.portal.model.classes.HeroClassTrait;
 import club.dnd5.portal.model.classes.Option;
@@ -12,6 +13,7 @@ import club.dnd5.portal.repository.classes.OptionTypeDefinitionRepository;
 import club.dnd5.portal.repository.datatable.OptionRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -19,15 +21,18 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 class FeatureOptionProjectionTest {
 	private OptionRepository optionRepository;
+	private OptionTypeDefinitionRepository typeRepository;
 	private HeroClassTraitRepository heroClassTraitRepository;
 	private FeatureOptionProjection projection;
 	private OptionTypeDefinition invocations;
@@ -36,7 +41,7 @@ class FeatureOptionProjectionTest {
 	@BeforeEach
 	void setUp() {
 		optionRepository = mock(OptionRepository.class);
-		OptionTypeDefinitionRepository typeRepository = mock(OptionTypeDefinitionRepository.class);
+		typeRepository = mock(OptionTypeDefinitionRepository.class);
 		heroClassTraitRepository = mock(HeroClassTraitRepository.class);
 		ArchetypeTraitRepository archetypeTraitRepository = mock(ArchetypeTraitRepository.class);
 		BookResolver bookResolver = mock(BookResolver.class);
@@ -45,8 +50,8 @@ class FeatureOptionProjectionTest {
 		when(typeRepository.findById("ELDRITCH_INVOCATION")).thenReturn(Optional.of(invocations));
 		when(bookResolver.find(any())).thenReturn(Optional.empty());
 		when(optionRepository.findByEnglishName(anyString())).thenReturn(Optional.empty());
-		when(heroClassTraitRepository.findFirstByOptionsType(anyString())).thenReturn(Optional.empty());
-		when(archetypeTraitRepository.findFirstByOptionsType(anyString())).thenReturn(Optional.empty());
+		when(heroClassTraitRepository.findFirstByOptionListType(anyString())).thenReturn(Optional.empty());
+		when(archetypeTraitRepository.findFirstByOptionListType(anyString())).thenReturn(Optional.empty());
 		projection = new FeatureOptionProjection(optionRepository, typeRepository, heroClassTraitRepository,
 			archetypeTraitRepository, bookResolver);
 	}
@@ -88,6 +93,48 @@ class FeatureOptionProjectionTest {
 		assertThat(result.get(0).getName()).isEqualTo("Мучительный взрыв");
 		assertThat(result.get(0).getEnglishName()).isEqualTo("Agonizing Blast");
 		assertThat(result.get(0).getPrerequisite()).isNull();
+	}
+
+	@Test
+	void normalizeListsKeepsSeveralListsAndDropsEmptyOnes() {
+		FeatureOptionList talents = list(" PSIONIC_TALANT ", " Псионические таланты ", option("Луч", "Beacon"));
+		FeatureOptionList disciplines = list("BONUS_DISCIPLINES", "Псионические дисциплины", option("Тело", "Body"));
+		FeatureOptionList empty = list(" ", " ");
+
+		List<FeatureOptionList> result = FeatureOptionProjection.normalizeLists(Arrays.asList(talents, null, empty, disciplines));
+
+		assertThat(result).extracting(FeatureOptionList::getType).containsExactly("PSIONIC_TALANT", "BONUS_DISCIPLINES");
+		assertThat(result.get(0).getName()).isEqualTo("Псионические таланты");
+		assertThat(result.get(1).getOptions()).extracting(FeatureOption::getEnglishName).containsExactly("Body");
+	}
+
+	@Test
+	void normalizeListsRejectsRepeatedType() {
+		List<FeatureOptionList> lists = List.of(list("FIGHTING_STYLE", "Стили"), list("fighting_style", "Ещё стили"));
+
+		assertThatThrownBy(() -> FeatureOptionProjection.normalizeLists(lists))
+			.isInstanceOf(ResponseStatusException.class);
+	}
+
+	@Test
+	void syncListsUpdatesSectionForEveryList() {
+		when(optionRepository.findAllByType(any())).thenReturn(List.of());
+		OptionTypeDefinition disciplines = type("BONUS_DISCIPLINES");
+		when(typeRepository.findById("BONUS_DISCIPLINES")).thenReturn(Optional.of(disciplines));
+
+		projection.syncLists(List.of(
+			list("ELDRITCH_INVOCATION", "Воззвания", option("Мучительный взрыв", "Agonizing Blast")),
+			list("BONUS_DISCIPLINES", "Дисциплины", option("Тело", "Body"))), null);
+
+		verify(optionRepository, times(2)).save(any(Option.class));
+	}
+
+	private static FeatureOptionList list(String type, String name, FeatureOption... options) {
+		FeatureOptionList list = new FeatureOptionList();
+		list.setType(type);
+		list.setName(name);
+		list.setOptions(new ArrayList<>(Arrays.asList(options)));
+		return list;
 	}
 
 	@Test
@@ -152,7 +199,7 @@ class FeatureOptionProjectionTest {
 		trait.setId(33);
 		trait.setName("Таинственные воззвания");
 		trait.setHeroClass(warlock);
-		when(heroClassTraitRepository.findFirstByOptionsType("ELDRITCH_INVOCATION")).thenReturn(Optional.of(trait));
+		when(heroClassTraitRepository.findFirstByOptionListType("ELDRITCH_INVOCATION")).thenReturn(Optional.of(trait));
 
 		Optional<FeatureOptionProjection.ManagingFeature> feature =
 			projection.findManagingFeature(entity("Agonizing Blast", invocations));
