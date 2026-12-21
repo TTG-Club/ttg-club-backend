@@ -1,6 +1,7 @@
 package club.dnd5.portal.dto.api.spell;
 
 import club.dnd5.portal.util.markup.MarkupBlocksDeserializer;
+import club.dnd5.portal.model.DamageType;
 import club.dnd5.portal.model.TimeUnit;
 import club.dnd5.portal.model.classes.HeroClass;
 import club.dnd5.portal.model.splells.MagicSchool;
@@ -76,6 +77,12 @@ public class SpellSaveApi {
 	@Valid
 	private SpellDamage damage;
 
+	/**
+	 * Типы урона для фильтра списка заклинаний (коды фильтра: NECTOTIC, SOUND, NO_DAMAGE…).
+	 * {@code null} — не меняются (так приходят ревизии, снятые до появления поля).
+	 */
+	private List<@NotNull DamageType> damageType;
+
 	/** Аббревиатура книги-источника, например MM. Пусто — самодельный контент. */
 	private String source;
 
@@ -115,6 +122,7 @@ public class SpellSaveApi {
 		description = spell.getDescription();
 		upper = spell.getUpperLevel();
 		damage = spell.getDamage();
+		damageType = spell.getDamageType() == null ? new ArrayList<>() : new ArrayList<>(spell.getDamageType());
 		source = spell.getBook() == null ? null : spell.getBook().getSource();
 		classIds = spell.getHeroClass() == null
 			? new ArrayList<>()

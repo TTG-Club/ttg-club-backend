@@ -244,6 +244,9 @@ public class SpellApiController {
 		spell.setUpperLevel(Markup.emptyToNull(Markup.trimBlocks(request.getUpper())));
 		spell.setDamage(SpellDamage.normalize(request.getDamage()));
 		spell.setSrd(Boolean.FALSE);
+		if (request.getDamageType() != null) {
+			spell.setDamageType(new ArrayList<>(new LinkedHashSet<>(request.getDamageType())));
+		}
 		if (spell.getDamageType() == null) {
 			spell.setDamageType(new ArrayList<>());
 		}
