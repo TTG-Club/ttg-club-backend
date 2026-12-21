@@ -1,6 +1,7 @@
 package club.dnd5.portal.dto.api.spell;
 
 import club.dnd5.portal.util.markup.Markup;
+import club.dnd5.portal.model.DamageType;
 import club.dnd5.portal.model.splells.Spell;
 import club.dnd5.portal.model.splells.SpellDamage;
 import club.dnd5.portal.model.splells.TimeCast;
@@ -41,6 +42,8 @@ public class SpellDetailApi extends SpellApi {
 	private List<String> upper;
 	/** Урон для листа персонажа; {@code null} — не заполнен. */
 	private SpellDamage damage;
+	/** Типы урона для фильтра списка заклинаний. */
+	private List<DamageType> damageType;
 
 	public SpellDetailApi(Spell spell) {
 		super(spell);
@@ -53,6 +56,7 @@ public class SpellDetailApi extends SpellApi {
 		classes = spell.getHeroClass().stream().map(ReferenceClassApi::new).collect(Collectors.toList());
 		upper = Markup.emptyToNull(spell.getUpperLevel());
 		damage = spell.getDamage();
+		damageType = spell.getDamageType();
 		source.setPage(spell.getPage());
 	}
 }
