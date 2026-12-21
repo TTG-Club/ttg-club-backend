@@ -282,7 +282,8 @@ public class TavernToolController {
 	public String getTables(@RequestParam(required = false) String tavernaType,
 			@RequestParam(required = false) Integer atmosphereVisitors,
 			@RequestParam(required = false) String serviceLevel,
-			@RequestParam(required = false) String habitat) {
+			@RequestParam(required = false) String habitat,
+			@RequestParam(required = false) Integer occupancy) {
 		TavernaType type = resolveType(tavernaType);
 		TavernaCategory category = resolveCategory(serviceLevel);
 		// Местность влияет на то, какие расы чаще встречаются за столиками. Если не
@@ -290,7 +291,7 @@ public class TavernToolController {
 		HabitatType habitatType = resolveHabitatOrNull(habitat);
 
 		int totalTables = tableCount(type);
-		int occupied = occupiedTables(totalTables, atmosphereVisitors);
+		int occupied = occupiedTables(totalTables, atmosphereVisitors, occupancy);
 
 		StringBuilder sb = new StringBuilder("<h5>Столики и посетители</h5>");
 		sb.append("<p>Всего столиков: <b>").append(totalTables)
@@ -616,23 +617,56 @@ public class TavernToolController {
 		return weight;
 	}
 
-	// Число занятых столиков зависит от атмосферы: доля от максимума заполненности зала.
-	// Если атмосфера не передана — прежнее случайное заполнение 40–90%.
-	private int occupiedTables(int totalTables, Integer atmosphereVisitors) {
+	// Число занятых столиков. Загруженность (occupancy, 0–100 %) задаёт пользователь;
+	// без неё она берётся из атмосферы. Каждый столик занят с этой вероятностью,
+	// поэтому повторная генерация даёт разное число занятых, а не одно и то же.
+	private int occupiedTables(int totalTables, Integer atmosphereVisitors, Integer occupancy) {
 		if (totalTables == 0) {
 			return 0;
 		}
-		if (atmosphereVisitors == null) {
-			int random = (int) Math.round(totalTables * (0.4 + rnd.nextDouble() * 0.5));
-			return Math.min(Math.max(1, random), totalTables);
+		if (occupancy != null) {
+			if (occupancy <= 0) {
+				return 0;
+			}
+			if (occupancy >= 100) {
+				return totalTables;
+			}
+			// Выбранная загруженность не даёт пустой зал
+			return Math.max(1, rollOccupied(totalTables, jitter(occupancy / 100.0)));
 		}
-		if (atmosphereVisitors <= 0) {
-			return 0; // тихий/пустой зал
+		return rollOccupied(totalTables, jitter(atmosphereOccupancy(atmosphereVisitors)));
+	}
+
+	// Доля занятых столиков по атмосфере. Visitors у атмосфер в основном 0–4 при
+	// максимуме около 10, поэтому линейная доля давала 1–3 занятых из 10. Корень
+	// растягивает нижние значения: 0 — тихий зал (~15 %), 2 — около половины,
+	// максимум — почти полный зал. Без атмосферы — случайно 40–90 %.
+	private double atmosphereOccupancy(Integer atmosphereVisitors) {
+		if (atmosphereVisitors == null) {
+			return 0.4 + rnd.nextDouble() * 0.5;
 		}
 		int maxVisitors = getMaxAtmosphereVisitors();
-		double ratio = maxVisitors > 0 ? Math.min(1.0, (double) atmosphereVisitors / maxVisitors) : 0.5;
-		int occupied = (int) Math.round(totalTables * ratio);
-		return Math.min(Math.max(1, occupied), totalTables);
+		if (maxVisitors <= 0) {
+			return 0.5;
+		}
+		double ratio = Math.min(1.0, Math.max(0, atmosphereVisitors) / (double) maxVisitors);
+		return 0.15 + 0.75 * Math.sqrt(ratio);
+	}
+
+	// Разброс ±10 %, чтобы одна и та же загруженность не давала всегда одно число.
+	private double jitter(double share) {
+		return Math.min(1.0, Math.max(0.0, share + (rnd.nextDouble() - 0.5) * 0.2));
+	}
+
+	// Сколько столиков занято, если каждый занят с вероятностью share.
+	private int rollOccupied(int totalTables, double share) {
+		int occupied = 0;
+		for (int i = 0; i < totalTables; i++) {
+			if (rnd.nextDouble() < share) {
+				occupied++;
+			}
+		}
+		return occupied;
 	}
 
 	private int getMaxAtmosphereVisitors() {
