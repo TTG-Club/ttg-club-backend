@@ -95,6 +95,8 @@ public class BeastDetailRequest {
 	private List<@NotBlank String> description;
 	@Schema(description = "Тэги", example = "Дроу")
 	private Collection<String> tags;
+	@Schema(description = "Изменённые описания тегов существа; теги, которых здесь нет, не меняются")
+	private Collection<@Valid TagDescriptionRequest> tagDescriptions;
 	@Schema(description = "Среда обитания")
 	private Collection<HabitatType> environment;
 	@Schema(description = "URLs изображений")
