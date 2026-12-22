@@ -3,9 +3,11 @@ package club.dnd5.portal.service;
 import club.dnd5.portal.dto.api.NameValueApi;
 import club.dnd5.portal.dto.api.bestiary.SenseApi;
 import club.dnd5.portal.dto.api.bestiary.request.BeastDetailRequest;
+import club.dnd5.portal.dto.api.bestiary.request.TagDescriptionRequest;
 import club.dnd5.portal.model.AbilityType;
 import club.dnd5.portal.model.Language;
 import club.dnd5.portal.model.creature.Creature;
+import club.dnd5.portal.model.creature.CreatureRace;
 import club.dnd5.portal.model.creature.SavingThrow;
 import club.dnd5.portal.repository.LanguageRepository;
 import org.junit.jupiter.api.Test;
@@ -18,6 +20,7 @@ import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -123,6 +126,39 @@ class BestiaryServiceImplTest {
 
         assertEquals(Collections.emptyList(), creature.getLanguages());
         assertEquals("понимает Общий, но не говорит", creature.getLanguage());
+    }
+
+    @Test
+    void updatesOnlyRequestedDescriptionsOfCreatureTags() {
+        CreatureRace gnolls = tag("Гноллы", "<p>старое</p>");
+        CreatureRace demons = tag("Демоны", "<p>демоны</p>");
+
+        ReflectionTestUtils.invokeMethod(service, "updateTagDescriptions", Arrays.asList(gnolls, demons),
+                Arrays.asList(new TagDescriptionRequest("Гноллы", "<p>новое</p>"),
+                        new TagDescriptionRequest("Дроу", "<p>чужой тег</p>")));
+
+        assertEquals("<p>новое</p>", gnolls.getDescription());
+        assertEquals("<p>демоны</p>", demons.getDescription());
+    }
+
+    @Test
+    void clearsBlankTagDescriptionAndKeepsItWithoutRequest() {
+        CreatureRace gnolls = tag("Гноллы", "<p>старое</p>");
+        List<CreatureRace> tags = Collections.singletonList(gnolls);
+
+        ReflectionTestUtils.invokeMethod(service, "updateTagDescriptions", tags, null);
+        assertEquals("<p>старое</p>", gnolls.getDescription());
+
+        ReflectionTestUtils.invokeMethod(service, "updateTagDescriptions", tags,
+                Collections.singletonList(new TagDescriptionRequest("Гноллы", " ")));
+        assertNull(gnolls.getDescription());
+    }
+
+    private CreatureRace tag(String name, String description) {
+        CreatureRace tag = new CreatureRace();
+        tag.setName(name);
+        tag.setDescription(description);
+        return tag;
     }
 
     private BeastDetailRequest requestWithSpeed(NameValueApi... speed) {
