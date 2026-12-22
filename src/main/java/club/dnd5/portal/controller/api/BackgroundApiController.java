@@ -20,6 +20,7 @@ import club.dnd5.portal.model.background.Background;
 import club.dnd5.portal.model.background.Personalization;
 import club.dnd5.portal.model.book.Book;
 import club.dnd5.portal.model.book.TypeBook;
+import club.dnd5.portal.model.classes.StartingEquipmentLine;
 import club.dnd5.portal.model.splells.Spell;
 import club.dnd5.portal.repository.LanguageRepository;
 import club.dnd5.portal.repository.datatable.BackgroundRepository;
@@ -204,6 +205,10 @@ public class BackgroundApiController {
 		background.setToolOwnership(Markup.emptyToNull(Markup.trimBlocks(request.getToolOwnership())));
 		background.setEquipmentsText(Markup.emptyToNull(Markup.trimBlocks(request.getEquipments())));
 		background.setStartMoney(request.getStartGold() == null ? 0 : request.getStartGold());
+		// стартовое снаряжение: null — оставить как есть (старый редактор его не присылает), [] — очистить
+		if (request.getStartingEquipment() != null) {
+			background.setStartingEquipment(StartingEquipmentLine.normalize(request.getStartingEquipment()));
+		}
 		background.setDescription(Markup.trimBlocks(request.getDescription()));
 		background.setSkillName(trimToNull(request.getSkillName()));
 		background.setSkillDescription(Markup.emptyToNull(Markup.trimBlocks(request.getSkillDescription())));

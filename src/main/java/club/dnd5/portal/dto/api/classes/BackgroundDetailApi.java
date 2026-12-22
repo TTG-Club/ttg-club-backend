@@ -6,6 +6,7 @@ import club.dnd5.portal.util.markup.Markup;
 import club.dnd5.portal.model.SkillType;
 import club.dnd5.portal.model.Language;
 import club.dnd5.portal.model.background.Background;
+import club.dnd5.portal.model.classes.StartingEquipmentLine;
 import club.dnd5.portal.model.background.Personalization;
 import club.dnd5.portal.model.background.PersonalizationType;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -35,6 +36,8 @@ public class BackgroundDetailApi extends BackgroundApi {
 	private Collection<String> languages;
 	private Collection<String> equipments;
 	private Integer startGold;
+	/** Стартовое снаряжение структурой; {@code null} — не заполнено, тогда используется {@link #equipments}. */
+	private List<StartingEquipmentLine> startingEquipment;
 	/** Блоки разметки core-api. */
 	private List<String> description;
 	private String skillName;
@@ -65,6 +68,7 @@ public class BackgroundDetailApi extends BackgroundApi {
 			equipments = Markup.splitInline(background.getEquipmentsText(), ", ");
 		}
 		startGold = background.getStartMoney();
+		startingEquipment = background.getStartingEquipment();
 		description = background.getDescription();
 		mechanics = background.getMechanics();
 		activeEffects = background.getActiveEffects();
