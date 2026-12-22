@@ -115,6 +115,41 @@ class MechanicsDataTest {
 	}
 
 	@Test
+	void validateChecksStartingEquipment() {
+		JsonNode root = JSON.readTree("""
+			{"records": [
+			  {"table": "backgrounds", "id": 1, "name": "Прислужник", "startingEquipment": [{"options": [{"items": [
+			    {"kind": "ITEM", "section": "ITEM", "url": "/items/pouch", "name": "Кошель", "quantity": 1}]}]}]},
+			  {"table": "backgrounds", "id": 2, "name": "Шарлатан", "startingEquipment": [{"options": [{"items": [
+			    {"kind": "ITEM", "section": "ITEM", "url": "/weapons/club", "name": "Дубинка", "quantity": 1}]}]}]},
+			  {"table": "backgrounds", "id": 3, "name": "Мудрец", "startingEquipment": [{"options": [{"items": [
+			    {"kind": "ITEM", "name": " Перо ", "quantity": 1}]}]}]},
+			  {"table": "backgrounds", "id": 4, "name": "Солдат", "startingEquipment": []},
+			  {"table": "traits", "id": 5, "name": "Бдительный", "startingEquipment": []}
+			]}""");
+		List<String> problems = MechanicsData.validate(root);
+		assertThat(problems).hasSize(4);
+		assertThat(problems.get(0)).contains("records[1].startingEquipment").contains("/items/");
+		assertThat(problems.get(1)).contains("records[2].startingEquipment").contains("хранимом виде");
+		assertThat(problems.get(2)).contains("records[3].startingEquipment").contains("нет строк");
+		assertThat(problems.get(3)).contains("нет startingEquipment");
+	}
+
+	@Test
+	void planKeepsStartingEquipmentFilledInWorkshop() {
+		MechanicsData.Target backgrounds = MechanicsData.TARGETS.get("backgrounds");
+		JsonNode record = JSON.readTree("""
+			{"table": "backgrounds", "id": 1, "name": "Прислужник",
+			 "startingEquipment": [{"options": [{"items": [{"kind": "ITEM", "name": "Перо", "quantity": 1}]}]}]}""");
+		java.util.Map<String, String> current = new java.util.HashMap<>();
+		current.put("starting_equipment", null);
+		assertThat(MechanicsData.plan(backgrounds, current, record)).containsOnlyKeys("starting_equipment");
+
+		current.put("starting_equipment", "[{\"options\": [{\"coins\": 5, \"items\": []}]}]");
+		assertThat(MechanicsData.plan(backgrounds, current, record)).isEmpty();
+	}
+
+	@Test
 	void namesCompareLoosely() {
 		assertThat(MechanicsData.normalizeName("  Ёж  колючий ")).isEqualTo(MechanicsData.normalizeName("еж колючий"));
 	}
