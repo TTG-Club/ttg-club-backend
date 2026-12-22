@@ -12,6 +12,7 @@ import club.dnd5.portal.dto.api.bestiary.BeastFilter;
 import club.dnd5.portal.dto.api.bestiary.BeastRequesApi;
 import club.dnd5.portal.dto.api.bestiary.request.BeastDetailRequest;
 import club.dnd5.portal.dto.api.bestiary.request.DescriptionRequest;
+import club.dnd5.portal.dto.api.bestiary.request.TagDescriptionRequest;
 import club.dnd5.portal.dto.api.spells.SearchRequest;
 import club.dnd5.portal.exception.PageNotFoundException;
 import club.dnd5.portal.model.AbilityType;
@@ -172,6 +173,7 @@ public class BestiaryServiceImpl implements BestiaryService {
         beast.setActions(mapActions(request));
         mapLanguages(beast, request);
         beast.setRaces(mapTags(request.getTags()));
+        updateTagDescriptions(beast.getRaces(), request.getTagDescriptions());
         bookResolver.find(request.getSource()).ifPresent(beast::setBook);
     }
 
@@ -408,6 +410,18 @@ public class BestiaryServiceImpl implements BestiaryService {
             return new ArrayList<>();
         }
         return new ArrayList<>(tagRepository.findByNameIn(tags));
+    }
+
+    /**
+     * Меняет описания тегов существа. Теги загружены в той же транзакции, поэтому правка
+     * сохраняется вместе с существом (а при предпросмотре откатывается). Чужие теги не трогаем.
+     */
+    private void updateTagDescriptions(Collection<CreatureRace> tags, Collection<TagDescriptionRequest> descriptions) {
+        for (TagDescriptionRequest description : nullToEmpty(descriptions)) {
+            tags.stream()
+                    .filter(tag -> tag.getName().equalsIgnoreCase(description.getName().trim()))
+                    .forEach(tag -> tag.setDescription(trimToNull(description.getDescription())));
+        }
     }
 
     private byte toByte(Object value) {
