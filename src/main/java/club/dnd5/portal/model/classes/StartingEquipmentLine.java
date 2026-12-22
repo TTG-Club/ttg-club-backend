@@ -17,8 +17,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Строка стартового снаряжения класса — элемент jsonb-списка {@code classes.starting_equipment}
- * (db/changelog 0054). Один вариант — снаряжение без выбора, два и больше — «а) … или б) …».
+ * Строка стартового снаряжения класса или предыстории — элемент jsonb-списка
+ * {@code classes.starting_equipment} (db/changelog 0054) и {@code backgrounds.starting_equipment} (0074). Один вариант — снаряжение без выбора, два и больше — «а) … или б) …».
  * Текст {@code equipment} остаётся для чтения и как запасной вариант, если структура не заполнена.
  */
 @Getter

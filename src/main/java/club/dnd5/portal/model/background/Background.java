@@ -9,6 +9,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 import club.dnd5.portal.model.Language;
 import club.dnd5.portal.model.SkillType;
 import club.dnd5.portal.model.book.Book;
+import club.dnd5.portal.model.classes.StartingEquipmentLine;
 import club.dnd5.portal.util.StringUtil;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -68,6 +69,14 @@ public class Background extends TimestampedEntity {
 	private List<Language> languages;
 
 	private int startMoney;
+
+	/**
+	 * Стартовое снаряжение структурой (строки с вариантами, как у класса), см. db/changelog 0074;
+	 * {@code null} — не заполнено, тогда остаётся текст {@link #equipmentsText}.
+	 */
+	@JdbcTypeCode(SqlTypes.JSON)
+	@Column(name = "starting_equipment", columnDefinition = "jsonb")
+	private List<StartingEquipmentLine> startingEquipment;
 
 	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
 	@JoinColumn(name = "background_id")

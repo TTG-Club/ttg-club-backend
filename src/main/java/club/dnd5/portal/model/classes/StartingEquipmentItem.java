@@ -8,8 +8,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * Позиция варианта стартового снаряжения класса (jsonb {@code classes.starting_equipment},
- * db/changelog 0054): предмет справочника, свой предмет или выбор из категории.
+ * Позиция варианта стартового снаряжения класса или предыстории (jsonb
+ * {@code classes.starting_equipment}, db/changelog 0054, и {@code backgrounds.starting_equipment}, 0074): предмет справочника, свой предмет или выбор из категории.
  */
 @Getter
 @Setter

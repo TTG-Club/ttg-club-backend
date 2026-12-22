@@ -8,6 +8,7 @@ import club.dnd5.portal.model.background.Background;
 import club.dnd5.portal.model.Language;
 import club.dnd5.portal.model.background.Personalization;
 import club.dnd5.portal.model.background.PersonalizationType;
+import club.dnd5.portal.model.classes.StartingEquipmentLine;
 import club.dnd5.portal.util.markup.MarkupBlocksDeserializer;
 import tools.jackson.databind.annotation.JsonDeserialize;
 import lombok.Getter;
@@ -41,6 +42,11 @@ public class BackgroundSaveApi {
 	@JsonDeserialize(using = MarkupBlocksDeserializer.class)
 	private List<@NotBlank String> equipments;
 	private Integer startGold;
+	/**
+	 * Стартовое снаряжение структурой; проверяется при сохранении. {@code null} — оставить как
+	 * есть, пустой список — очистить.
+	 */
+	private List<StartingEquipmentLine> startingEquipment;
 	/** Блоки разметки core-api; HTML-строку старых ревизий аудита переводит десериализатор. */
 	@NotEmpty
 	@JsonDeserialize(using = MarkupBlocksDeserializer.class)
@@ -75,6 +81,7 @@ public class BackgroundSaveApi {
 		toolOwnership = background.getToolOwnership();
 		equipments = background.getEquipmentsText();
 		startGold = background.getStartMoney();
+		startingEquipment = background.getStartingEquipment();
 		description = background.getDescription();
 		skillName = background.getSkillName();
 		skillDescription = background.getSkillDescription();
