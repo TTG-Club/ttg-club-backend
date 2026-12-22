@@ -1,5 +1,6 @@
 package club.dnd5.portal.config.liquibase;
 
+import club.dnd5.portal.model.classes.StartingEquipmentLine;
 import club.dnd5.portal.model.effect.ActiveEffect;
 import club.dnd5.portal.model.mechanics.ClassMechanics;
 import club.dnd5.portal.model.mechanics.FeatMechanics;
@@ -43,7 +44,8 @@ final class MechanicsData {
 		Map.entry("options", new Target(FULL, ClassMechanics.class)),
 		Map.entry("races", new Target(FULL, RaceMechanics.class)),
 		Map.entry("race_features", new Target(FULL, RaceMechanics.class)),
-		Map.entry("backgrounds", new Target(FULL, FeatMechanics.class)),
+		Map.entry("backgrounds",
+			new Target(List.of("mechanics", "active_effects", "starting_equipment"), FeatMechanics.class)),
 		Map.entry("traits", new Target(FULL, FeatMechanics.class)),
 		Map.entry("artifactes", new Target(List.of("mechanics"), MagicItemMechanics.class)),
 		Map.entry("spells", new Target(List.of("damage"), null)));
@@ -124,11 +126,31 @@ final class MechanicsData {
 					});
 				}
 			}
+			if (record.has("startingEquipment")) {
+				payload = true;
+				if (!target.columns().contains("starting_equipment")) {
+					problems.add(at + ": у " + table + " нет startingEquipment");
+				} else {
+					check(problems, at + ".startingEquipment", () -> checkStartingEquipment(record.get("startingEquipment")));
+				}
+			}
 			if (!payload) {
 				problems.add(at + ": нечего заливать");
 			}
 		}
 		return problems;
+	}
+
+	/** Те же правила, что у мастерской; в файле — уже хранимый вид, без отличий после нормализации. */
+	private static void checkStartingEquipment(JsonNode node) {
+		List<StartingEquipmentLine> lines = STRICT.readValue(STRICT.writeValueAsString(node), new TypeReference<>() {
+		});
+		if (lines == null || lines.isEmpty()) {
+			throw new IllegalArgumentException("нет строк снаряжения");
+		}
+		if (!lines.equals(StartingEquipmentLine.normalize(lines))) {
+			throw new IllegalArgumentException("снаряжение не в хранимом виде (лишние поля, пробелы или нулевые монеты)");
+		}
 	}
 
 	private static void check(List<String> problems, String at, Runnable parse) {
@@ -195,6 +217,10 @@ final class MechanicsData {
 		}
 		if (record.has("damage") && target.columns().contains("damage") && isEmptyJson(current.get("damage"))) {
 			next.put("damage", LENIENT.writeValueAsString(record.get("damage")));
+		}
+		if (record.has("startingEquipment") && target.columns().contains("starting_equipment")
+			&& isEmptyJson(current.get("starting_equipment"))) {
+			next.put("starting_equipment", LENIENT.writeValueAsString(record.get("startingEquipment")));
 		}
 		return next;
 	}

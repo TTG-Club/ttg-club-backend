@@ -25,7 +25,7 @@ import java.util.Objects;
 /**
  * Заливка механики листа персонажа из JSON-файла партии ({@code db/changelog/data/mechanics/*.json}).
  *
- * <p>Файл — {@code {"records": [{"table", "id", "name", "mechanics"?, "activeEffects"?, "damage"?}]}}.
+ * <p>Файл — {@code {"records": [{"table", "id", "name", "mechanics"?, "activeEffects"?, "damage"?, "startingEquipment"?}]}}.
  * Формат и правила проверки — {@link MechanicsData}; содержимое проверяет {@code MechanicsDataTest}
  * до того, как партия попадёт в базу.</p>
  *
@@ -33,7 +33,7 @@ import java.util.Objects;
  * <ul>
  * <li>{@code mechanics} сливается с текущей глубоко, и при совпадении ключа побеждает то, что уже в базе
  * (так к спасброскам класса из 0045 добавляются владения, а не заменяют их);</li>
- * <li>{@code active_effects} и {@code damage} пишутся, только если в базе их ещё нет.</li>
+ * <li>{@code active_effects}, {@code damage} и {@code starting_equipment} пишутся, только если в базе их ещё нет.</li>
  * </ul>
  *
  * <p>Запись сверяется по id И названию: на стенде, где id разошлись или запись переименована,
