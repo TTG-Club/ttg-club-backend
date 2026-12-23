@@ -109,6 +109,19 @@ class MechanicsJsonTest {
 	}
 
 	@Test
+	void raceGrantsInnateSpells() {
+		String json = """
+			{"spells":{"spellcastingAbility":"CHARISMA","spells":[\
+			{"url":"/spells/dancing_lights","name":"Танцующие огоньки"},\
+			{"url":"/spells/faerie_fire","name":"Огонь фей","requiredLevel":3}]}}""";
+
+		RaceMechanics mechanics = mapper.readValue(json, RaceMechanics.class);
+
+		assertEquals(3, mechanics.getSpells().getSpells().get(1).getRequiredLevel());
+		assertEquals(mapper.readTree(json), mapper.valueToTree(mechanics));
+	}
+
+	@Test
 	void workshopRequestAcceptsMechanicsAndEffects() {
 		ClassTraitSaveApi request = mapper.readValue("""
 			{"name":"Боевой стиль","level":1,"description":["Текст"],\
