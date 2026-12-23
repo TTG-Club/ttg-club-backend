@@ -5,6 +5,9 @@ import club.dnd5.portal.model.background.Background;
 import club.dnd5.portal.model.background.Personalization;
 import club.dnd5.portal.model.background.PersonalizationType;
 import club.dnd5.portal.model.book.Book;
+import club.dnd5.portal.model.classes.StartingEquipmentItem;
+import club.dnd5.portal.model.classes.StartingEquipmentLine;
+import club.dnd5.portal.model.classes.StartingEquipmentOption;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
@@ -51,6 +54,63 @@ class VttgBackgroundMapperTest {
 			.contains("<strong>Владение навыками:</strong> Проницательность, Религия")
 			.contains("<h3>Черта характера</h3>")
 			.contains("<td>Я цитирую молитвы.</td>");
+	}
+
+	private static StartingEquipmentLine line(StartingEquipmentOption... options) {
+		StartingEquipmentLine line = new StartingEquipmentLine();
+		line.setOptions(List.of(options));
+		return line;
+	}
+
+	private static StartingEquipmentOption option(String name, int quantity) {
+		StartingEquipmentItem item = new StartingEquipmentItem();
+		item.setKind(StartingEquipmentItem.KIND_ITEM);
+		item.setName(name);
+		item.setQuantity(quantity);
+		StartingEquipmentOption option = new StartingEquipmentOption();
+		option.setItems(List.of(item));
+		return option;
+	}
+
+	private List<?> equipment(StartingEquipmentLine... lines) {
+		Background background = new Background();
+		background.setName("Прислужник");
+		background.setEnglishName("Acolyte");
+		background.setBook(new Book("PHB"));
+		background.setEquipmentsText(List.of("Снаряжение текстом"));
+		background.setStartMoney(15);
+		background.setStartingEquipment(List.of(lines));
+		return (List<?>) mapper.toVttg(background).get("equipmentOptions");
+	}
+
+	@Test
+	void structuredEquipmentGoesAsItems() {
+		List<?> options = equipment(line(option("Облачение", 1)), line(option("Палочка благовоний", 5)));
+
+		assertThat(options).hasSize(1);
+		assertThat(asMap(options.get(0))).containsEntry("description", "Снаряжение текстом")
+			.containsEntry("coins", 15).containsEntry("coin", "GC")
+			.containsEntry("items", List.of(Map.of("name", "Облачение"), Map.of("name", "Палочка благовоний", "quantity", 5)));
+	}
+
+	@Test
+	void equipmentChoicesBecomeVariants() {
+		List<?> options = equipment(line(option("Облачение", 1)),
+			line(option("Молитвенник", 1), option("Молитвенный барабан", 1)));
+
+		assertThat(options).extracting(option -> asMap(option).get("description"))
+			.containsExactly("Облачение, Молитвенник, 15 зм", "Облачение, Молитвенный барабан, 15 зм");
+	}
+
+	@Test
+	void tooManyEquipmentVariantsStayInOneOption() {
+		StartingEquipmentLine choice = line(option("А", 1), option("Б", 2), option("В", 1));
+
+		List<?> options = equipment(choice, choice);
+
+		assertThat(options).hasSize(1);
+		assertThat(asMap(options.get(0)).get("items"))
+			.isEqualTo(List.of(Map.of("name", "А или 2 Б или В"), Map.of("name", "А или 2 Б или В")));
 	}
 
 	@Test
