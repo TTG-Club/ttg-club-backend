@@ -1,0 +1,18 @@
+# Механика листа персонажа: навык или инструмент одним выбором, компетентность в инструментах, языки вне справочника.
+# Данные — db/changelog/data/mechanics/0083-mixed-choices-tool-expertise.json, собраны
+# db/content/mechanics/gen_granted_proficiencies.py (решения — granted_proficiencies.txt). Заливка —
+# MechanicsDataChange: прежнее значение (previous) заменяется, если его не правили в мастерской.
+# Откат той же заливкой возвращает прежние значения.
+databaseChangeLog:
+  - changeSet:
+      id: 0083-mechanics-mixed-choices-tool-expertise
+      author: mechanics-data
+      changes:
+        - customChange:
+            class: club.dnd5.portal.config.liquibase.MechanicsDataChange
+            file: db/changelog/data/mechanics/0083-mixed-choices-tool-expertise.json
+      rollback:
+        - customChange:
+            class: club.dnd5.portal.config.liquibase.MechanicsDataChange
+            file: db/changelog/data/mechanics/0083-mixed-choices-tool-expertise.json
+            reverse: "true"

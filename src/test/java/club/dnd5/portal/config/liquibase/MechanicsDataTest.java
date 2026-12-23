@@ -153,4 +153,76 @@ class MechanicsDataTest {
 	void namesCompareLoosely() {
 		assertThat(MechanicsData.normalizeName("  Ёж  колючий ")).isEqualTo(MechanicsData.normalizeName("еж колючий"));
 	}
+
+	private static String planReplacing(String current) {
+		JsonNode record = JSON.readTree("""
+			{"table": "hero_class_feats", "id": 1, "name": "Дополнительные навыки",
+			 "previous": {"proficiencies": {"tools": [{"name": "Кости"}]}, "choices": [{"key": "skill", "count": 1}]},
+			 "mechanics": {"proficiencies": {"otherLanguages": ["Акван"]},
+			               "choices": [{"key": "skill", "count": 1, "types": ["SKILL", "LANGUAGE"]}]}}""");
+		java.util.Map<String, String> row = new java.util.HashMap<>();
+		row.put("mechanics", current);
+		String next = MechanicsData.plan(MechanicsData.TARGETS.get("hero_class_feats"), row, record).get("mechanics");
+		return next == null ? null : JSON.readTree(next).toString();
+	}
+
+	@Test
+	void planReplacesValuesOfPreviousBatch() {
+		String expected = "{\"proficiencies\":{\"skills\":[\"STEALTH\"],\"otherLanguages\":[\"Акван\"]},"
+			+ "\"choices\":[{\"key\":\"own\"},{\"key\":\"skill\",\"count\":1,\"types\":[\"SKILL\",\"LANGUAGE\"]}]}";
+		assertThat(planReplacing("""
+			{"proficiencies": {"tools": [{"name": "Кости"}], "skills": ["STEALTH"]},
+			 "choices": [{"key": "skill", "count": 1}, {"key": "own"}]}""")).isEqualTo(expected);
+		// прежней партии в базе нет или она уже заменена
+		assertThat(planReplacing(null)).contains("\"types\":[\"SKILL\",\"LANGUAGE\"]");
+		assertThat(planReplacing(expected)).isNull();
+	}
+
+	@Test
+	void planKeepsWorkshopEditsOfPreviousBatch() {
+		assertThat(planReplacing("""
+			{"proficiencies": {"tools": [{"name": "Карты"}]}, "choices": [{"key": "skill", "count": 2}]}"""))
+			.isEqualTo("{\"proficiencies\":{\"tools\":[{\"name\":\"Карты\"}],\"otherLanguages\":[\"Акван\"]},"
+				+ "\"choices\":[{\"key\":\"skill\",\"count\":2}]}");
+	}
+
+	@Test
+	void reversedRecordRestoresPreviousValues() {
+		JsonNode record = JSON.readTree("""
+			{"table": "options", "id": 1, "name": "Навигация",
+			 "previous": {"proficiencies": {"tools": [{"name": "Карты"}]}},
+			 "mechanics": {"proficiencies": {"toolExpertise": [{"name": "Карты"}]}}}""");
+		JsonNode added = JSON.readTree("""
+			{"table": "options", "id": 2, "name": "Руна огня",
+			 "mechanics": {"proficiencies": {"allToolsExpertise": true}}}""");
+
+		assertThat(rolledBack(record)).isEqualTo(record.get("previous").toString());
+		assertThat(rolledBack(added)).isNull();
+	}
+
+	private static String rolledBack(JsonNode record) {
+		java.util.Map<String, String> row = new java.util.HashMap<>();
+		row.put("mechanics", record.get("mechanics").toString());
+		java.util.Map<String, String> next = MechanicsData.plan(MechanicsData.TARGETS.get("options"), row,
+			MechanicsData.reversed(record));
+		assertThat(next).containsKey("mechanics");
+		return next.get("mechanics");
+	}
+
+	/** Changelog партии-замены разбирается Liquibase, и откат идёт той же заливкой в обратную сторону. */
+	@Test
+	void replacingBatchRollsBackInReverse() throws Exception {
+		String path = "db/changelog/changes/0083-mechanics-mixed-choices-tool-expertise.yaml";
+		liquibase.resource.ResourceAccessor resources = new liquibase.resource.ClassLoaderResourceAccessor();
+		liquibase.changelog.ChangeSet changeSet = liquibase.parser.ChangeLogParserFactory.getInstance()
+			.getParser(path, resources)
+			.parse(path, new liquibase.changelog.ChangeLogParameters(), resources)
+			.getChangeSets().get(0);
+
+		liquibase.change.custom.CustomChangeWrapper rollback =
+			(liquibase.change.custom.CustomChangeWrapper) changeSet.getRollback().getChanges().get(0);
+		assertThat(rollback.getClassName()).isEqualTo(MechanicsDataChange.class.getName());
+		assertThat(rollback.getParamValue("reverse")).isEqualTo("true");
+		assertThat(rollback.getParamValue("file")).endsWith("0083-mixed-choices-tool-expertise.json");
+	}
 }

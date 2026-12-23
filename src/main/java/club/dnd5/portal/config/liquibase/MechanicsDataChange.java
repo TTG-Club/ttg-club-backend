@@ -33,6 +33,8 @@ import java.util.Objects;
  * <ul>
  * <li>{@code mechanics} сливается с текущей глубоко, и при совпадении ключа побеждает то, что уже в базе
  * (так к спасброскам класса из 0045 добавляются владения, а не заменяют их);</li>
+ * <li>{@code previous} — значения прежней партии, которые эта заменяет: совпавшие с базой убираются
+ * перед слиянием, изменённые в мастерской остаются;</li>
  * <li>{@code active_effects}, {@code damage} и {@code starting_equipment} пишутся, только если в базе их ещё нет.</li>
  * </ul>
  *
@@ -46,6 +48,9 @@ public class MechanicsDataChange implements CustomTaskChange {
 
 	/** Путь файла партии в classpath. */
 	private String file;
+
+	/** {@code "true"} — откат партии с {@code previous}: новые значения заменяются прежними. */
+	private String reverse;
 
 	private ResourceAccessor resourceAccessor;
 	private int records;
@@ -63,7 +68,8 @@ public class MechanicsDataChange implements CustomTaskChange {
 				String table = record.path("table").asString();
 				int id = record.path("id").asInt();
 				String name = record.path("name").asString();
-				if (apply(connection, table, id, name, record)) {
+				if (apply(connection, table, id, name,
+					Boolean.parseBoolean(reverse) ? MechanicsData.reversed(record) : record)) {
 					updated++;
 				} else {
 					skipped++;

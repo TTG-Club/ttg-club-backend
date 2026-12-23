@@ -24,8 +24,10 @@ import java.util.stream.Collectors;
  *
  * <p>В редакции 2014 предыстория не даёт ни характеристик, ни черты: вместо черты у неё
  * своё умение («Убежище верующих»), которое уезжает полем {@code feature}. Владение
- * инструментами, языки и снаряжение на сайте записаны текстом — они остаются в описании,
- * а в дары уходит то, что на сайте задано справочником: навыки и названные языки.</p>
+ * инструментами и языки на сайте записаны текстом — они остаются в описании,
+ * а в дары уходит то, что на сайте задано справочником: навыки и названные языки.
+ * Снаряжение уходит вариантами с позициями ({@link VttgStartingEquipment}), а у записей без
+ * структурного снаряжения — текстом.</p>
  */
 @Component
 public class VttgBackgroundMapper {
@@ -81,6 +83,11 @@ public class VttgBackgroundMapper {
 
 	private List<Map<String, Object>> equipment(Background background) {
 		String equipment = Markup.toInlineHtml(background.getEquipmentsText());
+		List<Map<String, Object>> structured = VttgStartingEquipment.options(
+			background.getStartingEquipment(), background.getStartMoney(), VttgText.html(equipment));
+		if (!structured.isEmpty()) {
+			return structured;
+		}
 		if (VttgText.isBlank(equipment) && background.getStartMoney() <= 0) {
 			return Collections.emptyList();
 		}
