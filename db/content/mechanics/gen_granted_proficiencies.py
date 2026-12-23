@@ -6,9 +6,13 @@
 записи о владении говорится, а решения нет.
 
 Нет в справочнике (транспорт, диалекты, языки сеттингов): инструмент и оружие пишутся названием
-без url, язык — выбором из одного варианта, потому что LanguageType таких не знает.
+без url, язык — в otherLanguages, потому что LanguageType таких не знает.
 
     python -I gen_granted_proficiencies.py --cache <dir> --part abilities|origins|classes --out <файл партии>
+
+Партии 0079 и 0080 уже залиты, поэтому правка решений выпускается отдельной партией: --part changes
+сравнивает решения с --previous (залитые партии) и пишет только разницу — что было (previous) и что
+стало (mechanics).
 
 Рядом печатается changelog партии (--changelog <файл>): заливка и откат.
 """
@@ -25,10 +29,11 @@ from audit import Api  # noqa: E402
 DECISIONS = Path(__file__).with_name("granted_proficiencies.txt")
 TABLES = {"r": "race_features", "t": "traits", "b": "backgrounds",
           "c": "hero_class_traits", "a": "hero_class_feats", "o": "options"}
-PARTS = {"origins": "rtb", "classes": "cao"}
+PARTS = {"origins": "rtb", "classes": "cao", "changes": "rtbcao"}
 DESCRIPTIONS = {"abilities": "Повышения характеристик рас на выбор: +2 и +1 либо +1 к трём",
                 "origins": "Владения и языки рас, черт и предысторий",
-                "classes": "Владения, языки и компетентность умений и особенностей классов"}
+                "classes": "Владения, языки и компетентность умений и особенностей классов",
+                "changes": "Навык или инструмент одним выбором, компетентность в инструментах, языки вне справочника"}
 
 SKILLS = dict(zip(
     "ATH ACR SLE STE ARC HIS INV NAT REL ANI INS MED PER SUR DEC INT PRF PRS".split(),
@@ -61,8 +66,8 @@ TOOL_SLUGS = {name: f"{name}'s_tools" for name in
 
 CHOICES = {"s": ("skill", "SKILL"), "e": ("expertise", "SKILL"), "v": ("saving-throw", "SAVING_THROW"),
            "w": ("weapon", "WEAPON"), "t": ("tool", "TOOL"), "l": ("language", "LANGUAGE")}
-FIXED = re.compile(r"([svawtl]):(.+)$")
-CHOICE = re.compile(r'([sevwtl])(\d+)\(((?:"[^"]*"|[^()"])+)\)([!?]?)(?:@(\d+))?(?:~(.+))?$')
+FIXED = re.compile(r"([svawtlT]):(.+)$")
+CHOICE = re.compile(r'([sevwtl]+)(\d+)\(((?:"[^"]*"|[^()"])+)\)([!?+]?)(?:@(\d+))?(?:~(.+))?$')
 COMMA = re.compile(r",(?!_)")  # запятая внутри slug: crossbow,_light
 
 CANDIDATE = re.compile(
@@ -169,6 +174,8 @@ class Catalog:
     def options(self, kind: str, codes: list, where: str) -> list | None:
         if codes in (["*"], ["any"]):
             return None
+        if len(kind) > 1:
+            return [option for code in codes for option in self.options(self.kind_of(kind, code), [code], where)]
         if kind in "se":
             return [{"value": SKILLS[c], "name": SKILL_NAMES[c]} for c in codes]
         if kind == "v":
@@ -176,6 +183,15 @@ class Catalog:
         if kind == "l":
             return [language_option(c) for c in codes]
         return self.tool_options(codes, where) if kind == "t" else self.weapon_options(codes, where)
+
+    @staticmethod
+    def kind_of(kinds: str, code: str) -> str:
+        """Вид варианта смешанного выбора: навык и язык — по коду, остальное — инструмент или оружие."""
+        if code in SKILLS:
+            return next(k for k in kinds if k in "se")
+        if code in LANGUAGES:
+            return "l"
+        return next(k for k in kinds if k in "tw")
 
     def mechanics(self, spec: str, where: str) -> dict:
         granted, choices, keys = {}, [], {}
@@ -194,6 +210,10 @@ class Catalog:
                     granted["savingThrows"] = [SAVES[c][0] for c in codes]
                 elif kind == "a":
                     granted["armorCategories"] = [ARMOR[c] for c in codes]
+                elif kind == "T" and codes == ["*"]:
+                    granted["allToolsExpertise"] = True
+                elif kind == "T":
+                    granted["toolExpertise"] = [self.tool(c, where) for c in codes]
                 elif kind == "t":
                     granted.setdefault("tools", []).extend(self.tool(c, where) for c in codes)
                 elif kind == "w":
@@ -208,25 +228,27 @@ class Catalog:
                     known = [LANGUAGES[c][0] for c in codes if not c.startswith('"')]
                     if known:
                         granted["languages"] = known
-                    for code in codes:
-                        if code.startswith('"'):
-                            choices.append({"key": key("language", None), "type": "LANGUAGE", "label": "Язык",
-                                            "count": 1, "options": [language_option(code)]})
+                    other = [c.strip('"') for c in codes if c.startswith('"')]
+                    if other:
+                        granted["otherLanguages"] = other
                 continue
             match = CHOICE.match(token) or sys.exit(f"{where}: не разобрано «{token}»")
             kind, count, codes, flag, level, label = match.groups()
-            base, choice_type = CHOICES[kind]
+            base, choice_type = CHOICES[kind[0]]
             options = self.options(kind, COMMA.split(codes), where)
-            if options is not None and len(options) < int(count):
+            if len(kind) == 1 and options is not None and len(options) < int(count):
                 sys.exit(f"{where}: вариантов меньше, чем выбирают")
             choice = {"key": key(base, level), "type": choice_type, "count": int(count)}
+            if len(kind) > 1:
+                del choice["type"]
+                choice["types"] = [CHOICES[k][1] for k in kind]
             if label:
                 choice["label"] = label
             if level:
                 choice["requiredLevel"] = int(level)
             if options:
                 choice["options"] = options
-            if kind == "e":
+            if kind[0] == "e" or flag == "+":
                 choice["grants"] = "EXPERTISE"
                 if flag == "!":
                     choice["onlyIfProficient"] = True
@@ -270,6 +292,34 @@ def ability_records(catalog: Catalog) -> list:
         records[race["id"]] = {"table": "races", "id": race["id"], "name": race["name"]["rus"],
                                "mechanics": {"abilityBonusVariants": variants}}
     return [records[i] for i in sorted(records)]
+
+
+def changed(before: dict, after: dict) -> dict:
+    """Что из before не осталось прежним в after: виды владений и выборы (по key)."""
+    result = {}
+    kept = after.get("proficiencies", {})
+    if granted := {k: v for k, v in before.get("proficiencies", {}).items() if kept.get(k) != v}:
+        result["proficiencies"] = granted
+    if choices := [c for c in before.get("choices", []) if c not in after.get("choices", [])]:
+        result["choices"] = choices
+    return result
+
+
+def change_records(records: list, previous: list) -> list:
+    """Разница решений с залитыми партиями: previous — прежние значения, mechanics — новые."""
+    before = {(r["table"], r["id"]): r["mechanics"] for file in previous
+              for r in json.loads(file.read_text(encoding="utf-8"))["records"]}
+    if lost := set(before) - {(r["table"], r["id"]) for r in records}:
+        sys.exit(f"Решение убрано, а в партии было: {sorted(lost)}")
+    result = []
+    for record in records:
+        old, new = before.get((record["table"], record["id"]), {}), record["mechanics"]
+        if old == new:
+            continue
+        replaced = changed(old, new)
+        result.append({k: v for k, v in record.items() if k != "mechanics"}
+                      | ({"previous": replaced} if replaced else {}) | {"mechanics": changed(new, old)})
+    return result
 
 
 def rollback(records: list) -> list:
@@ -317,6 +367,16 @@ def changelog(name: str, records: list, description: str) -> str:
              "      author: mechanics-data", "      changes:", "        - customChange:",
              "            class: club.dnd5.portal.config.liquibase.MechanicsDataChange",
              f"            file: db/changelog/data/mechanics/{name}.json", "      rollback:"]
+    if any("previous" in r for r in records):
+        # откат меняет прежние и новые значения местами
+        return "\n".join(lines + [
+            "        - customChange:",
+            "            class: club.dnd5.portal.config.liquibase.MechanicsDataChange",
+            f"            file: db/changelog/data/mechanics/{name}.json",
+            '            reverse: "true"']).replace(
+            "# MechanicsDataChange: заполненное в мастерской не затирается. Откат убирает добавленное партией.",
+            "# MechanicsDataChange: прежнее значение (previous) заменяется, если его не правили в мастерской.\n"
+            "# Откат той же заливкой возвращает прежние значения.") + "\n"
     for statement in rollback(records):
         lines += ["        - sql:", "            splitStatements: false", "            sql: |-"]
         lines += ["              " + line for line in statement.splitlines()]
@@ -330,6 +390,7 @@ def main():
     parser.add_argument("--part", required=True, choices=DESCRIPTIONS)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--changelog", type=Path)
+    parser.add_argument("--previous", type=Path, nargs="*", default=[], help="залитые партии для --part changes")
     parser.add_argument("--delay", type=float, default=1.2)
     args = parser.parse_args()
     catalog = Catalog(Api(args.base, args.cache, False, args.delay))
@@ -358,6 +419,8 @@ def main():
                 continue
             records.append({"table": TABLES[i[0]], "id": int(i[1:]), "name": entries[i][0],
                             "mechanics": catalog.mechanics(value, i)})
+        if args.part == "changes":
+            records = change_records(records, args.previous)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text('{\n"description": "' + DESCRIPTIONS[args.part]
                         + '. Источник — gen_granted_proficiencies.py",\n"records": [\n'

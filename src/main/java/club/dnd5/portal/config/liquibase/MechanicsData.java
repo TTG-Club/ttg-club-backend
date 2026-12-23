@@ -102,6 +102,13 @@ final class MechanicsData {
 					check(problems, at + ".mechanics", () -> STRICT.treeToValue(record.get("mechanics"), target.mechanics()));
 				}
 			}
+			if (record.has("previous")) {
+				if (!target.columns().contains("mechanics") || !record.has("mechanics")) {
+					problems.add(at + ": previous заменяет mechanics прежней партии, а mechanics нет");
+				} else {
+					check(problems, at + ".previous", () -> STRICT.treeToValue(record.get("previous"), target.mechanics()));
+				}
+			}
 			if (record.has("activeEffects")) {
 				payload = true;
 				if (!target.columns().contains("active_effects")) {
@@ -196,7 +203,55 @@ final class MechanicsData {
 	}
 
 	/**
-	 * Что записать в строку: колонка -> новый jsonb. Пусто — менять нечего.
+	 * Убирает значения прежней партии, которые новая заменяет: объекты — по ключам, массивы элементов
+	 * с {@code key} — по элементам, остальное целиком. Значение, изменённое в мастерской, с прежним
+	 * не совпадает и остаётся. Опустевшие объекты и массивы убираются.
+	 *
+	 * @return остаток; {@code null}, если ничего не осталось
+	 */
+	static JsonNode withoutPrevious(JsonNode existing, JsonNode previous) {
+		if (existing == null || previous == null || existing.equals(previous)) {
+			return previous == null ? existing : null;
+		}
+		if (existing.isArray() && previous.isArray() && keyed(existing) && keyed(previous)) {
+			ArrayNode result = ((ArrayNode) existing).arrayNode();
+			for (JsonNode item : existing) {
+				boolean replaced = false;
+				for (JsonNode old : previous) {
+					replaced |= item.equals(old);
+				}
+				if (!replaced) {
+					result.add(item.deepCopy());
+				}
+			}
+			return result.isEmpty() ? null : result;
+		}
+		if (!existing.isObject() || !previous.isObject()) {
+			return existing;
+		}
+		ObjectNode result = ((ObjectNode) existing).deepCopy();
+		for (Map.Entry<String, JsonNode> entry : previous.properties()) {
+			JsonNode rest = withoutPrevious(result.get(entry.getKey()), entry.getValue());
+			if (rest == null) {
+				result.remove(entry.getKey());
+			} else {
+				result.set(entry.getKey(), rest);
+			}
+		}
+		return result.isEmpty() ? null : result;
+	}
+
+	/** Запись для отката: прежние и новые значения меняются местами. */
+	static JsonNode reversed(JsonNode record) {
+		ObjectNode result = ((ObjectNode) record).deepCopy();
+		JsonNode previous = record.get("previous");
+		result.set("mechanics", previous == null ? result.objectNode() : previous.deepCopy());
+		result.set("previous", record.path("mechanics").deepCopy());
+		return result;
+	}
+
+	/**
+	 * Что записать в строку: колонка -> новый jsonb ({@code null} — очистить). Пусто — менять нечего.
 	 *
 	 * @param current текущие значения jsonb-колонок строки (текстом, {@code null} — NULL)
 	 * @param record  запись партии
@@ -206,9 +261,13 @@ final class MechanicsData {
 		if (record.has("mechanics") && target.columns().contains("mechanics")) {
 			String raw = current.get("mechanics");
 			JsonNode existing = isEmptyJson(raw) ? null : LENIENT.readTree(raw);
-			JsonNode merged = mergeKeepingExisting(existing, record.get("mechanics"));
+			JsonNode merged = mergeKeepingExisting(withoutPrevious(existing, record.get("previous")), record.get("mechanics"));
 			if (!merged.equals(existing)) {
-				next.put("mechanics", LENIENT.writeValueAsString(merged));
+				if (!merged.isEmpty()) {
+					next.put("mechanics", LENIENT.writeValueAsString(merged));
+				} else if (existing != null) {
+					next.put("mechanics", null);
+				}
 			}
 		}
 		if (record.has("activeEffects") && target.columns().contains("active_effects")
