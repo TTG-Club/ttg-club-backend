@@ -1,0 +1,7 @@
+{
+  "description": "Эффекты особенностей «Оборона» и «Сражение вслепую», стёртые сохранением класса",
+  "records": [
+    {"table": "options", "id": 73, "name": "Оборона", "activeEffects": [{"id": "option-73", "name": "Оборона", "description": "", "disabled": false, "origin": "feature", "transfer": true, "duration": {"type": "permanent"}, "changes": [{"key": "armorClass", "mode": "add", "value": "1", "priority": 20, "condition": "self.armor === \"any\""}], "flags": []}]},
+    {"table": "options", "id": 130, "name": "Сражение вслепую", "activeEffects": [{"id": "option-130", "name": "Сражение вслепую", "description": "", "disabled": false, "origin": "feature", "transfer": true, "duration": {"type": "permanent"}, "changes": [{"key": "sense.blindsight", "mode": "upgrade", "value": "10", "priority": 20}], "flags": []}]}
+  ]
+}
