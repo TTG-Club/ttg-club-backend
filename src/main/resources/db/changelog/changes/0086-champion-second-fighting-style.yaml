@@ -1,0 +1,26 @@
+# Второй боевой стиль чемпиона (10 уровень): лист персонажа предлагает выбрать его из стилей воина.
+# Варианты — ссылки на раздел «Особенности классов», а не копия списка: тексты и механика стилей
+# правятся в «Боевом стиле» воина. Ключ с приставкой featureOptions: лист досинхронизирует и у уже
+# созданных чемпионов. Заливка — MechanicsDataChange: заполненное в мастерской не затирается.
+databaseChangeLog:
+  - changeSet:
+      id: 0086-champion-second-fighting-style
+      author: mechanics-data
+      changes:
+        - customChange:
+            class: club.dnd5.portal.config.liquibase.MechanicsDataChange
+            file: db/changelog/data/mechanics/0086-champion-second-fighting-style.json
+      rollback:
+        - sql:
+            splitStatements: false
+            sql: |-
+              update hero_class_feats t
+              set mechanics = nullif(
+                (t.mechanics - 'choices')
+                || coalesce((
+                  select jsonb_build_object('choices', jsonb_agg(c.item order by c.position))
+                  from jsonb_array_elements(t.mechanics -> 'choices') with ordinality c(item, position)
+                  where c.item ->> 'key' <> 'featureOptions:a130'
+                  having count(*) > 0), '{}'::jsonb), '{}'::jsonb)
+              where t.id = 130
+                and jsonb_typeof(t.mechanics -> 'choices') = 'array';
