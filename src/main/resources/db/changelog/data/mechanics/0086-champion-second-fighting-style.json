@@ -1,0 +1,18 @@
+{
+"description": "Второй боевой стиль чемпиона: выбор из стилей воина",
+"records": [
+{"table": "hero_class_feats", "id": 130, "name": "Дополнительный боевой стиль", "mechanics": {"choices": [{"key": "featureOptions:a130", "type": "OPTION", "label": "Боевые стили", "count": 1, "options": [
+  {"value": "/options/dueling", "name": "Дуэлянт"},
+  {"value": "/options/defense", "name": "Защита"},
+  {"value": "/options/protection", "name": "Оборона"},
+  {"value": "/options/interception", "name": "Перехват"},
+  {"value": "/options/superior_technique", "name": "Превосходная техника"},
+  {"value": "/options/great_weapon_fighting", "name": "Сражение большим оружием"},
+  {"value": "/options/blind_fighting", "name": "Сражение вслепую"},
+  {"value": "/options/unarmed_fighting", "name": "Сражение голыми руками"},
+  {"value": "/options/two-weapon_fighting", "name": "Сражение двумя оружиями"},
+  {"value": "/options/thrown_weapon_fighting", "name": "Сражение метательным оружием"},
+  {"value": "/options/archery", "name": "Стрельба"}
+]}]}}
+]
+}
