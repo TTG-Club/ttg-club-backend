@@ -106,4 +106,19 @@ public class ProficiencyGrant {
      */
     @Schema(description = "Языки", examples = {"DWARVISH", "ELVISH"})
     private Set<LanguageType> languages;
+
+    /**
+     * Языки, которых нет в {@link LanguageType}: диалекты и языки сеттингов («Акван», «Минотавров»).
+     * Лист показывает их рядом с остальными по названию.
+     */
+    @Schema(description = "Языки вне справочника, названием", examples = {"Акван", "Минотавров"})
+    private List<String> otherLanguages;
+
+    /** Инструменты, у которых бонус мастерства удваивается; владение ими выдаётся вместе с компетентностью. */
+    @Schema(description = "Владение и компетентность в инструментах")
+    private List<EntityRef> toolExpertise;
+
+    /** «Бонус мастерства удваивается для всех проверок с инструментами»: умение изобретателя 6-го уровня. */
+    @Schema(description = "Компетентность во всех инструментах, которыми персонаж владеет")
+    private Boolean allToolsExpertise;
 }

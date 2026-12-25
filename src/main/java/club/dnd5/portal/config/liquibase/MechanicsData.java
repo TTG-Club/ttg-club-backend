@@ -1,5 +1,6 @@
 package club.dnd5.portal.config.liquibase;
 
+import club.dnd5.portal.model.classes.StartingEquipmentLine;
 import club.dnd5.portal.model.effect.ActiveEffect;
 import club.dnd5.portal.model.mechanics.ClassMechanics;
 import club.dnd5.portal.model.mechanics.FeatMechanics;
@@ -43,7 +44,8 @@ final class MechanicsData {
 		Map.entry("options", new Target(FULL, ClassMechanics.class)),
 		Map.entry("races", new Target(FULL, RaceMechanics.class)),
 		Map.entry("race_features", new Target(FULL, RaceMechanics.class)),
-		Map.entry("backgrounds", new Target(FULL, FeatMechanics.class)),
+		Map.entry("backgrounds",
+			new Target(List.of("mechanics", "active_effects", "starting_equipment"), FeatMechanics.class)),
 		Map.entry("traits", new Target(FULL, FeatMechanics.class)),
 		Map.entry("artifactes", new Target(List.of("mechanics"), MagicItemMechanics.class)),
 		Map.entry("spells", new Target(List.of("damage"), null)));
@@ -100,6 +102,13 @@ final class MechanicsData {
 					check(problems, at + ".mechanics", () -> STRICT.treeToValue(record.get("mechanics"), target.mechanics()));
 				}
 			}
+			if (record.has("previous")) {
+				if (!target.columns().contains("mechanics") || !record.has("mechanics")) {
+					problems.add(at + ": previous заменяет mechanics прежней партии, а mechanics нет");
+				} else {
+					check(problems, at + ".previous", () -> STRICT.treeToValue(record.get("previous"), target.mechanics()));
+				}
+			}
 			if (record.has("activeEffects")) {
 				payload = true;
 				if (!target.columns().contains("active_effects")) {
@@ -124,11 +133,31 @@ final class MechanicsData {
 					});
 				}
 			}
+			if (record.has("startingEquipment")) {
+				payload = true;
+				if (!target.columns().contains("starting_equipment")) {
+					problems.add(at + ": у " + table + " нет startingEquipment");
+				} else {
+					check(problems, at + ".startingEquipment", () -> checkStartingEquipment(record.get("startingEquipment")));
+				}
+			}
 			if (!payload) {
 				problems.add(at + ": нечего заливать");
 			}
 		}
 		return problems;
+	}
+
+	/** Те же правила, что у мастерской; в файле — уже хранимый вид, без отличий после нормализации. */
+	private static void checkStartingEquipment(JsonNode node) {
+		List<StartingEquipmentLine> lines = STRICT.readValue(STRICT.writeValueAsString(node), new TypeReference<>() {
+		});
+		if (lines == null || lines.isEmpty()) {
+			throw new IllegalArgumentException("нет строк снаряжения");
+		}
+		if (!lines.equals(StartingEquipmentLine.normalize(lines))) {
+			throw new IllegalArgumentException("снаряжение не в хранимом виде (лишние поля, пробелы или нулевые монеты)");
+		}
 	}
 
 	private static void check(List<String> problems, String at, Runnable parse) {
@@ -174,7 +203,55 @@ final class MechanicsData {
 	}
 
 	/**
-	 * Что записать в строку: колонка -> новый jsonb. Пусто — менять нечего.
+	 * Убирает значения прежней партии, которые новая заменяет: объекты — по ключам, массивы элементов
+	 * с {@code key} — по элементам, остальное целиком. Значение, изменённое в мастерской, с прежним
+	 * не совпадает и остаётся. Опустевшие объекты и массивы убираются.
+	 *
+	 * @return остаток; {@code null}, если ничего не осталось
+	 */
+	static JsonNode withoutPrevious(JsonNode existing, JsonNode previous) {
+		if (existing == null || previous == null || existing.equals(previous)) {
+			return previous == null ? existing : null;
+		}
+		if (existing.isArray() && previous.isArray() && keyed(existing) && keyed(previous)) {
+			ArrayNode result = ((ArrayNode) existing).arrayNode();
+			for (JsonNode item : existing) {
+				boolean replaced = false;
+				for (JsonNode old : previous) {
+					replaced |= item.equals(old);
+				}
+				if (!replaced) {
+					result.add(item.deepCopy());
+				}
+			}
+			return result.isEmpty() ? null : result;
+		}
+		if (!existing.isObject() || !previous.isObject()) {
+			return existing;
+		}
+		ObjectNode result = ((ObjectNode) existing).deepCopy();
+		for (Map.Entry<String, JsonNode> entry : previous.properties()) {
+			JsonNode rest = withoutPrevious(result.get(entry.getKey()), entry.getValue());
+			if (rest == null) {
+				result.remove(entry.getKey());
+			} else {
+				result.set(entry.getKey(), rest);
+			}
+		}
+		return result.isEmpty() ? null : result;
+	}
+
+	/** Запись для отката: прежние и новые значения меняются местами. */
+	static JsonNode reversed(JsonNode record) {
+		ObjectNode result = ((ObjectNode) record).deepCopy();
+		JsonNode previous = record.get("previous");
+		result.set("mechanics", previous == null ? result.objectNode() : previous.deepCopy());
+		result.set("previous", record.path("mechanics").deepCopy());
+		return result;
+	}
+
+	/**
+	 * Что записать в строку: колонка -> новый jsonb ({@code null} — очистить). Пусто — менять нечего.
 	 *
 	 * @param current текущие значения jsonb-колонок строки (текстом, {@code null} — NULL)
 	 * @param record  запись партии
@@ -184,9 +261,13 @@ final class MechanicsData {
 		if (record.has("mechanics") && target.columns().contains("mechanics")) {
 			String raw = current.get("mechanics");
 			JsonNode existing = isEmptyJson(raw) ? null : LENIENT.readTree(raw);
-			JsonNode merged = mergeKeepingExisting(existing, record.get("mechanics"));
+			JsonNode merged = mergeKeepingExisting(withoutPrevious(existing, record.get("previous")), record.get("mechanics"));
 			if (!merged.equals(existing)) {
-				next.put("mechanics", LENIENT.writeValueAsString(merged));
+				if (!merged.isEmpty()) {
+					next.put("mechanics", LENIENT.writeValueAsString(merged));
+				} else if (existing != null) {
+					next.put("mechanics", null);
+				}
 			}
 		}
 		if (record.has("activeEffects") && target.columns().contains("active_effects")
@@ -195,6 +276,10 @@ final class MechanicsData {
 		}
 		if (record.has("damage") && target.columns().contains("damage") && isEmptyJson(current.get("damage"))) {
 			next.put("damage", LENIENT.writeValueAsString(record.get("damage")));
+		}
+		if (record.has("startingEquipment") && target.columns().contains("starting_equipment")
+			&& isEmptyJson(current.get("starting_equipment"))) {
+			next.put("starting_equipment", LENIENT.writeValueAsString(record.get("startingEquipment")));
 		}
 		return next;
 	}

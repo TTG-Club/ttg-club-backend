@@ -1,0 +1,23 @@
+# Механика листа персонажа: возврат эффектов «Обороны» и «Сражения вслепую» из партии 0067.
+# Их стёрло сохранение класса: вариант умения хранится в самом умении (option_lists), раздел
+# «Особенности классов» — копия, а партия записала эффекты только в копию. Чтобы это не
+# повторилось, 0082 переносит механику вариантов и в умения.
+databaseChangeLog:
+  - changeSet:
+      id: 0081-mechanics-option-effects-restore
+      author: mechanics-data
+      changes:
+        - customChange:
+            class: club.dnd5.portal.config.liquibase.MechanicsDataChange
+            file: db/changelog/data/mechanics/0081-option-effects-restore.json
+      rollback:
+        - sql:
+            splitStatements: false
+            sql: |-
+              update options t
+              set active_effects = null
+              from (values
+                (73, '[{"id":"option-73","name":"Оборона","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"armorClass","mode":"add","value":"1","priority":20,"condition":"self.armor === \"any\""}],"flags":[]}]'::jsonb),
+                (130, '[{"id":"option-130","name":"Сражение вслепую","description":"","disabled":false,"origin":"feature","transfer":true,"duration":{"type":"permanent"},"changes":[{"key":"sense.blindsight","mode":"upgrade","value":"10","priority":20}],"flags":[]}]'::jsonb)
+              ) as b(id, effects)
+              where t.id = b.id and t.active_effects = b.effects

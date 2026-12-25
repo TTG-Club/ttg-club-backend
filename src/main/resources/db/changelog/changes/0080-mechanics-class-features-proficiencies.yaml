@@ -1,0 +1,328 @@
+# Механика листа персонажа: владения, языки и компетентность умений и особенностей классов.
+# Данные — db/changelog/data/mechanics/0080-class-features-proficiencies.json, собраны
+# db/content/mechanics/gen_granted_proficiencies.py (решения — granted_proficiencies.txt). Заливка —
+# MechanicsDataChange: заполненное в мастерской не затирается. Откат убирает добавленное партией.
+databaseChangeLog:
+  - changeSet:
+      id: 0080-mechanics-class-features-proficiencies
+      author: mechanics-data
+      changes:
+        - customChange:
+            class: club.dnd5.portal.config.liquibase.MechanicsDataChange
+            file: db/changelog/data/mechanics/0080-class-features-proficiencies.json
+      rollback:
+        - sql:
+            splitStatements: false
+            sql: |-
+              update hero_class_traits t
+              set mechanics = nullif(
+                (t.mechanics - 'proficiencies' - 'choices')
+                || coalesce((
+                  select jsonb_build_object('proficiencies', jsonb_object_agg(p.key, p.value))
+                  from jsonb_each(t.mechanics -> 'proficiencies') p
+                  where b.granted -> p.key is distinct from p.value
+                  having count(*) > 0), '{}'::jsonb)
+                || coalesce((
+                  select jsonb_build_object('choices', jsonb_agg(c.item order by c.position))
+                  from jsonb_array_elements(t.mechanics -> 'choices') with ordinality c(item, position)
+                  where not jsonb_exists(b.keys, c.item ->> 'key')
+                  having count(*) > 0), '{}'::jsonb), '{}'::jsonb)
+              from (values
+                (5, '{}'::jsonb, '["expertise-at-3","expertise-at-10"]'::jsonb),
+                (17, '{"languages":["DRUIDIC"]}'::jsonb, '[]'::jsonb),
+                (51, '{}'::jsonb, '["language","language-at-6","language-at-14"]'::jsonb),
+                (106, '{"savingThrows":["STRENGTH","DEXTERITY","CONSTITUTION","INTELLIGENCE","WISDOM","CHARISMA"]}'::jsonb, '[]'::jsonb),
+                (110, '{}'::jsonb, '["expertise","expertise-at-6"]'::jsonb),
+                (112, '{"languages":["THIEVES"]}'::jsonb, '[]'::jsonb),
+                (120, '{"savingThrows":["WISDOM"]}'::jsonb, '[]'::jsonb),
+                (285, '{}'::jsonb, '["skill-at-3"]'::jsonb),
+                (299, '{}'::jsonb, '["skill-at-10"]'::jsonb),
+                (329, '{}'::jsonb, '["expertise","language"]'::jsonb),
+                (337, '{}'::jsonb, '["saving-throw","skill"]'::jsonb),
+                (351, '{}'::jsonb, '["saving-throw","skill"]'::jsonb),
+                (362, '{}'::jsonb, '["expertise"]'::jsonb),
+                (363, '{}'::jsonb, '["expertise"]'::jsonb),
+                (376, '{}'::jsonb, '["saving-throw"]'::jsonb),
+                (377, '{}'::jsonb, '["saving-throw","skill"]'::jsonb),
+                (457, '{}'::jsonb, '["skill"]'::jsonb),
+                (462, '{"savingThrows":["CHARISMA"]}'::jsonb, '[]'::jsonb),
+                (575, '{"savingThrows":["CONSTITUTION"]}'::jsonb, '[]'::jsonb),
+                (599, '{"savingThrows":["DEXTERITY"]}'::jsonb, '[]'::jsonb),
+                (611, '{"armorCategories":["HEAVY"]}'::jsonb, '["skill"]'::jsonb),
+                (657, '{}'::jsonb, '["skill","skill-at-6","skill-at-10","skill-at-15","skill-at-18"]'::jsonb),
+                (659, '{"languages":["THIEVES"]}'::jsonb, '[]'::jsonb),
+                (698, '{"tools":[{"url":"/items/herbalism_kit","name":"Набор травника"}]}'::jsonb, '[]'::jsonb),
+                (699, '{}'::jsonb, '["expertise","language","expertise-at-9","language-at-9"]'::jsonb)
+              ) b(id, granted, keys)
+              where t.id = b.id and t.mechanics is not null
+        - sql:
+            splitStatements: false
+            sql: |-
+              update hero_class_feats t
+              set mechanics = nullif(
+                (t.mechanics - 'proficiencies' - 'choices')
+                || coalesce((
+                  select jsonb_build_object('proficiencies', jsonb_object_agg(p.key, p.value))
+                  from jsonb_each(t.mechanics -> 'proficiencies') p
+                  where b.granted -> p.key is distinct from p.value
+                  having count(*) > 0), '{}'::jsonb)
+                || coalesce((
+                  select jsonb_build_object('choices', jsonb_agg(c.item order by c.position))
+                  from jsonb_array_elements(t.mechanics -> 'choices') with ordinality c(item, position)
+                  where not jsonb_exists(b.keys, c.item ->> 'key')
+                  having count(*) > 0), '{}'::jsonb), '{}'::jsonb)
+              from (values
+                (23, '{"armorCategories":["MEDIUM","SHIELD"],"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '[]'::jsonb),
+                (32, '{"armorCategories":["MEDIUM"],"weapons":[{"url":"/weapons/scimitar","name":"Скимитар"}]}'::jsonb, '[]'::jsonb),
+                (44, '{"armorCategories":["HEAVY"],"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '[]'::jsonb),
+                (50, '{"armorCategories":["HEAVY"],"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '[]'::jsonb),
+                (56, '{"armorCategories":["HEAVY"]}'::jsonb, '[]'::jsonb),
+                (62, '{}'::jsonb, '["language","expertise"]'::jsonb),
+                (72, '{}'::jsonb, '["skill"]'::jsonb),
+                (73, '{"armorCategories":["HEAVY"]}'::jsonb, '[]'::jsonb),
+                (84, '{"armorCategories":["HEAVY"],"tools":[{"url":"/items/smith''s_tools","name":"Инструменты кузнеца"}]}'::jsonb, '[]'::jsonb),
+                (107, '{"languages":["SYLVAN"]}'::jsonb, '[]'::jsonb),
+                (117, '{}'::jsonb, '["tool"]'::jsonb),
+                (133, '{}'::jsonb, '["skill"]'::jsonb),
+                (140, '{}'::jsonb, '["skill"]'::jsonb),
+                (146, '{}'::jsonb, '["skill"]'::jsonb),
+                (148, '{"savingThrows":["WISDOM"]}'::jsonb, '[]'::jsonb),
+                (165, '{"skills":["PERFORMANCE"],"tools":[{"url":"/items/brewer''s_supplies","name":"Инструменты пивовара"}]}'::jsonb, '[]'::jsonb),
+                (221, '{"savingThrows":["WISDOM"]}'::jsonb, '[]'::jsonb),
+                (235, '{"tools":[{"url":"/items/disguise_kit","name":"Набор для грима"},{"url":"/items/poisoner''s_kit","name":"Инструменты отравителя"}]}'::jsonb, '[]'::jsonb),
+                (250, '{"tools":[{"url":"/items/disguise_kit","name":"Набор для грима"},{"url":"/items/forgery_kit","name":"Набор для фальсификации"}]}'::jsonb, '["tool","language"]'::jsonb),
+                (256, '{}'::jsonb, '["expertise"]'::jsonb),
+                (266, '{"languages":["DRACONIC"]}'::jsonb, '[]'::jsonb),
+                (286, '{"languages":["PRIMORDIAL"]}'::jsonb, '[]'::jsonb),
+                (337, '{"armorCategories":["MEDIUM","SHIELD"],"skills":["NATURE"]}'::jsonb, '[]'::jsonb),
+                (366, '{"armorCategories":["MEDIUM","SHIELD"],"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '[]'::jsonb),
+                (383, '{"tools":[{"url":"/items/thieves''_tools","name":"Воровские инструменты"}]}'::jsonb, '[]'::jsonb),
+                (388, '{"armorCategories":["MEDIUM"]}'::jsonb, '["tool"]'::jsonb),
+                (395, '{}'::jsonb, '["skill"]'::jsonb),
+                (405, '{}'::jsonb, '["language"]'::jsonb),
+                (421, '{"skills":["ARCANA","RELIGION"]}'::jsonb, '[]'::jsonb),
+                (425, '{"armorCategories":["LIGHT"],"skills":["PERCEPTION"]}'::jsonb, '["weapon"]'::jsonb),
+                (430, '{"languages":["SYLVAN"],"skills":["NATURE"]}'::jsonb, '[]'::jsonb),
+                (433, '{"languages":["DRUIDIC"]}'::jsonb, '[]'::jsonb),
+                (445, '{"skills":["ARCANA"]}'::jsonb, '[]'::jsonb),
+                (457, '{}'::jsonb, '["expertise"]'::jsonb),
+                (476, '{"armorCategories":["LIGHT"],"skills":["PERFORMANCE"]}'::jsonb, '["weapon"]'::jsonb),
+                (503, '{"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '[]'::jsonb),
+                (510, '{"tools":[{"url":"/items/cartographer''s_tools","name":"Инструменты картографа"}],"skills":["HISTORY"],"weapons":[{"url":"/weapons/whip","name":"Кнут"}]}'::jsonb, '["language"]'::jsonb),
+                (515, '{}'::jsonb, '["tool"]'::jsonb),
+                (521, '{"skills":["ACROBATICS"],"tools":[{"url":"/items/poisoner''s_kit","name":"Инструменты отравителя"}]}'::jsonb, '[]'::jsonb),
+                (524, '{}'::jsonb, '["skill"]'::jsonb),
+                (534, '{"tools":[{"url":"/items/disguise_kit","name":"Набор для грима"}]}'::jsonb, '["skill"]'::jsonb),
+                (549, '{"skills":["SURVIVAL"]}'::jsonb, '[]'::jsonb),
+                (553, '{"skills":["ATHLETICS"]}'::jsonb, '[]'::jsonb),
+                (561, '{"weapons":[{"name":"Импровизированное оружие"}]}'::jsonb, '[]'::jsonb),
+                (584, '{"skills":["PERFORMANCE"]}'::jsonb, '["tool"]'::jsonb),
+                (616, '{"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '[]'::jsonb),
+                (617, '{"tools":[{"url":"/items/smith''s_tools","name":"Инструменты кузнеца"}]}'::jsonb, '[]'::jsonb),
+                (622, '{"tools":[{"url":"/items/woodcarver''s_tools","name":"Инструменты резчика по дереву"}]}'::jsonb, '[]'::jsonb),
+                (628, '{"tools":[{"url":"/items/alchemist''s_supplies","name":"Инструменты алхимика"}]}'::jsonb, '[]'::jsonb),
+                (640, '{"tools":[{"url":"/items/thieves''_tools","name":"Воровские инструменты"}],"skills":["SLEIGHT_OF_HAND"]}'::jsonb, '["skill"]'::jsonb),
+                (644, '{"tools":[{"url":"/items/calligrapher''s_supplies","name":"Инструменты каллиграфа"}]}'::jsonb, '["language"]'::jsonb),
+                (667, '{"armorCategories":["HEAVY"]}'::jsonb, '["skill"]'::jsonb),
+                (674, '{}'::jsonb, '["skill"]'::jsonb),
+                (681, '{"armorCategories":["HEAVY"],"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '[]'::jsonb),
+                (707, '{"tools":[{"url":"/items/smith''s_tools","name":"Инструменты кузнеца"}],"languages":["GIANT"]}'::jsonb, '[]'::jsonb),
+                (713, '{"skills":["INSIGHT","MEDICINE"],"tools":[{"url":"/items/herbalism_kit","name":"Набор травника"}]}'::jsonb, '[]'::jsonb),
+                (723, '{"armorCategories":["LIGHT"],"skills":["PERFORMANCE"]}'::jsonb, '["weapon"]'::jsonb),
+                (748, '{}'::jsonb, '["skill"]'::jsonb),
+                (818, '{"weapons":[{"name":"Импровизированное оружие"}]}'::jsonb, '[]'::jsonb),
+                (830, '{"armorCategories":["LIGHT"]}'::jsonb, '["skill","language"]'::jsonb),
+                (854, '{"tools":[{"url":"/items/thieves''_tools","name":"Воровские инструменты"}]}'::jsonb, '["skill"]'::jsonb),
+                (902, '{"tools":[{"url":"/items/tinker''s_tools","name":"Инструменты жестянщика (ремонтный)"}]}'::jsonb, '[]'::jsonb),
+                (925, '{"skills":["ATHLETICS"]}'::jsonb, '[]'::jsonb),
+                (931, '{"armorCategories":["MEDIUM"]}'::jsonb, '[]'::jsonb),
+                (933, '{"skills":["PERCEPTION"]}'::jsonb, '[]'::jsonb),
+                (939, '{"armorCategories":["SHIELD"]}'::jsonb, '[]'::jsonb),
+                (963, '{"armorCategories":["SHIELD"]}'::jsonb, '[]'::jsonb),
+                (984, '{"armorCategories":["HEAVY"],"tools":[{"name":"Инструменты часовщика"}]}'::jsonb, '[]'::jsonb),
+                (1003, '{}'::jsonb, '["weapon","weapon-2","tool"]'::jsonb),
+                (1019, '{"armorCategories":["HEAVY"],"tools":[{"url":"/items/smith''s_tools","name":"Инструменты кузнеца"}]}'::jsonb, '[]'::jsonb),
+                (1021, '{}'::jsonb, '["expertise"]'::jsonb),
+                (1035, '{"tools":[{"url":"/items/smith''s_tools","name":"Инструменты кузнеца"}]}'::jsonb, '[]'::jsonb),
+                (1036, '{"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '[]'::jsonb),
+                (1054, '{}'::jsonb, '["language"]'::jsonb),
+                (1060, '{}'::jsonb, '["language"]'::jsonb),
+                (1082, '{"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '[]'::jsonb),
+                (1095, '{"skills":["INTIMIDATION"]}'::jsonb, '[]'::jsonb),
+                (1101, '{}'::jsonb, '["language","skill","language-at-11","skill-at-11","language-at-17","skill-at-17"]'::jsonb),
+                (1120, '{"languages":["GIANT"]}'::jsonb, '[]'::jsonb),
+                (1138, '{}'::jsonb, '["tool"]'::jsonb),
+                (1149, '{"skills":["ANIMAL_HANDLING"]}'::jsonb, '[]'::jsonb),
+                (1166, '{"skills":["PERFORMANCE","PERSUASION"]}'::jsonb, '[]'::jsonb),
+                (1176, '{"skills":["STEALTH"]}'::jsonb, '[]'::jsonb),
+                (1188, '{"tools":[{"url":"/items/alchemist''s_supplies","name":"Инструменты алхимика"}]}'::jsonb, '[]'::jsonb),
+                (1194, '{}'::jsonb, '["skill-at-13"]'::jsonb),
+                (1208, '{"skills":["ACROBATICS","ATHLETICS"]}'::jsonb, '["tool"]'::jsonb),
+                (1212, '{}'::jsonb, '["skill","language"]'::jsonb),
+                (1217, '{"tools":[{"url":"/items/brewer''s_supplies","name":"Инструменты пивовара"}]}'::jsonb, '["skill"]'::jsonb),
+                (1222, '{"skills":["ACROBATICS","STEALTH"]}'::jsonb, '[]'::jsonb),
+                (1227, '{}'::jsonb, '["tool"]'::jsonb),
+                (1228, '{"armorCategories":["HEAVY"]}'::jsonb, '[]'::jsonb),
+                (1233, '{}'::jsonb, '["skill"]'::jsonb),
+                (1238, '{}'::jsonb, '["expertise"]'::jsonb),
+                (1243, '{"skills":["SURVIVAL"],"tools":[{"url":"/items/cook''s_utensils","name":"Инструменты повара"}]}'::jsonb, '[]'::jsonb),
+                (1244, '{"armorCategories":["HEAVY"]}'::jsonb, '[]'::jsonb),
+                (1249, '{"weapons":[{"url":"/weapons/longbow","name":"Длинный лук"},{"url":"/weapons/crossbow,_heavy","name":"Арбалет, тяжёлый"}],"skills":["NATURE","SURVIVAL"]}'::jsonb, '[]'::jsonb),
+                (1254, '{"armorCategories":["HEAVY"],"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '[]'::jsonb),
+                (1259, '{"skills":["SURVIVAL"],"languages":["ABYSSAL"]}'::jsonb, '["language"]'::jsonb),
+                (1264, '{"skills":["PERCEPTION","STEALTH"]}'::jsonb, '[]'::jsonb),
+                (1269, '{}'::jsonb, '["skill"]'::jsonb),
+                (1270, '{}'::jsonb, '["language"]'::jsonb),
+                (1275, '{"skills":["SURVIVAL"],"weapons":[{"url":"/weapons/trident","name":"Трезубец"},{"url":"/weapons/net","name":"Сеть"}]}'::jsonb, '["language"]'::jsonb),
+                (1280, '{"skills":["HISTORY","INSIGHT"]}'::jsonb, '["language"]'::jsonb),
+                (1285, '{"skills":["ACROBATICS","INSIGHT"]}'::jsonb, '[]'::jsonb),
+                (1290, '{}'::jsonb, '["skill"]'::jsonb),
+                (1291, '{"tools":[{"url":"/items/cartographer''s_tools","name":"Инструменты картографа"}]}'::jsonb, '["language"]'::jsonb),
+                (1296, '{"skills":["ARCANA","INTIMIDATION"]}'::jsonb, '[]'::jsonb),
+                (1297, '{"tools":[{"url":"/items/navigator''s_tools","name":"Инструменты навигатора"}]}'::jsonb, '[]'::jsonb),
+                (1306, '{"languages":["ABYSSAL"]}'::jsonb, '[]'::jsonb),
+                (1316, '{"languages":["PRIMORDIAL"]}'::jsonb, '[]'::jsonb),
+                (1329, '{"languages":["Celestial"]}'::jsonb, '[]'::jsonb),
+                (1333, '{"tools":[{"url":"/items/jeweler''s_tools","name":"Инструменты ювелира"}]}'::jsonb, '[]'::jsonb),
+                (1378, '{}'::jsonb, '["tool"]'::jsonb),
+                (1400, '{}'::jsonb, '["skill"]'::jsonb),
+                (1404, '{"savingThrows":["DEXTERITY"]}'::jsonb, '[]'::jsonb),
+                (1405, '{"armorCategories":["HEAVY"]}'::jsonb, '[]'::jsonb),
+                (1411, '{"armorCategories":["HEAVY"]}'::jsonb, '[]'::jsonb),
+                (1412, '{}'::jsonb, '["skill"]'::jsonb),
+                (1422, '{"armorCategories":["HEAVY"],"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '[]'::jsonb),
+                (1429, '{}'::jsonb, '["skill","tool"]'::jsonb),
+                (1438, '{"weaponCategories":["WAR_MELE","WAR_RANGED"],"armorCategories":["SHIELD"]}'::jsonb, '[]'::jsonb),
+                (1440, '{}'::jsonb, '["skill","tool","language"]'::jsonb),
+                (1446, '{}'::jsonb, '["skill"]'::jsonb),
+                (1452, '{"armorCategories":["HEAVY"],"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '[]'::jsonb),
+                (1464, '{"skills":["INTIMIDATION"]}'::jsonb, '[]'::jsonb),
+                (1474, '{"tools":[{"url":"/items/alchemist''s_supplies","name":"Инструменты алхимика"}]}'::jsonb, '[]'::jsonb),
+                (1484, '{}'::jsonb, '["skill"]'::jsonb),
+                (1502, '{"tools":[{"url":"/items/poisoner''s_kit","name":"Инструменты отравителя"}]}'::jsonb, '[]'::jsonb),
+                (1508, '{"savingThrows":["CONSTITUTION"]}'::jsonb, '[]'::jsonb),
+                (1515, '{"savingThrows":["CONSTITUTION"]}'::jsonb, '[]'::jsonb),
+                (1544, '{"skills":["MEDICINE"],"tools":[{"url":"/items/alchemist''s_supplies","name":"Инструменты алхимика"},{"url":"/items/herbalism_kit","name":"Набор травника"}]}'::jsonb, '[]'::jsonb),
+                (1564, '{"skills":["DECEPTION","PERSUASION"]}'::jsonb, '[]'::jsonb),
+                (1569, '{"skills":["MEDICINE"]}'::jsonb, '[]'::jsonb),
+                (1594, '{"armorCategories":["SHIELD"]}'::jsonb, '["skill"]'::jsonb),
+                (1604, '{"weapons":[{"url":"/weapons/crossbow,_hand","name":"Арбалет, ручной"},{"url":"/weapons/crossbow,_heavy","name":"Арбалет, тяжёлый"}]}'::jsonb, '[]'::jsonb),
+                (1609, '{"tools":[{"url":"/items/brewer''s_supplies","name":"Инструменты пивовара"}]}'::jsonb, '[]'::jsonb),
+                (1612, '{"armorCategories":["MEDIUM","SHIELD"]}'::jsonb, '[]'::jsonb),
+                (1622, '{}'::jsonb, '["skill"]'::jsonb),
+                (1626, '{"armorCategories":["MEDIUM"],"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '[]'::jsonb),
+                (1632, '{}'::jsonb, '["skill"]'::jsonb),
+                (1645, '{}'::jsonb, '["skill"]'::jsonb),
+                (1656, '{}'::jsonb, '["expertise"]'::jsonb),
+                (1661, '{}'::jsonb, '["expertise"]'::jsonb),
+                (1666, '{}'::jsonb, '["expertise"]'::jsonb),
+                (1669, '{"languages":["THIEVES"]}'::jsonb, '[]'::jsonb),
+                (1672, '{"armorCategories":["MEDIUM","SHIELD"]}'::jsonb, '["expertise"]'::jsonb),
+                (1677, '{"tools":[{"url":"/items/herbalism_kit","name":"Набор травника"}]}'::jsonb, '["expertise"]'::jsonb),
+                (1701, '{"armorCategories":["MEDIUM"],"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '[]'::jsonb),
+                (1722, '{"languages":["GIANT"]}'::jsonb, '[]'::jsonb),
+                (1727, '{"tools":[{"url":"/items/cook''s_utensils","name":"Инструменты повара"}]}'::jsonb, '["expertise"]'::jsonb),
+                (1732, '{}'::jsonb, '["expertise"]'::jsonb),
+                (1737, '{}'::jsonb, '["expertise"]'::jsonb),
+                (1742, '{"tools":[{"url":"/items/calligrapher''s_supplies","name":"Инструменты каллиграфа"}]}'::jsonb, '["expertise","language"]'::jsonb),
+                (1757, '{"savingThrows":["DEXTERITY"]}'::jsonb, '[]'::jsonb),
+                (1767, '{"languages":["DRACONIC"]}'::jsonb, '[]'::jsonb),
+                (1771, '{"armorCategories":["HEAVY"]}'::jsonb, '[]'::jsonb),
+                (1787, '{}'::jsonb, '["skill"]'::jsonb),
+                (1806, '{}'::jsonb, '["weapon"]'::jsonb),
+                (1829, '{"skills":["ATHLETICS"]}'::jsonb, '[]'::jsonb),
+                (1834, '{}'::jsonb, '["skill"]'::jsonb),
+                (1847, '{"skills":["HISTORY"]}'::jsonb, '[]'::jsonb),
+                (1852, '{}'::jsonb, '["language","skill"]'::jsonb),
+                (1859, '{}'::jsonb, '["language","skill"]'::jsonb),
+                (1861, '{"savingThrows":["WISDOM"]}'::jsonb, '[]'::jsonb),
+                (1866, '{"languages":["GIANT"],"tools":[{"url":"/items/mason''s_tools","name":"Инструменты каменщика"}]}'::jsonb, '[]'::jsonb),
+                (1882, '{"languages":["SYLVAN"],"skills":["NATURE"]}'::jsonb, '[]'::jsonb),
+                (1914, '{"skills":["PERFORMANCE"],"weapons":[{"name":"Импровизированное оружие"}],"tools":[{"url":"/items/brewer''s_supplies","name":"Инструменты пивовара"}]}'::jsonb, '[]'::jsonb),
+                (1931, '{"languages":["DRACONIC"]}'::jsonb, '[]'::jsonb),
+                (1937, '{}'::jsonb, '["weapon"]'::jsonb),
+                (1942, '{"skills":["INSIGHT","MEDICINE"],"tools":[{"url":"/items/herbalism_kit","name":"Набор травника"}]}'::jsonb, '[]'::jsonb),
+                (1956, '{"skills":["INTIMIDATION"],"languages":["THIEVES"]}'::jsonb, '[]'::jsonb),
+                (1962, '{}'::jsonb, '["skill"]'::jsonb),
+                (1982, '{"languages":["Celestial"],"tools":[{"url":"/items/calligrapher''s_supplies","name":"Инструменты каллиграфа"}]}'::jsonb, '[]'::jsonb),
+                (1988, '{"armorCategories":["LIGHT","MEDIUM","SHIELD"]}'::jsonb, '[]'::jsonb),
+                (1991, '{}'::jsonb, '["skill"]'::jsonb),
+                (2002, '{"skills":["RELIGION"]}'::jsonb, '[]'::jsonb),
+                (2009, '{"tools":[{"url":"/items/leatherworker''s_tools","name":"Инструменты кожевника"},{"url":"/items/smith''s_tools","name":"Инструменты кузнеца"}]}'::jsonb, '[]'::jsonb),
+                (2016, '{}'::jsonb, '["skill"]'::jsonb),
+                (2035, '{}'::jsonb, '["skill"]'::jsonb),
+                (2044, '{}'::jsonb, '["expertise"]'::jsonb),
+                (2055, '{"skills":["PERFORMANCE"]}'::jsonb, '[]'::jsonb),
+                (2061, '{}'::jsonb, '["skill"]'::jsonb),
+                (2065, '{"skills":["ANIMAL_HANDLING"]}'::jsonb, '[]'::jsonb),
+                (2072, '{}'::jsonb, '["language"]'::jsonb),
+                (2077, '{"skills":["INTIMIDATION"]}'::jsonb, '[]'::jsonb),
+                (2090, '{"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '["tool","skill"]'::jsonb),
+                (2096, '{"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '["skill"]'::jsonb),
+                (2103, '{"skills":["DECEPTION"],"tools":[{"url":"/items/disguise_kit","name":"Набор для грима"},{"url":"/items/poisoner''s_kit","name":"Инструменты отравителя"}]}'::jsonb, '[]'::jsonb),
+                (2110, '{"weaponCategories":["WAR_MELE","WAR_RANGED"],"skills":["PERFORMANCE"]}'::jsonb, '["tool"]'::jsonb),
+                (2117, '{"skills":["HISTORY"]}'::jsonb, '["tool"]'::jsonb),
+                (2143, '{"armorCategories":["HEAVY"],"tools":[{"url":"/items/smith''s_tools","name":"Инструменты кузнеца"}]}'::jsonb, '[]'::jsonb),
+                (2149, '{"weapons":[{"name":"Импровизированное оружие"}]}'::jsonb, '[]'::jsonb),
+                (2150, '{"languages":["THIEVES"]}'::jsonb, '[]'::jsonb),
+                (2203, '{"tools":[{"url":"/items/disguise_kit","name":"Набор для грима"},{"url":"/items/poisoner''s_kit","name":"Инструменты отравителя"}]}'::jsonb, '[]'::jsonb),
+                (2205, '{}'::jsonb, '["language"]'::jsonb),
+                (2216, '{"tools":[{"url":"/items/forgery_kit","name":"Набор для фальсификации"},{"url":"/items/disguise_kit","name":"Набор для грима"}]}'::jsonb, '["language"]'::jsonb),
+                (2223, '{}'::jsonb, '["skill"]'::jsonb),
+                (2262, '{}'::jsonb, '["language","skill"]'::jsonb),
+                (2268, '{"weapons":[{"name":"Импровизированное оружие"}],"tools":[{"url":"/items/playing_card_set","name":"Игральные карты"}]}'::jsonb, '["tool"]'::jsonb),
+                (2274, '{"weapons":[{"name":"Импровизированное оружие"}]}'::jsonb, '[]'::jsonb),
+                (2275, '{}'::jsonb, '["skill"]'::jsonb),
+                (2281, '{"tools":[{"url":"/items/alchemist''s_supplies","name":"Инструменты алхимика"}]}'::jsonb, '[]'::jsonb),
+                (2287, '{"skills":["HISTORY"]}'::jsonb, '["language"]'::jsonb),
+                (2292, '{"languages":["DRUIDIC"]}'::jsonb, '[]'::jsonb),
+                (2299, '{"skills":["MEDICINE","NATURE"]}'::jsonb, '[]'::jsonb),
+                (2306, '{"skills":["ANIMAL_HANDLING","NATURE"],"tools":[{"name":"Фермерские инструменты"}]}'::jsonb, '[]'::jsonb),
+                (2310, '{"skills":["INSIGHT"],"tools":[{"url":"/items/brewer''s_supplies","name":"Инструменты пивовара"},{"url":"/items/cook''s_utensils","name":"Инструменты повара"}]}'::jsonb, '[]'::jsonb),
+                (2314, '{"weapons":[{"url":"/weapons/maul","name":"Молот"},{"url":"/weapons/warhammer","name":"Боевой молот"},{"url":"/weapons/greataxe","name":"Секира"},{"url":"/weapons/battleaxe","name":"Боевой топор"}]}'::jsonb, '["tool"]'::jsonb),
+                (2319, '{}'::jsonb, '["tool"]'::jsonb),
+                (2320, '{"skills":["HISTORY"]}'::jsonb, '[]'::jsonb),
+                (2323, '{"armorCategories":["MEDIUM","SHIELD"],"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '[]'::jsonb),
+                (2372, '{}'::jsonb, '["skill"]'::jsonb),
+                (2388, '{"savingThrows":["WISDOM"]}'::jsonb, '[]'::jsonb),
+                (2393, '{"languages":["DRACONIC"]}'::jsonb, '[]'::jsonb),
+                (2399, '{}'::jsonb, '["skill"]'::jsonb),
+                (2415, '{"weapons":[{"url":"/weapons/net","name":"Сеть"},{"url":"/weapons/rapier","name":"Рапира"},{"url":"/weapons/whip","name":"Кнут"}],"tools":[{"url":"/items/tinker''s_tools","name":"Инструменты жестянщика (ремонтный)"}]}'::jsonb, '[]'::jsonb)
+              ) b(id, granted, keys)
+              where t.id = b.id and t.mechanics is not null
+        - sql:
+            splitStatements: false
+            sql: |-
+              update options t
+              set mechanics = nullif(
+                (t.mechanics - 'proficiencies' - 'choices')
+                || coalesce((
+                  select jsonb_build_object('proficiencies', jsonb_object_agg(p.key, p.value))
+                  from jsonb_each(t.mechanics -> 'proficiencies') p
+                  where b.granted -> p.key is distinct from p.value
+                  having count(*) > 0), '{}'::jsonb)
+                || coalesce((
+                  select jsonb_build_object('choices', jsonb_agg(c.item order by c.position))
+                  from jsonb_array_elements(t.mechanics -> 'choices') with ordinality c(item, position)
+                  where not jsonb_exists(b.keys, c.item ->> 'key')
+                  having count(*) > 0), '{}'::jsonb), '{}'::jsonb)
+              from (values
+                (53, '{"skills":["DECEPTION","PERSUASION"]}'::jsonb, '[]'::jsonb),
+                (190, '{"skills":["DECEPTION","STEALTH"]}'::jsonb, '[]'::jsonb),
+                (284, '{"armorCategories":["SHIELD"],"weaponCategories":["WAR_MELE","WAR_RANGED"]}'::jsonb, '[]'::jsonb),
+                (310, '{"skills":["PERCEPTION"]}'::jsonb, '[]'::jsonb),
+                (313, '{"skills":["SURVIVAL"]}'::jsonb, '[]'::jsonb),
+                (315, '{"skills":["STEALTH"]}'::jsonb, '[]'::jsonb),
+                (348, '{"weapons":[{"url":"/weapons/longsword","name":"Длинный меч"},{"url":"/weapons/rapier","name":"Рапира"},{"url":"/weapons/scimitar","name":"Скимитар"}]}'::jsonb, '[]'::jsonb),
+                (349, '{"weaponCategories":["WAR_RANGED"]}'::jsonb, '[]'::jsonb),
+                (354, '{}'::jsonb, '["expertise"]'::jsonb),
+                (357, '{"tools":[{"url":"/items/jeweler''s_tools","name":"Инструменты ювелира"}]}'::jsonb, '[]'::jsonb),
+                (358, '{"skills":["ANIMAL_HANDLING"]}'::jsonb, '[]'::jsonb),
+                (360, '{"tools":[{"url":"/items/cartographer''s_tools","name":"Инструменты картографа"},{"url":"/items/navigator''s_tools","name":"Инструменты навигатора"},{"name":"Транспорт (водный)"}]}'::jsonb, '[]'::jsonb),
+                (362, '{"skills":["PERFORMANCE"]}'::jsonb, '["tool"]'::jsonb),
+                (363, '{"languages":["Celestial"],"skills":["RELIGION"]}'::jsonb, '[]'::jsonb),
+                (367, '{"weapons":[{"name":"Импровизированное оружие"}]}'::jsonb, '[]'::jsonb),
+                (386, '{"skills":["PERSUASION"]}'::jsonb, '[]'::jsonb),
+                (470, '{"weapons":[{"name":"Импровизированное оружие"}]}'::jsonb, '[]'::jsonb)
+              ) b(id, granted, keys)
+              where t.id = b.id and t.mechanics is not null
