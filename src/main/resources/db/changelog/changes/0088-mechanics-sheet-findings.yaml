@@ -1,0 +1,19 @@
+# Механика листа персонажа по итогам прогона всех классов и рас: тёмное зрение 39 разновидностей (у
+# основной расы оно есть, а разновидность его не наследует), прибавки разновидностей нежити, две
+# характеристики и черта варианта человека, выборы умений классов PHB.
+# Данные — db/changelog/data/mechanics/0088-sheet-findings.json, собраны
+# db/content/mechanics/gen_sheet_findings.py. Заливка — MechanicsDataChange: заполненное в мастерской
+# не затирается, прежнее значение (previous) заменяется, если его не правили.
+databaseChangeLog:
+  - changeSet:
+      id: 0088-mechanics-sheet-findings
+      author: mechanics-data
+      changes:
+        - customChange:
+            class: club.dnd5.portal.config.liquibase.MechanicsDataChange
+            file: db/changelog/data/mechanics/0088-sheet-findings.json
+      rollback:
+        - customChange:
+            class: club.dnd5.portal.config.liquibase.MechanicsDataChange
+            file: db/changelog/data/mechanics/0088-sheet-findings.json
+            reverse: "true"
