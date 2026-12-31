@@ -1,5 +1,6 @@
 package club.dnd5.portal.service;
 
+import club.dnd5.portal.dto.api.charactersheet.CharacterSheetStatisticsResponse;
 import club.dnd5.portal.model.background.Background;
 import club.dnd5.portal.model.classes.HeroClass;
 import club.dnd5.portal.model.classes.Option;
@@ -15,6 +16,7 @@ import club.dnd5.portal.model.rule.Rule;
 import club.dnd5.portal.model.screen.Screen;
 import club.dnd5.portal.model.splells.Spell;
 import club.dnd5.portal.model.trait.Trait;
+import club.dnd5.portal.repository.charactersheet.CharacterSheetRepository;
 import jakarta.persistence.EntityManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -25,7 +27,7 @@ import java.util.List;
 import java.util.function.LongSupplier;
 
 /**
- * Статистика сайта: общее число материалов для счётчика на главной.
+ * Статистика сайта для счётчиков на главной: число материалов и листов персонажей.
  */
 @Service
 public class StatisticsService {
@@ -61,17 +63,23 @@ public class StatisticsService {
 	static final Duration CACHE_TTL = Duration.ofMinutes(10);
 
 	private final EntityManager entityManager;
+	private final CharacterSheetRepository characterSheetRepository;
 	private final LongSupplier clockMillis;
 
 	private volatile CachedCount cached;
 
 	@Autowired
-	public StatisticsService(EntityManager entityManager) {
-		this(entityManager, System::currentTimeMillis);
+	public StatisticsService(EntityManager entityManager, CharacterSheetRepository characterSheetRepository) {
+		this(entityManager, characterSheetRepository, System::currentTimeMillis);
 	}
 
-	StatisticsService(EntityManager entityManager, LongSupplier clockMillis) {
+	StatisticsService(
+		EntityManager entityManager,
+		CharacterSheetRepository characterSheetRepository,
+		LongSupplier clockMillis
+	) {
 		this.entityManager = entityManager;
+		this.characterSheetRepository = characterSheetRepository;
 		this.clockMillis = clockMillis;
 	}
 
@@ -91,6 +99,20 @@ public class StatisticsService {
 			.sum();
 		cached = new CachedCount(total, now + CACHE_TTL.toMillis());
 		return total;
+	}
+
+	/**
+	 * Листы персонажей всех пользователей. {@code total} — активные плюс история удалённых,
+	 * а не «созданные когда-либо»: старые записи истории удаляются из базы насовсем.
+	 *
+	 * @return сколько листов всего и сколько из них активных
+	 */
+	@Transactional(readOnly = true)
+	public CharacterSheetStatisticsResponse countCharacterSheets() {
+		return new CharacterSheetStatisticsResponse(
+			characterSheetRepository.count(),
+			characterSheetRepository.countByDeletedAtIsNull()
+		);
 	}
 
 	private long count(Class<?> entity) {

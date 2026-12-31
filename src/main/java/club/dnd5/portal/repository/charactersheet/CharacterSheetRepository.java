@@ -19,6 +19,9 @@ public interface CharacterSheetRepository extends JpaRepository<CharacterSheet, 
 
 	long countByUserIdAndDeletedAtIsNull(Long userId);
 
+	/** Активные листы всех пользователей — для статистики сайта. */
+	long countByDeletedAtIsNull();
+
 	Optional<CharacterSheet> findByIdAndUserIdAndDeletedAtIsNull(UUID id, Long userId);
 
 	Optional<CharacterSheet> findByIdAndUserIdAndDeletedAtIsNotNull(UUID id, Long userId);
