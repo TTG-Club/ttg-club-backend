@@ -1,6 +1,7 @@
 package club.dnd5.portal.controller.api;
 
 import club.dnd5.portal.config.WebSecurityConfig;
+import club.dnd5.portal.dto.api.charactersheet.CharacterSheetStatisticsResponse;
 import club.dnd5.portal.interceptor.RedirectToLowerCaseInterceptor;
 import club.dnd5.portal.security.ExternalAuthClient;
 import club.dnd5.portal.security.ExternalAuthUserSynchronizer;
@@ -28,10 +29,11 @@ import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * Счётчик материалов для главной: открыт без входа и отдаёт голое число, без обёртки-объекта.
+ * Счётчики для главной открыты без входа: материалы — голым числом, листы персонажей — объектом.
  */
 @ExtendWith(SpringExtension.class)
 @WebAppConfiguration
@@ -59,6 +61,17 @@ class StatisticsApiControllerTest {
 			.andExpect(status().isOk())
 			.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
 			.andExpect(content().string("3389"));
+	}
+
+	@Test
+	void anonymousGetsCharacterSheetCounts() throws Exception {
+		when(statisticsService.countCharacterSheets()).thenReturn(new CharacterSheetStatisticsResponse(120L, 100L));
+
+		mockMvc.perform(get("/api/v1/statistics/character-sheets").accept(MediaType.APPLICATION_JSON))
+			.andExpect(status().isOk())
+			.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+			.andExpect(jsonPath("$.total").value(120))
+			.andExpect(jsonPath("$.active").value(100));
 	}
 
 	@Configuration

@@ -1,5 +1,7 @@
 package club.dnd5.portal.service;
 
+import club.dnd5.portal.dto.api.charactersheet.CharacterSheetStatisticsResponse;
+import club.dnd5.portal.repository.charactersheet.CharacterSheetRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 import org.junit.jupiter.api.BeforeEach;
@@ -20,6 +22,7 @@ class StatisticsServiceTest {
 
 	private final AtomicLong now = new AtomicLong(1_000_000L);
 	private EntityManager entityManager;
+	private CharacterSheetRepository characterSheetRepository;
 	private TypedQuery<Long> query;
 	private StatisticsService service;
 
@@ -30,7 +33,8 @@ class StatisticsServiceTest {
 		query = mock(TypedQuery.class);
 		when(entityManager.createQuery(anyString(), eq(Long.class))).thenReturn(query);
 		when(query.getSingleResult()).thenReturn(10L);
-		service = new StatisticsService(entityManager, now::get);
+		characterSheetRepository = mock(CharacterSheetRepository.class);
+		service = new StatisticsService(entityManager, characterSheetRepository, now::get);
 	}
 
 	@Test
@@ -40,6 +44,14 @@ class StatisticsServiceTest {
 		for (Class<?> entity : StatisticsService.COUNTED_ENTITIES) {
 			verify(entityManager).createQuery("SELECT COUNT(e) FROM " + entity.getName() + " e", Long.class);
 		}
+	}
+
+	@Test
+	void countsAllAndActiveCharacterSheets() {
+		when(characterSheetRepository.count()).thenReturn(120L);
+		when(characterSheetRepository.countByDeletedAtIsNull()).thenReturn(100L);
+
+		assertThat(service.countCharacterSheets()).isEqualTo(new CharacterSheetStatisticsResponse(120L, 100L));
 	}
 
 	@Test
